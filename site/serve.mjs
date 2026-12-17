@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '_site');
+const ROOT = process.env.SITE_OUT ? path.resolve(process.env.SITE_OUT) : path.join(path.dirname(fileURLToPath(import.meta.url)), '_site');
 const BASE = (process.env.SITE_BASE ?? '/astrotestlab-redesign').replace(/\/$/, '');
 const PORT = +(process.env.PORT || 4173);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain', '.pdf': 'application/pdf' };

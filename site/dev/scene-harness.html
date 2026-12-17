@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scene harness</title>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three.min.js"}}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>body{background:#05070A;margin:0} #host{position:relative;width:100vw;height:100vh} #p{position:fixed;left:12px;bottom:12px;width:60vw;z-index:99} #info{position:fixed;right:12px;bottom:12px;z-index:99;color:#8D97A6;font:12px monospace}</style>
+</head><body>
+<div id="host" class="scene-host"></div>
+<input id="p" type="range" min="0" max="1" step="0.001"><div id="info"></div>
+<script type="module">
+// ?scene=name&p=0.3&w=1200&h=700&reduced=1&select=fdm
+const q = new URLSearchParams(location.search), name = q.get('scene'), host = document.getElementById('host');
+host.dataset.scene = name;
+if (q.get('w')) { host.style.width = q.get('w') + 'px'; host.style.height = q.get('h') + 'px'; }
+const setP = (v) => { host.style.setProperty('--p', v); document.getElementById('info').textContent = name + ' p=' + v; };
+setP(q.get('p') || '0'); document.getElementById('p').value = q.get('p') || 0;
+document.getElementById('p').oninput = (e) => setP(e.target.value);
+const mod = await import('/assets/js/scenes/' + name + '.js');
+const canvas = document.createElement('canvas'); canvas.className = 'scene-canvas'; host.prepend(canvas);
+window.__scene = mod.default({ canvas, host, reduced: q.get('reduced') === '1', getProgress: () => parseFloat(host.style.getPropertyValue('--p')) || 0 });
+host.classList.add('is-3d');
+if (q.get('select')) host.dispatchEvent(new CustomEvent('vol:select', { detail: q.get('select').split(',') }));
+setTimeout(() => { window.__ready = true; }, 1500);
+</script></body></html>

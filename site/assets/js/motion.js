@@ -104,3 +104,32 @@ mq.addEventListener?.('change', applyMode);
 window.addEventListener('scroll', request, { passive: true });
 window.addEventListener('resize', () => { setupPins(); request(); });
 applyMode();
+
+// ---------- headline word reveal ----------
+const splits = [...document.querySelectorAll('[data-split]')];
+if (io && !reduced) {
+  splits.forEach((el) => {
+    if (el.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    else io.observe(el);
+  });
+} else splits.forEach((el) => el.classList.add('is-in'));
+
+// ---------- card tilt + spotlight (fine pointers only) ----------
+if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('[data-tilt]').forEach((el) => {
+    let raf = 0;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        el.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+        el.classList.add('is-tilt');
+      });
+    });
+    el.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); el.classList.remove('is-tilt'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+  });
+}

@@ -6,11 +6,10 @@ export function home(c) {
   const total = c.portfolio.families.reduce((n, f) => n + f.alloys.length, 0);
   const max = Math.max(...c.portfolio.families.map((f) => f.alloys.length));
   return {
-    bodyClass: 'home', scripts: ['hero-gl.js', 'alloys.js'],
+    bodyClass: 'home', scripts: ['alloys.js'],
     body: `
 <section class="hero hero--home" aria-labelledby="hero-title" data-scrub="pass" data-hero>
-  <canvas class="hero__gl" data-hero-gl aria-hidden="true"></canvas>
-  ${G.heroScene()}
+  <div class="hero__scene scene-host" data-scene="globe"><div class="scene-fallback">${G.heroScene()}</div></div>
   <div class="wrap hero__inner">
     ${eyebrow(c.hero.eyebrow)}
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
@@ -20,7 +19,7 @@ export function home(c) {
   <p class="scroll-cue" aria-hidden="true"><span></span>Scroll</p>
 </section>
 
-<section class="band band--services band--photo" aria-labelledby="svc-title">
+<section class="band band--services band--photo" aria-labelledby="svc-title" data-scrub="pass">
   ${bgPhoto('launch')}
   <div class="wrap split">
     <div>
@@ -39,7 +38,7 @@ export function home(c) {
     <p class="eyebrow" id="sides-title">${esc(c.sides.eyebrow)}</p>
     <div class="sides">
       ${['lab', 'testing'].map((k) => { const s = c.sides[k]; return `
-      <article class="side side--${k}" data-reveal>
+      <article class="side side--${k}" data-reveal data-tilt>
         <h2 class="h2">${esc(s.title)}</h2>
         <p>${rich(s.text)}</p>
         ${list(s.bullets, 'list list--ticks')}
@@ -76,9 +75,12 @@ export function home(c) {
     <div class="wrap">
       ${head({ eyebrow: c.chain.eyebrow, title: c.chain.title, id: 'chain-title' })}
       ${G.chainPipeline(c.chain.stages)}
-      <ol class="chain__stages">
-        ${c.chain.stages.map((s, i) => `<li class="chain__stage" data-step="${i}"><span class="chain__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${esc(s.title)}</h3><p>${rich(s.text)}</p></li>`).join('')}
-      </ol>
+      <div class="chain__body">
+        <ol class="chain__stages">
+          ${c.chain.stages.map((s, i) => `<li class="chain__stage" data-step="${i}"><h3 class="h3"><button class="chain__go" type="button" data-go="${i}"><span class="chain__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${esc(s.title)}</button></h3><p>${rich(s.text)}</p></li>`).join('')}
+        </ol>
+        <div class="chain__scene scene-host scene-host--optional" data-scene="specimen" role="img" aria-label="3D illustration: powder becomes a test specimen, which is built, pulled to fracture, scanned and certified. Illustrative, not ASTRO data."></div>
+      </div>
     </div>
   </div>
 </section>
@@ -100,14 +102,14 @@ ${closing(c.closing, '', 'falling')}
 
 // ======================= DEPLOYABLE LAB =======================
 export function deployableLab(c) {
-  const mod = (m, kind) => `<article class="module module--${kind}" id="module-${m.id}">
+  const mod = (m, kind) => `<article class="module module--${kind}" id="module-${m.id}" data-tilt>
     <h4 class="h4">${esc(m.title)}</h4>${list(m.items)}</article>`;
   const btn = (m, kind) => `<a class="lab-node lab-node--${kind}" href="#module-${m.id}" data-node="${m.id}"><span>${esc(m.title)}</span></a>`;
   const core = c.modules.core;
   return {
     bodyClass: 'dl', scripts: [],
     body: `
-<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
   ${bgPhoto('polaris-lab', true)}
   <div class="wrap">
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
@@ -136,7 +138,7 @@ export function deployableLab(c) {
 <section class="band" aria-labelledby="what-title">
   <div class="wrap">
     ${head({ eyebrow: c.whatItIs.eyebrow, title: c.whatItIs.title, id: 'what-title', lede: c.whatItIs.lede })}
-    <ol class="parts">${c.whatItIs.parts.map((p, i) => `<li class="part" data-reveal style="--d:${i}"><span class="part__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${esc(p.title)}</h3><p>${rich(p.text)}</p></li>`).join('')}</ol>
+    <ol class="parts">${c.whatItIs.parts.map((p, i) => `<li class="part" data-reveal data-tilt style="--d:${i}"><span class="part__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="h3">${esc(p.title)}</h3><p>${rich(p.text)}</p></li>`).join('')}</ol>
   </div>
 </section>
 
@@ -203,7 +205,7 @@ export function deployableLab(c) {
 <section class="band" aria-labelledby="who-title">
   <div class="wrap">
     ${head({ title: c.audiences.title, id: 'who-title' })}
-    <ul class="audiences">${c.audiences.items.map((a, i) => `<li data-reveal style="--d:${i}"><span class="audiences__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${rich(a)}</li>`).join('')}</ul>
+    <ul class="audiences">${c.audiences.items.map((a, i) => `<li data-reveal data-tilt style="--d:${i}"><span class="audiences__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${rich(a)}</li>`).join('')}</ul>
   </div>
 </section>
 
@@ -224,7 +226,7 @@ export function testingServices(c) {
   return {
     bodyClass: 'ts', scripts: ['explorer.js'],
     body: `
-<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
   ${bgPhoto('test-lab', true)}
   <div class="wrap">
     <h1 class="hd hd--long" id="hero-title">${esc(c.hero.title)}</h1>
@@ -322,7 +324,7 @@ export function quickTurn(c) {
   return {
     bodyClass: 'qt', scripts: ['volumes.js'],
     body: `
-<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
   ${bgPhoto('printed-parts', true)}
   <div class="wrap">
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
@@ -336,7 +338,11 @@ export function quickTurn(c) {
     <div class="vol-tools" role="group" aria-label="Highlight a system" data-vol-tools hidden>
       ${c.volumes.items.map((v) => `<button type="button" class="filter__btn" aria-pressed="false" data-vol-btn="${v.id}">${esc(v.label)}</button>`).join('')}
     </div>
-    ${figure(G.volumes(c.volumes.items), { cls: 'fig--vol' })}
+    <div class="vol-host scene-host" data-scene="volumes" data-vol-scene>
+      <div class="scene-fallback">${figure(G.volumes(c.volumes.items), { cls: 'fig--vol' })}</div>
+      <p class="scene-hint" aria-hidden="true">Drag to rotate</p>
+      <script type="application/json" data-vol-data>${JSON.stringify(c.volumes.items).replace(/</g, '\\u003c')}</script>
+    </div>
     ${table({ columns: ['System', 'Stated build volume (W × D × H)'], rows: c.volumes.items.map((v) => [v.label, v.text]), caption: 'Build volumes shown in the drawing', cls: 'table-wrap--compact', rowAttrs: (r, i) => ` data-vol-row="${c.volumes.items[i].id}"` })}
   </div>
 </section>
@@ -353,7 +359,7 @@ ${c.processes.map(proc).join('')}
 <section class="band band--deep" aria-labelledby="df-title">
   <div class="wrap">
     ${head({ eyebrow: c.different.eyebrow, title: c.different.title, id: 'df-title' })}
-    <ul class="grid-list">${c.different.items.map((it, i) => `<li data-reveal style="--d:${i}">${item(it)}</li>`).join('')}</ul>
+    <ul class="grid-list">${c.different.items.map((it, i) => `<li data-reveal data-tilt style="--d:${i}">${item(it)}</li>`).join('')}</ul>
     <p class="note">${rich(c.different.after)}</p>
   </div>
 </section>
@@ -368,7 +374,7 @@ export function whyAstro(c) {
   return {
     bodyClass: 'wa', scripts: [],
     body: `
-<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
   ${bgPhoto('test-frame', true)}
   <div class="wrap">
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
@@ -386,7 +392,7 @@ export function whyAstro(c) {
 <section class="band" aria-labelledby="cp-title">
   <div class="wrap">
     ${head({ eyebrow: c.campus.eyebrow, title: c.campus.title, id: 'cp-title', lede: c.campus.intro })}
-    <ol class="parts">${c.campus.units.map((u, i) => `<li class="part" data-reveal style="--d:${i}"><span class="part__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${item(u)}</p></li>`).join('')}</ol>
+    <ol class="parts">${c.campus.units.map((u, i) => `<li class="part" data-reveal data-tilt style="--d:${i}"><span class="part__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${item(u)}</p></li>`).join('')}</ol>
     ${figure(G.custodyFlow(c.campus.units, c.campus.flow), { cls: 'fig--custody', caption: c.campus.outro, illus: true }).replace('<figure', '<figure data-scrub="pass"')}
   </div>
 </section>

@@ -5,11 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { ctx, layout, redirectPage } from './src/lib.mjs';
+import { ctx, layout, redirectPage, sectionsOf } from './src/lib.mjs';
 import * as P from './src/pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(ROOT, '_site');
+const OUT = process.env.SITE_OUT ? path.resolve(process.env.SITE_OUT) : path.join(ROOT, '_site');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
 
 const site = read('site.json');
@@ -60,10 +60,25 @@ const pages = [
   { c: read('instant-quote.json'), fn: (c) => P.instantQuote(c, read('quote-config.json')), nav: 'Instant Quote', og: 'instant-quote' },
   { c: read('supplier-terms.json'), fn: P.supplierTerms, nav: 'Supplier Terms', og: 'supplier-terms' },
 ];
+const index = [];
+const u = (p, hash = '') => (base + p).replace(/\/{2,}/g, '/') + (hash ? '#' + hash : '');
 for (const pg of pages) {
   const r = pg.fn(pg.c);
   write(pg.c.file, layout({ ...r, path: pg.c.path, meta: pg.c.meta, navLabel: pg.nav, ogImage: og(pg.og) }));
+  index.push({ k: 'Page', t: pg.nav, s: pg.c.meta.description || '', u: u(pg.c.path) });
+  for (const s of sectionsOf(r.body)) if (s.id !== 'hero-title') index.push({ k: 'Section', t: s.text, s: pg.nav, u: u(pg.c.path, s.id) });
 }
+// data entries: test methods and standards, alloys, lab modules, printing processes, supplier terms
+const ts = read('testing-services.json');
+for (const g of ts.explorer.groups) for (const t of g.tables) for (const row of t.rows)
+  index.push({ k: 'Test method', t: row[0], s: [row[1], row[2]].filter(Boolean).join(' · '), c: t.title, u: u('/testing-services', t.hideTitle ? 'mg-' + g.id : 'mt-' + t.id) });
+for (const f of read('home.json').portfolio.families) for (const a of f.alloys)
+  index.push({ k: 'Alloy', t: a, s: f.family, u: u('/', 'pf-title') });
+const dl = read('deployable-lab.json');
+for (const m of [...dl.modules.core, ...dl.modules.addons]) index.push({ k: 'Lab module', t: m.title, s: m.items.join(' '), u: u('/deployable-lab', 'module-' + m.id) });
+for (const p of read('quick-turn-am.json').processes) index.push({ k: 'Printing', t: p.title, s: p.rows.map((r) => r.join(' ')).join(' · '), u: u('/quick-turn-am', p.id) });
+for (const b of read('supplier-terms.json').blocks) if (b.type === 'li') index.push({ k: 'Supplier terms', t: b.lead.replace(/\.$/, ''), s: b.text.slice(0, 160), u: u('/supplier-terms') });
+write('assets/search-index.json', JSON.stringify(index));
 // 404
 const nf = P.notFound(site);
 write('404.html', layout({ ...nf, path: '/404', meta: { title: 'Page not found — ASTRO', description: '' } }));
