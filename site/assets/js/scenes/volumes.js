@@ -58,7 +58,7 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   const capacity = (v) => (v.shape === 'cyl' ? Math.PI * v.w * v.d / 4 : v.w * v.d) * v.h;
   items.sort((a, b) => capacity(a) - capacity(b));
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // shaders emit display-ready sRGB values
   const scene = new THREE.Scene();
@@ -142,6 +142,7 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   const hadTab = host.hasAttribute('tabindex'), hadLabel = host.getAttribute('aria-label');
   if (!hadTab) host.tabIndex = 0;
   host.setAttribute('aria-label', '3D build volumes. Use left and right arrow keys to rotate.');
+  host.setAttribute('role', 'group'); host.setAttribute('aria-roledescription', '3D viewer');
   const st = { yawU: 0, pitchU: 0, vel: 0, pY: 0, drag: null, hover: null, visible: false, t0: -1, snap: true,
     sel: new Set((host.dataset.selected || '').split(/\s+/).filter(Boolean)), W: 1, H: 1,
     c: new THREE.Vector3(), dist: 30, lastP: -1 };
@@ -401,6 +402,7 @@ export default function mount({ canvas, host, reduced, getProgress }) {
       host.style.cursor = '';
       if (!hadTab) host.removeAttribute('tabindex');
       if (hadLabel == null) host.removeAttribute('aria-label'); else host.setAttribute('aria-label', hadLabel);
+      host.removeAttribute('role'); host.removeAttribute('aria-roledescription');
     },
   };
 }

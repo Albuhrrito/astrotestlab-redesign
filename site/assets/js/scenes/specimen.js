@@ -97,7 +97,7 @@ function ribbon(pts, w) {
 
 export default function mount({ canvas, host, reduced, getProgress }) {
   const small = (host.clientWidth || innerWidth) < 700, rand = rng(7);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -390,7 +390,11 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     const busy = !reduced && (pT !== ps || intro < 1 || Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 1e-3 || (burst >= 0 && now - burst < 1600));
     if (busy && visible && alive) raf = requestAnimationFrame(frame);
   }
-  const kick = () => { if (!raf && visible && alive) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  // compile every shader up front (all objects are still visible here) so no stage stalls mid-scroll
+  let ready = false;
+  renderer.debug.checkShaderErrors = false;
+  const kick = () => { if (ready && !raf && visible && alive) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve()).catch(() => {}).then(() => { ready = true; kick(); });
 
   const ro = new ResizeObserver(() => {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;

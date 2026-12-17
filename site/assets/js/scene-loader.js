@@ -15,7 +15,9 @@ async function load(host) {
     canvas.setAttribute('aria-hidden', 'true');
     host.prepend(canvas);
     const progressEl = host.closest('[data-scrub]') || host;
-    const getProgress = () => parseFloat(getComputedStyle(progressEl).getPropertyValue('--p')) || 0;
+    const getProgress = () => progressEl.__p ?? (parseFloat(getComputedStyle(progressEl).getPropertyValue('--p')) || 0);
+    canvas.addEventListener('webglcontextlost', () => host.classList.remove('is-3d'));
+    canvas.addEventListener('webglcontextrestored', () => { host.classList.add('is-3d'); window.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('scroll')); });
     host.__scene = mod.default({ canvas, host, reduced, getProgress });
     host.classList.add('is-3d');
     host.dispatchEvent(new CustomEvent('scene:ready'));

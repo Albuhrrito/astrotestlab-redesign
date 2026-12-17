@@ -753,3 +753,9 @@ html:not(.js) .scroll-ring { opacity: 1; transform: none; pointer-events: auto; 
 .chain.is-pinned .chain__body .chain__stage { padding: 8px 0 6px; }
 .chain.is-pinned .chain__body .chain__stage p { font-size: .92rem; line-height: 1.45; }
 @media (max-height: 820px) { .chain.is-pinned .chain-svg { display: none; } }
+/* review fixes: rail labels hoverable + dismissable, ring focus, tilt layers only while tilting */
+.rail__label { pointer-events: auto; }
+.rail.is-quiet .rail__label { opacity: 0 !important; }
+.scroll-ring:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+[data-tilt], .js [data-reveal][data-tilt].is-in { transform: none; }
+@media (hover: hover) and (pointer: fine) { [data-tilt].is-tilt, .js [data-reveal][data-tilt].is-in.is-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); } }

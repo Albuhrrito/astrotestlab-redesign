@@ -19,7 +19,7 @@ const ADD = { transparent: true, depthWrite: false, blending: THREE.CustomBlendi
 const ORANGE = 'vec3(1.,.361,0.)', CRYO = 'vec3(.561,.827,1.)';
 
 export default function mount({ canvas, host, reduced, getProgress }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1.6, 0.01, 200);

@@ -72,17 +72,19 @@ function stepState(el, p) {
 function update() {
   ticking = false;
   const vh = window.innerHeight;
-  for (const el of scrubs) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) continue;
+  const rects = scrubs.map((el) => el.getBoundingClientRect()); // read pass, then write pass
+  scrubs.forEach((el, k) => {
+    const r = rects[k];
+    if (r.bottom < -vh || r.top > vh * 2) return;
     let p;
     if (el.dataset.scrub === 'pin' && el.classList.contains('is-pinned')) p = clamp(-r.top / Math.max(1, r.height - vh));
     else if (el.hasAttribute('data-hero')) p = clamp(-r.top / (r.height * 0.75));
     else p = clamp((vh * 0.92 - r.top) / (vh * 0.55 + r.height * 0.55));
     if (reduced) p = 1;
     el.style.setProperty('--p', p.toFixed(4));
+    el.__p = p;
     if (el.hasAttribute('data-steps')) stepState(el, el.dataset.scrub === 'pin' && !el.classList.contains('is-pinned') ? 1 : p);
-  }
+  });
   const y = window.scrollY;
   header?.classList.toggle('is-scrolled', y > 8);
   if (header && (!menu || menu.hidden)) header.classList.toggle('is-hidden', y > lastY && y > 480);
@@ -96,7 +98,7 @@ function applyMode() {
   root.classList.toggle('reduced', reduced);
   setupPins();
   if (reduced) {
-    scrubs.forEach((el) => { el.style.setProperty('--p', '1'); if (el.hasAttribute('data-steps')) stepState(el, 1); });
+    scrubs.forEach((el) => { el.style.setProperty('--p', '1'); el.__p = 1; if (el.hasAttribute('data-steps')) stepState(el, 1); });
   }
   request();
 }

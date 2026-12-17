@@ -15,5 +15,6 @@ function show(ids) {
 }
 btns.forEach((b) => b.addEventListener('click', () => show(b.getAttribute('aria-pressed') === 'true' ? [] : [b.dataset.volBtn])));
 document.querySelectorAll('[data-show-vol]').forEach((a) => a.addEventListener('click', () => show(a.dataset.showVol.split(' '))));
+host?.addEventListener('vol:pick', (e) => show([e.detail]));
 host?.addEventListener('scene:ready', () => show((host.dataset.selected || '').split(' ').filter(Boolean)));
 show(['fdm']);

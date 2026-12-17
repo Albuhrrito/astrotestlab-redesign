@@ -332,7 +332,7 @@ export function quickTurn(c) {
   </div>
 </section>
 
-<section class="band band--deep" id="volumes" aria-labelledby="vol-title">
+<section class="band band--deep" id="volumes" aria-labelledby="vol-title" data-scrub="pass">
   <div class="wrap">
     <header class="sec-head"><p class="eyebrow">SLS · FDM · Composites · Ceramics · LPBF</p><h2 class="h2" id="vol-title">${esc(c.volumes.title)}</h2><p class="lede">${esc(c.volumes.hint)}</p></header>
     <div class="vol-tools" role="group" aria-label="Highlight a system" data-vol-tools hidden>
@@ -340,7 +340,7 @@ export function quickTurn(c) {
     </div>
     <div class="vol-host scene-host" data-scene="volumes" data-vol-scene>
       <div class="scene-fallback">${figure(G.volumes(c.volumes.items), { cls: 'fig--vol' })}</div>
-      <p class="scene-hint" aria-hidden="true">Drag to rotate</p>
+      <p class="scene-hint" aria-hidden="true">Drag or use ← → to rotate</p>
       <script type="application/json" data-vol-data>${JSON.stringify(c.volumes.items).replace(/</g, '\\u003c')}</script>
     </div>
     ${table({ columns: ['System', 'Stated build volume (W × D × H)'], rows: c.volumes.items.map((v) => [v.label, v.text]), caption: 'Build volumes shown in the drawing', cls: 'table-wrap--compact', rowAttrs: (r, i) => ` data-vol-row="${c.volumes.items[i].id}"` })}

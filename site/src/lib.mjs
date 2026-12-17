@@ -129,7 +129,8 @@ ${s.favicons.map((f) => `<link rel="icon" href="${esc(img(f))}"${f.endsWith('.sv
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="${asset('css/site.css')}">
 <script>document.documentElement.classList.add('js')</script>
-<script type="importmap">${JSON.stringify({ imports: { three: `${ctx.base}/assets/vendor/three.min.js?v=${ctx.assetVersion}` } })}</script>
+<script type="importmap">${JSON.stringify({ imports: { three: `${ctx.base}/assets/vendor/three.min.js?v=r187` } })}</script>
+${/class="hero[^"]*"[\s\S]{0,400}data-scene="(\w+)"/.test(page.body) ? `<link rel="modulepreload" href="${ctx.base}/assets/vendor/three.min.js?v=r187"><link rel="modulepreload" href="${ctx.base}/assets/js/scenes/${page.body.match(/class="hero[^"]*"[\s\S]{0,400}data-scene="(\w+)"/)[1]}.js?v=${ctx.assetVersion}">` : ''}
 <script type="application/ld+json">${JSON.stringify(jsonld.length === 1 ? jsonld[0] : jsonld)}</script>
 </head>
 <body class="page-${page.bodyClass || 'default'}">
@@ -139,7 +140,7 @@ ${s.preview ? `<div class="preview-ribbon" role="note">${esc(s.previewNotice)}</
   <div class="site-header__bar">
     <a class="site-logo" href="${esc(url('/'))}"><img src="${esc(img(s.logo.src))}" alt="${esc(s.logo.alt)}" width="${s.logo.width}" height="${s.logo.height}"></a>
     <nav class="site-nav" aria-label="Main"><ul>${navItems(page.path, 'site-nav__link')}</ul></nav>
-    <button class="search-btn" type="button" data-palette-open aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><span class="search-btn__label">Search</span><kbd class="search-btn__kbd" aria-hidden="true">Ctrl K</kbd></button>
+    <button class="search-btn" type="button" data-palette-open aria-label="Search" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><span class="search-btn__label">Search</span><kbd class="search-btn__kbd" aria-hidden="true">Ctrl K</kbd></button>
     <a class="btn btn--primary btn--sm site-header__cta" href="${esc(s.headerCta.href)}"><span>${esc(s.headerCta.label)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">Open Menu</span></button>
   </div>
