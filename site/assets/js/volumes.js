@@ -1,6 +1,7 @@
 // Build-volume comparison: highlight one system in the drawing and its row in the table.
 const svg = document.querySelector('[data-volumes]');
 if (svg) {
+  const tools = document.querySelector('[data-vol-tools]'); if (tools) tools.hidden = false;
   const btns = [...document.querySelectorAll('[data-vol-btn]')];
   const groups = [...svg.querySelectorAll('[data-vol]')];
   const rows = [...document.querySelectorAll('[data-vol-row]')];

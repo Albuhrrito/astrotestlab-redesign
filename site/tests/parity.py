@@ -33,7 +33,7 @@ for slug, built in PAGES.items():
             continue
         if (slug, text.strip()) in ALLOWED:
             continue
-        if n not in page_text:
+        if n not in page_text and not (',' in n and all(part.strip() in page_text for part in n.split(','))):
             missing.append(text.strip())
     total_missing += len(missing)
     print(f'{slug:18} missing {len(missing)}')

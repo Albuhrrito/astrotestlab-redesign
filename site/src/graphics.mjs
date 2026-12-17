@@ -255,7 +255,7 @@ export function custodyFlow(units, flow) {
   const unitBox = (u) => `<g class="unit" data-unit="${u.id}"><rect x="${boxX[u.id]}" y="60" width="${W}" height="220" rx="8"/><text x="${boxX[u.id] + W / 2}" y="92" text-anchor="middle">${esc(u.lead.replace('.', '').toUpperCase())}</text></g>`;
   return `<svg class="custody-svg" viewBox="0 0 1000 300" role="img" aria-labelledby="cf-t cf-d">
   <title id="cf-t">One chain of custody on one campus</title>
-  <desc id="cf-d">${esc(flow.map((s) => s.label).join(' → '))}, moving from the AM production house to the CNC machine shop to the testing laboratory.</desc>
+  <desc id="cf-d">Schematic, not a site plan: the three units on the campus and one unbroken chain of custody, ${esc(flow.map((s) => s.label).join(' → '))}.</desc>
   ${['am', 'cnc', 'lab'].map((id) => unitBox(units.find((u) => u.id === id))).join('')}
   <path class="custody-rail" d="M40 ${y}H960"/>
   <path class="draw custody" pathLength="1" d="M40 ${y}H960"/>

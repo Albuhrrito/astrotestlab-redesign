@@ -54,10 +54,11 @@ export const table = ({ columns, rows, caption, id, cls = '', rowAttrs }) => `
 </div>`;
 
 export const steps = (stepsArr, { id, label } = {}) => `
-<ol class="steps" data-scrub="pass" data-steps${id ? ` id="${id}"` : ''}${label ? ` aria-label="${esc(label)}"` : ''}>
-  <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+<div class="steps-wrap" data-scrub="pass" data-steps${id ? ` id="${id}"` : ''}>
+<span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+<ol class="steps"${label ? ` aria-label="${esc(label)}"` : ''}>
   ${stepsArr.map((s, i) => `<li class="steps__item" data-step="${i}"><span class="steps__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${item(s)}</p></li>`).join('')}
-</ol>`;
+</ol></div>`;
 
 export const illustrative = () => `<p class="illus-tag"><span aria-hidden="true">◇</span> ${esc(ctx.site.illustrativeLabel)}</p>`;
 

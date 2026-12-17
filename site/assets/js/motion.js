@@ -4,6 +4,7 @@ const root = document.documentElement;
 const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = mq.matches;
 root.classList.toggle('reduced', reduced);
+root.classList.add('motion');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 // ---------- header ----------

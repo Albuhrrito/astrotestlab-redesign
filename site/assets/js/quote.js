@@ -137,6 +137,7 @@ function mailtoFor(st) {
   return `mailto:${TO}?subject=${encodeURIComponent(tpl(cfg.submission.mailtoSubject, { id: st.id }))}&body=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+let lastPdfUrl = null;
 function confirmState(st) {
   let box = form.querySelector('.q-done');
   if (!box) { box = document.createElement('div'); box.className = 'q-done'; box.setAttribute('tabindex', '-1'); msg.after(box); }
@@ -144,6 +145,7 @@ function confirmState(st) {
   const h = document.createElement('strong'); h.textContent = st.id;
   const p = document.createElement('span'); p.textContent = `${C.totalRow} ${fmt(state.total)}.${C.msgApproval}`;
   box.append(h, p);
+  if (lastPdfUrl) { const a = document.createElement('a'); a.href = lastPdfUrl; a.download = st.id + '.pdf'; a.className = 'link-arrow'; a.textContent = C.pdfButton; box.append(document.createElement('br'), a); }
 }
 
 pdfBtn.addEventListener('click', () => {
@@ -151,7 +153,10 @@ pdfBtn.addEventListener('click', () => {
   say(C.msgBuilding);
   loadPdf().then(async () => {
     const st = stamp(new Date(), cfg.timeZone, cfg.pdf.idPrefix);
-    (await makePdf(st)).save(st.id + '.pdf');
+    const doc = await makePdf(st);
+    if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
+    lastPdfUrl = URL.createObjectURL(doc.output('blob'));
+    doc.save(st.id + '.pdf');
     say(tpl(C.msgSaved, { stamp: st.label }));
     if (cfg.submission.mailtoFallback) { mailBtn.href = mailtoFor(st); mailBtn.hidden = false; mailBtn.title = C.mailtoNote; }
     confirmState(st);

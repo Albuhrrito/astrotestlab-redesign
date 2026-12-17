@@ -64,7 +64,7 @@ export function home(c) {
         <tbody>${c.portfolio.families.map((f) => `<tr data-family="${slug(f.family)}">
           <th scope="row">${esc(f.family)}</th>
           <td class="num-col"><span class="meter" style="--v:${(f.alloys.length / max).toFixed(3)}" aria-hidden="true"></span><span class="meter__n">${f.alloys.length}</span></td>
-          <td><ul class="chips">${f.alloys.map((a) => `<li class="chip" data-alloy>${esc(a)}</li>`).join('<span class="sr-sep">, </span>')}</ul></td></tr>`).join('')}</tbody>
+          <td><ul class="chips">${f.alloys.map((a) => `<li class="chip" data-alloy>${esc(a)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody>
       </table>
     </div>
   </div>
@@ -96,7 +96,7 @@ ${closing(c.closing, figure(G.stressStrain(['Modulus', 'Yield', 'UTS', 'Elongati
 // ======================= DEPLOYABLE LAB =======================
 export function deployableLab(c) {
   const mod = (m, kind) => `<article class="module module--${kind}" id="module-${m.id}">
-    <h4 class="h4">${esc(m.title)}</h4>${m.titleNote ? `<p class="fine">${esc(m.titleNote)}</p>` : ''}${list(m.items)}</article>`;
+    <h4 class="h4">${esc(m.title)}</h4>${list(m.items)}</article>`;
   const btn = (m, kind) => `<a class="lab-node lab-node--${kind}" href="#module-${m.id}" data-node="${m.id}"><span>${esc(m.title)}</span></a>`;
   const core = c.modules.core;
   return {
@@ -109,7 +109,7 @@ export function deployableLab(c) {
       <p class="hero__lede">${rich(c.hero.lede)}</p>
       ${ctaRow([c.hero.cta])}
     </div>
-    <div class="hero__art">${G.factoryPlan()}</div>
+    <div class="hero__art">${figure(G.factoryPlan(), { illus: true, cls: 'fig--plan' })}</div>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ export function deployableLab(c) {
 <section class="band band--deep" aria-labelledby="mod-title">
   <div class="wrap">
     ${head({ eyebrow: c.modules.eyebrow, title: c.modules.title, id: 'mod-title', lede: c.modules.lede })}
-    <div class="lab-map" data-reveal aria-label="Lab layout: select a module to read its capabilities">
+    <div class="lab-map" data-reveal role="group" aria-label="Lab layout: select a module to read its capabilities">
       <div class="lab-map__core"><p class="lab-map__label">${esc(c.modules.coreLabel)}</p>
         <div class="lab-map__ring">${core.filter((m) => m.id !== 'cobot').map((m) => btn(m, 'core')).join('')}</div>
         <div class="lab-map__hub">${btn(core.find((m) => m.id === 'cobot'), 'hub')}</div>
@@ -324,7 +324,7 @@ export function quickTurn(c) {
 <section class="band band--deep" id="volumes" aria-labelledby="vol-title">
   <div class="wrap">
     <header class="sec-head"><p class="eyebrow">SLS · FDM · Composites · Ceramics · LPBF</p><h2 class="h2" id="vol-title">${esc(c.volumes.title)}</h2><p class="lede">${esc(c.volumes.hint)}</p></header>
-    <div class="vol-tools" role="group" aria-label="Highlight a system">
+    <div class="vol-tools" role="group" aria-label="Highlight a system" data-vol-tools hidden>
       ${c.volumes.items.map((v) => `<button type="button" class="filter__btn" aria-pressed="false" data-vol-btn="${v.id}">${esc(v.label)}</button>`).join('')}
     </div>
     ${figure(G.volumes(c.volumes.items), { cls: 'fig--vol' })}
@@ -378,7 +378,7 @@ export function whyAstro(c) {
   <div class="wrap">
     ${head({ eyebrow: c.campus.eyebrow, title: c.campus.title, id: 'cp-title', lede: c.campus.intro })}
     <ol class="parts">${c.campus.units.map((u, i) => `<li class="part" data-reveal style="--d:${i}"><span class="part__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><p>${item(u)}</p></li>`).join('')}</ol>
-    ${figure(G.custodyFlow(c.campus.units, c.campus.flow), { cls: 'fig--custody', caption: c.campus.outro }).replace('<figure', '<figure data-scrub="pass"')}
+    ${figure(G.custodyFlow(c.campus.units, c.campus.flow), { cls: 'fig--custody', caption: c.campus.outro, illus: true }).replace('<figure', '<figure data-scrub="pass"')}
   </div>
 </section>
 
@@ -417,9 +417,9 @@ export function instantQuote(page, q) {
   const row = (it) => `<div class="q-row" data-item="${esc(it.id)}">
       <span class="q-row__name" id="qn-${it.id}">${esc(it.name)}</span>
       <span class="q-row__price">${money(it.price)}</span>
-      <span class="q-qty"><button type="button" class="q-qty__btn" data-dec aria-label="${esc(C.stepperFewer)}">−</button><input class="q-qty__in" inputmode="numeric" value="0" aria-label="${esc(C.qtyLabel.replace('{name}', it.name))}" data-qty><button type="button" class="q-qty__btn" data-inc aria-label="${esc(C.stepperMore)}">+</button></span>
+      <span class="q-qty"><button type="button" class="q-qty__btn" data-dec aria-label="${esc(C.stepperFewer + ': ' + it.name)}">−</button><input class="q-qty__in" inputmode="numeric" value="0" aria-label="${esc(C.qtyLabel.replace('{name}', it.name))}" data-qty><button type="button" class="q-qty__btn" data-inc aria-label="${esc(C.stepperMore + ': ' + it.name)}">+</button></span>
       <span class="q-row__line" data-line aria-hidden="true">$0</span>
-    </div>${it.params ? `<div class="q-params" data-params="${esc(it.id)}">${it.params.map((p, i) => `<label class="field"><span class="field__label">${esc(p.label)}</span><input class="q-in" data-param="${esc(p.label)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></label>`).join('')}</div>` : ''}`;
+    </div>${it.params ? `<div class="q-params" data-params="${esc(it.id)}" role="group" aria-labelledby="qn-${it.id}">${it.params.map((p, i) => `<label class="field"><span class="field__label">${esc(p.label)}</span><input class="q-in" data-param="${esc(p.label)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></label>`).join('')}</div>` : ''}`;
   const summary = (label, id, attrs = '') => `<div class="q-sum__row"${attrs}><span>${esc(label)}</span><span id="${id}">$0</span></div>`;
   return {
     bodyClass: 'iq', scripts: ['quote.js'],

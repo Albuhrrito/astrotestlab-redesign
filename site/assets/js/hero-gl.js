@@ -70,11 +70,14 @@ void main(){
     gl.uniform1f(uS, Math.max(w / 1600, hgt / 900));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  const loop = (t) => { frame(t); if (visible && !document.hidden) raf = requestAnimationFrame(loop); };
+  // twinkle runs for a few seconds only (no endless ambient loop); afterwards the glow follows scroll
+  let t0 = null, last = 0;
+  const loop = (t) => { if (t0 === null) t0 = t; last = t; frame(t); if (visible && !document.hidden && t - t0 < 6000) raf = requestAnimationFrame(loop); };
+  window.addEventListener('scroll', () => { if (visible && t0 !== null) { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => frame(last)); } }, { passive: true });
   new ResizeObserver(resize).observe(canvas);
   resize();
   canvas.classList.add('is-ready');
   if (reduced) { frame(0); return; }
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(loop); }).observe(hero);
-  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && visible) raf = requestAnimationFrame(loop); });
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && t0 === null) raf = requestAnimationFrame(loop); }).observe(hero);
+  
 }
