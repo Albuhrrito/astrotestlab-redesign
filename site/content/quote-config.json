@@ -174,5 +174,11 @@
   "endpoint": "",
   "mailtoFallback": true,
   "mailtoSubject": "Quote request {id}"
+ },
+ "afterPromotion": {
+  "_comment": "Applied automatically once discount.endsAt has passed. Live site behaviour only hid the discount row; the rest is the default chosen for Q4.",
+  "headline": "Instant Quote",
+  "hidePoNote": true,
+  "hidePills": true
  }
 }

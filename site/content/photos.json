@@ -1,0 +1,337 @@
+{
+ "launch": {
+  "source": "019_Rocket_launching_into_night_sky_ba39bd6f.jpg",
+  "width": 1376,
+  "height": 768,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "launch-800.webp",
+    "bytes": 28806
+   },
+   {
+    "w": 1376,
+    "file": "launch-1376.webp",
+    "bytes": 70544
+   }
+  ],
+  "jpg": "launch-1376.jpg"
+ },
+ "falling": {
+  "source": "030_Man_falling_from_space.jpeg",
+  "width": 1792,
+  "height": 1024,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "falling-800.webp",
+    "bytes": 18372
+   },
+   {
+    "w": 1600,
+    "file": "falling-1600.webp",
+    "bytes": 50004
+   },
+   {
+    "w": 1792,
+    "file": "falling-1792.webp",
+    "bytes": 57426
+   }
+  ],
+  "jpg": "falling-1600.jpg"
+ },
+ "falling-2": {
+  "source": "046_Man_falling_space_2.jpeg",
+  "width": 1792,
+  "height": 1024,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "falling-2-800.webp",
+    "bytes": 52400
+   },
+   {
+    "w": 1600,
+    "file": "falling-2-1600.webp",
+    "bytes": 186604
+   },
+   {
+    "w": 1792,
+    "file": "falling-2-1792.webp",
+    "bytes": 232516
+   }
+  ],
+  "jpg": "falling-2-1600.jpg"
+ },
+ "polaris-lab": {
+  "source": "033_ASTRO-Polaris-Lab-Hero-2560x1440.jpg",
+  "width": 2500,
+  "height": 1406,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "polaris-lab-800.webp",
+    "bytes": 38506
+   },
+   {
+    "w": 1600,
+    "file": "polaris-lab-1600.webp",
+    "bytes": 115018
+   },
+   {
+    "w": 2400,
+    "file": "polaris-lab-2400.webp",
+    "bytes": 185830
+   }
+  ],
+  "jpg": "polaris-lab-1600.jpg"
+ },
+ "lab-floor": {
+  "source": "047_Aerospace_additive_manufacturing__4c9dd05d.jpg",
+  "width": 1376,
+  "height": 768,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "lab-floor-800.webp",
+    "bytes": 26050
+   },
+   {
+    "w": 1376,
+    "file": "lab-floor-1376.webp",
+    "bytes": 58224
+   }
+  ],
+  "jpg": "lab-floor-1376.jpg"
+ },
+ "evidence-hologram": {
+  "source": "021_ASTRO-Deployable-Lab-Hologram-Banner-Steel-Logo-v2.jpg",
+  "width": 2500,
+  "height": 1000,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "evidence-hologram-800.webp",
+    "bytes": 21802
+   },
+   {
+    "w": 1600,
+    "file": "evidence-hologram-1600.webp",
+    "bytes": 75518
+   },
+   {
+    "w": 2400,
+    "file": "evidence-hologram-2400.webp",
+    "bytes": 131038
+   }
+  ],
+  "jpg": "evidence-hologram-1600.jpg"
+ },
+ "pathfinder": {
+  "source": "020_mpkR4hDXkHl7XW3Xyqvuk7TtF2lxnlyxKJ_EySdtXnon_E86pkChi7BhwUh0CRvel_2JwRQO64L2BLbc.jpg",
+  "width": 1920,
+  "height": 560,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "pathfinder-800.webp",
+    "bytes": 17224
+   },
+   {
+    "w": 1600,
+    "file": "pathfinder-1600.webp",
+    "bytes": 46334
+   },
+   {
+    "w": 1920,
+    "file": "pathfinder-1920.webp",
+    "bytes": 60680
+   }
+  ],
+  "jpg": "pathfinder-1600.jpg"
+ },
+ "test-lab": {
+  "source": "026_Engineer_monitoring_mechanical_t__30ec756d.jpg",
+  "width": 1376,
+  "height": 768,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "test-lab-800.webp",
+    "bytes": 29256
+   },
+   {
+    "w": 1376,
+    "file": "test-lab-1376.webp",
+    "bytes": 62300
+   }
+  ],
+  "jpg": "test-lab-1376.jpg"
+ },
+ "printed-parts": {
+  "source": "022_Advanced_Manufacturing_Showcase_1_.png",
+  "width": 2007,
+  "height": 783,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "printed-parts-800.webp",
+    "bytes": 20126
+   },
+   {
+    "w": 1600,
+    "file": "printed-parts-1600.webp",
+    "bytes": 61108
+   },
+   {
+    "w": 2007,
+    "file": "printed-parts-2007.webp",
+    "bytes": 85116
+   }
+  ],
+  "jpg": "printed-parts-1600.jpg"
+ },
+ "sls": {
+  "source": "023_Premium_Dark_3D_Printing_Lab.png",
+  "width": 1672,
+  "height": 941,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "sls-800.webp",
+    "bytes": 27808
+   },
+   {
+    "w": 1600,
+    "file": "sls-1600.webp",
+    "bytes": 69140
+   },
+   {
+    "w": 1672,
+    "file": "sls-1672.webp",
+    "bytes": 73312
+   }
+  ],
+  "jpg": "sls-1600.jpg"
+ },
+ "fdm-bracket": {
+  "source": "036_Large_3D-Printed_Bracket_in_a_Moody_Factory.png",
+  "width": 1915,
+  "height": 820,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "fdm-bracket-800.webp",
+    "bytes": 15026
+   },
+   {
+    "w": 1600,
+    "file": "fdm-bracket-1600.webp",
+    "bytes": 37888
+   },
+   {
+    "w": 1915,
+    "file": "fdm-bracket-1915.webp",
+    "bytes": 46752
+   }
+  ],
+  "jpg": "fdm-bracket-1600.jpg"
+ },
+ "cf-bracket": {
+  "source": "031_s-Y9kx8E53Qvc5Lzzbd71NEwJuLk3_kicEsoxMGTx6ttcNlzTZFQulxhr8x0Xa5m-hj7A3cdFeGyGtUp.jpg",
+  "width": 1200,
+  "height": 675,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "cf-bracket-800.webp",
+    "bytes": 43814
+   },
+   {
+    "w": 1200,
+    "file": "cf-bracket-1200.webp",
+    "bytes": 78992
+   }
+  ],
+  "jpg": "cf-bracket-1200.jpg"
+ },
+ "ceramics": {
+  "source": "027_make_it_ultra_wide_and_4b17d57c.jpg",
+  "width": 1792,
+  "height": 592,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "ceramics-800.webp",
+    "bytes": 3908
+   },
+   {
+    "w": 1600,
+    "file": "ceramics-1600.webp",
+    "bytes": 8972
+   },
+   {
+    "w": 1792,
+    "file": "ceramics-1792.webp",
+    "bytes": 10582
+   }
+  ],
+  "jpg": "ceramics-1600.jpg"
+ },
+ "test-frame": {
+  "source": "044_ASTRO-Why-DEEP-Testing-Hero-2560x1440.jpg",
+  "width": 2500,
+  "height": 1406,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "test-frame-800.webp",
+    "bytes": 36436
+   },
+   {
+    "w": 1600,
+    "file": "test-frame-1600.webp",
+    "bytes": 100782
+   },
+   {
+    "w": 2400,
+    "file": "test-frame-2400.webp",
+    "bytes": 159862
+   }
+  ],
+  "jpg": "test-frame-1600.jpg"
+ },
+ "rig-lab": {
+  "source": "025_Aerospace_engineering_laboratory__5e95f891.jpg",
+  "width": 1376,
+  "height": 768,
+  "alt": "",
+  "webp": [
+   {
+    "w": 800,
+    "file": "rig-lab-800.webp",
+    "bytes": 51256
+   },
+   {
+    "w": 1376,
+    "file": "rig-lab-1376.webp",
+    "bytes": 122120
+   }
+  ],
+  "jpg": "rig-lab-1376.jpg"
+ }
+}

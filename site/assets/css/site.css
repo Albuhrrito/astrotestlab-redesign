@@ -588,3 +588,26 @@ html:not(.js) .menu-btn { display: none; }
 /* scroll cue: finite */
 .scroll-cue span { animation-iteration-count: 3; }
 .fig--plan figcaption { justify-content: flex-end; }
+
+/* ---------- ASTRO photos ---------- */
+.photo, .photo img { display: block; width: 100%; height: 100%; }
+.photo img { object-fit: cover; }
+.bg-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.bg-photo::after { content: ''; position: absolute; inset: 0; }
+.hero--photo { min-height: min(88vh, 860px); display: flex; align-items: flex-end; }
+.hero--photo > .wrap { position: relative; z-index: 1; }
+.hero--photo .bg-photo::after { background: linear-gradient(90deg, rgba(5, 7, 10, .94) 0%, rgba(5, 7, 10, .78) 42%, rgba(5, 7, 10, .25) 100%), linear-gradient(0deg, var(--void) 0%, rgba(5, 7, 10, 0) 38%); }
+@media (max-width: 900px) { .hero--photo .bg-photo::after { background: linear-gradient(0deg, var(--void) 8%, rgba(5, 7, 10, .82) 60%, rgba(5, 7, 10, .6) 100%); } }
+.band--photo { overflow: hidden; padding: clamp(120px, 22vh, 260px) 0; }
+.band--photo > .wrap { position: relative; z-index: 1; }
+.band--photo .bg-photo::after { background: linear-gradient(90deg, rgba(5, 7, 10, .9) 0%, rgba(5, 7, 10, .55) 55%, rgba(5, 7, 10, .82) 100%), linear-gradient(180deg, var(--void) 0%, rgba(5, 7, 10, 0) 22%, rgba(5, 7, 10, 0) 78%, var(--void) 100%); }
+.closing--photo .bg-photo::after { background: linear-gradient(180deg, var(--void) 0%, rgba(5, 7, 10, .62) 30%, rgba(5, 7, 10, .62) 70%, var(--void) 100%); }
+.closing--photo .closing__inner { z-index: 1; }
+.media { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-top: clamp(32px, 6vh, 64px); background: var(--panel); }
+.media--wide { aspect-ratio: 16 / 7; }
+.media--banner { aspect-ratio: 21 / 7; }
+.media--process { margin: 0 0 clamp(32px, 6vh, 56px); }
+.evidence .media--banner { margin: 0 0 clamp(32px, 6vh, 56px); }
+@media (max-width: 700px) { .media--wide, .media--banner { aspect-ratio: 16 / 9; } }
+.band--curve { padding: clamp(60px, 10vh, 120px) 0 0; }
+.band--curve .fig--closing { margin-bottom: 0; }

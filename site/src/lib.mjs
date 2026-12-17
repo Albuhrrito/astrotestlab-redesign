@@ -1,6 +1,16 @@
 // Shared HTML helpers, layout and components. No copy lives here: all text comes from content/*.json.
 
-export const ctx = { base: '', site: null, assetVersion: '0' };
+export const ctx = { base: '', site: null, assetVersion: '0', photos: {} };
+
+// Responsive ASTRO photo (site/content/photos.json). alt is empty on the live site: these are decorative.
+export function photo(key, { sizes = '100vw', cls = '', eager = false } = {}) {
+  const p = ctx.photos[key];
+  if (!p) throw new Error('unknown photo ' + key);
+  const src = (f) => `${ctx.base}/photos/${f}`;
+  const h = Math.round(p.height * Math.min(1600, p.width) / p.width);
+  return `<picture class="photo ${cls}"><source type="image/webp" srcset="${p.webp.map((f) => `${src(f.file)} ${f.w}w`).join(', ')}" sizes="${sizes}"><img src="${src(p.jpg)}" alt="${esc(p.alt)}" width="${Math.min(1600, p.width)}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
+}
+export const bgPhoto = (key, eager = false) => `<div class="bg-photo" aria-hidden="true">${photo(key, { eager })}</div>`;
 
 export const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -65,9 +75,9 @@ export const illustrative = () => `<p class="illus-tag"><span aria-hidden="true"
 export const figure = (svg, { caption, cls = '', illus = false, id } = {}) =>
   `<figure class="fig ${cls}"${id ? ` id="${id}"` : ''}>${svg}${(caption || illus) ? `<figcaption>${caption ? `<span>${rich(caption)}</span>` : ''}${illus ? illustrative() : ''}</figcaption>` : ''}</figure>`;
 
-export const closing = ({ title, ctas, tagline, eyebrow: e }, graphic = '') => `
-<section class="closing" aria-labelledby="closing-title">
-  <div class="closing__horizon" aria-hidden="true"></div>
+export const closing = ({ title, ctas, tagline, eyebrow: e }, graphic = '', photoKey = '') => `
+<section class="closing${photoKey ? ' closing--photo' : ''}" aria-labelledby="closing-title">
+  ${photoKey ? bgPhoto(photoKey) : '<div class="closing__horizon" aria-hidden="true"></div>'}
   <div class="wrap closing__inner">
     ${graphic}
     ${eyebrow(e)}

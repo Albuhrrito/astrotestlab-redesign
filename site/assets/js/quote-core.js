@@ -51,6 +51,14 @@ export function computeQuote(config, qty, promo) {
   return { tests, fee, disc, total: tests - disc + fee, items };
 }
 
+/** Page state before/after the promotion end date (headline, PO note, pills). */
+export function promoView(config, promo) {
+  const a = config.afterPromotion || {};
+  return promo
+    ? { headline: config.copy.headline, showPoNote: true, showPills: true, showDiscount: true, note: config.discount.noteActive }
+    : { headline: a.headline || config.copy.headline, showPoNote: !a.hidePoNote, showPills: !a.hidePills, showDiscount: false, note: config.discount.noteExpired };
+}
+
 export const EMAIL_RE = /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/;
 
 /** Pacific-time stamp and quote id, as in the live tool. */

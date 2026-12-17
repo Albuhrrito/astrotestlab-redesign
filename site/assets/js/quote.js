@@ -1,5 +1,5 @@
 // Instant quote UI. Same steps, rules, messages and PDF as the live tool; config in content/quote-config.json.
-import { fmt, sanitizeTyping, clampQty, promoActive, computeQuote, EMAIL_RE, stamp } from './quote-core.js';
+import { fmt, sanitizeTyping, clampQty, promoActive, computeQuote, EMAIL_RE, stamp, promoView } from './quote-core.js';
 
 const cfg = JSON.parse(document.getElementById('quote-config').textContent);
 const form = document.querySelector('[data-quote]');
@@ -13,7 +13,14 @@ const rows = [...form.querySelectorAll('[data-item]')];
 const qtyOf = () => Object.fromEntries(rows.map((r) => [r.dataset.item, r.querySelector('[data-qty]').value]));
 let state = computeQuote(cfg, qtyOf(), promo);
 
-if (!promo) { $('#q-discrow').hidden = true; $('#q-discnote').textContent = cfg.discount.noteExpired; }
+const view = promoView(cfg, promo);
+if (!promo) {
+  $('#q-discrow').hidden = true;
+  $('#q-discnote').textContent = view.note;
+  const h = document.getElementById('q-title'); if (h) h.textContent = view.headline;
+  if (!view.showPoNote) document.querySelectorAll('[data-po-note]').forEach((el) => { el.hidden = true; });
+  if (!view.showPills) form.querySelectorAll('.q-pill').forEach((el) => { el.hidden = true; });
+}
 
 function calc() {
   state = computeQuote(cfg, qtyOf(), promo);

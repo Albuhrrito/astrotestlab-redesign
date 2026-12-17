@@ -29,10 +29,18 @@ jobs:
         run: node site/tests/quote.test.mjs
       - name: Build
         env:
-          # project site: /<repo>; set SITE_BASE to "" (and add SITE_CNAME) when astrotestlab.com points here
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}
-          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
-        run: node site/build.mjs
+          # Launch switch: set the repository variable CUSTOM_DOMAIN (e.g. astrotestlab.com) once DNS points at
+          # GitHub Pages. That builds for the domain root, writes CNAME and turns the preview mode off.
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+        run: |
+          if [ -n "$CUSTOM_DOMAIN" ]; then
+            export SITE_BASE="" SITE_CNAME="$CUSTOM_DOMAIN" SITE_ORIGIN="https://$CUSTOM_DOMAIN" SITE_PREVIEW=false
+          else
+            export SITE_BASE="$PAGES_BASE" SITE_ORIGIN="$PAGES_ORIGIN"
+          fi
+          node site/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/_site

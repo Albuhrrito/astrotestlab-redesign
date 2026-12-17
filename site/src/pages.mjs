@@ -1,4 +1,4 @@
-import { esc, rich, url, head, eyebrow, list, notes, table, steps, figure, closing, ctaRow, button, item, illustrative, slug, ctx } from './lib.mjs';
+import { esc, rich, url, head, eyebrow, list, notes, table, steps, figure, closing, ctaRow, button, item, illustrative, slug, ctx, photo, bgPhoto } from './lib.mjs';
 import * as G from './graphics.mjs';
 
 // ======================= HOME =======================
@@ -20,7 +20,8 @@ export function home(c) {
   <p class="scroll-cue" aria-hidden="true"><span></span>Scroll</p>
 </section>
 
-<section class="band band--services" aria-labelledby="svc-title">
+<section class="band band--services band--photo" aria-labelledby="svc-title">
+  ${bgPhoto('launch')}
   <div class="wrap split">
     <div>
       ${eyebrow(c.services.eyebrow)}
@@ -88,7 +89,11 @@ export function home(c) {
   </div>
 </section>
 
-${closing(c.closing, figure(G.stressStrain(['Modulus', 'Yield', 'UTS', 'Elongation', 'Fracture']).replace('class="curve-svg"', 'class="curve-svg curve-svg--closing"'), { cls: 'fig--closing', illus: true }).replace('<figure', '<figure data-scrub="pass"'))}
+<section class="band band--curve" aria-label="Schematic: loading a specimen to failure">
+  <div class="wrap">${figure(G.stressStrain(['Modulus', 'Yield', 'UTS', 'Elongation', 'Fracture']).replace('class="curve-svg"', 'class="curve-svg curve-svg--closing"'), { cls: 'fig--closing', illus: true }).replace('<figure', '<figure data-scrub="pass"')}</div>
+</section>
+
+${closing(c.closing, '', 'falling')}
 `,
   };
 }
@@ -102,14 +107,12 @@ export function deployableLab(c) {
   return {
     bodyClass: 'dl', scripts: [],
     body: `
-<section class="hero hero--plan" aria-labelledby="hero-title" data-scrub="pass">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
-      <p class="hero__lede">${rich(c.hero.lede)}</p>
-      ${ctaRow([c.hero.cta])}
-    </div>
-    <div class="hero__art">${figure(G.factoryPlan(), { illus: true, cls: 'fig--plan' })}</div>
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+  ${bgPhoto('polaris-lab', true)}
+  <div class="wrap">
+    <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
+    <p class="hero__lede">${rich(c.hero.lede)}</p>
+    ${ctaRow([c.hero.cta])}
   </div>
 </section>
 
@@ -117,6 +120,8 @@ export function deployableLab(c) {
   <div class="wrap split">
     ${head({ eyebrow: c.sovereignty.eyebrow, title: c.sovereignty.title, id: 'sov-title' })}
     <div class="split__aside prose" data-reveal>${c.sovereignty.paragraphs.map((p) => `<p>${rich(p)}</p>`).join('')}</div>
+  </div>
+  <div class="wrap"><div class="media media--wide" data-reveal>${photo('lab-floor', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div>
   </div>
 </section>
 
@@ -165,6 +170,7 @@ export function deployableLab(c) {
 <section class="band band--deep evidence" aria-labelledby="ev-title">
   <div class="wrap">
     ${head({ eyebrow: c.evidence.eyebrow, title: c.evidence.title, id: 'ev-title', lede: c.evidence.lede })}
+    <div class="media media--banner" data-reveal>${photo('evidence-hologram', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div>
     <div class="stack">
       ${c.evidence.layers.map((l, i) => `<article class="stack__card" style="--i:${i}">
         <span class="stack__n" aria-hidden="true">L${i + 1}</span>
@@ -184,6 +190,7 @@ export function deployableLab(c) {
     ${head({ eyebrow: c.pathfinder.eyebrow, title: c.pathfinder.title, id: 'pf-title' })}
     <div class="split__aside prose" data-reveal><p>${rich(c.pathfinder.text)}</p></div>
   </div>
+  <div class="wrap"><div class="media media--banner" data-reveal>${photo('pathfinder', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div></div>
 </section>
 
 <section class="band band--deep" aria-labelledby="dep-title">
@@ -200,7 +207,7 @@ export function deployableLab(c) {
   </div>
 </section>
 
-${closing(c.closing)}
+${closing(c.closing, '', 'falling')}
 `,
   };
 }
@@ -217,8 +224,8 @@ export function testingServices(c) {
   return {
     bodyClass: 'ts', scripts: ['explorer.js'],
     body: `
-<section class="hero hero--text" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+  ${bgPhoto('test-lab', true)}
   <div class="wrap">
     <h1 class="hd hd--long" id="hero-title">${esc(c.hero.title)}</h1>
     <div class="split split--hero">
@@ -290,14 +297,16 @@ export function testingServices(c) {
   </div>
 </section>
 
-${closing(c.closing)}
+${closing(c.closing, '', 'falling-2')}
 `,
   };
 }
 
 // ======================= QUICK TURN =======================
 export function quickTurn(c) {
+  const procPhoto = { sls: 'sls', fdm: 'fdm-bracket', cfc: 'cf-bracket', ceramics: 'ceramics' };
   const proc = (p) => `<section class="band process ${p.id === 'lpbf' ? 'band--deep' : ''}" id="${p.id}" aria-labelledby="p-${p.id}">
+    ${procPhoto[p.id] ? `<div class="wrap"><div class="media media--banner media--process" data-reveal>${photo(procPhoto[p.id], { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div></div>` : ''}
     <div class="wrap split">
       <div>
         <h2 class="h2" id="p-${p.id}">${esc(p.title)}</h2>
@@ -313,8 +322,8 @@ export function quickTurn(c) {
   return {
     bodyClass: 'qt', scripts: ['volumes.js'],
     body: `
-<section class="hero hero--text" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+  ${bgPhoto('printed-parts', true)}
   <div class="wrap">
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
     <p class="hero__lede hero__lede--wide">${rich(c.hero.lede)}</p>
@@ -349,7 +358,7 @@ ${c.processes.map(proc).join('')}
   </div>
 </section>
 
-${closing(c.closing)}
+${closing(c.closing, '', 'falling-2')}
 `,
   };
 }
@@ -359,8 +368,8 @@ export function whyAstro(c) {
   return {
     bodyClass: 'wa', scripts: [],
     body: `
-<section class="hero hero--text" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
+<section class="hero hero--text hero--photo" aria-labelledby="hero-title">
+  ${bgPhoto('test-frame', true)}
   <div class="wrap">
     <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
     <p class="hero__caps">${rich(c.hero.lede)}</p>
@@ -395,6 +404,7 @@ export function whyAstro(c) {
     ${head({ eyebrow: c.rigs.eyebrow, title: c.rigs.title, id: 'rg-title' })}
     <div class="split__aside prose" data-reveal><p>${rich(c.rigs.text)}</p></div>
   </div>
+  <div class="wrap"><div class="media media--wide" data-reveal>${photo('rig-lab', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div></div>
 </section>
 
 <section class="band band--deep" aria-labelledby="dp-title">
@@ -404,7 +414,7 @@ export function whyAstro(c) {
   </div>
 </section>
 
-${closing(c.closing)}
+${closing(c.closing, '', 'falling')}
 `,
   };
 }
@@ -429,7 +439,7 @@ export function instantQuote(page, q) {
     <header class="quote__head">
       <h1 class="hd hd--2" id="q-title">${esc(C.headline)}</h1>
       <p class="quote__po">${esc(C.otherTestsBefore)}${mail}${esc(C.otherTestsAfter)}</p>
-      <p class="quote__po">${esc(C.poNote)}</p>
+      <p class="quote__po" data-po-note>${esc(C.poNote)}</p>
     </header>
     <form class="quote__grid" data-quote novalidate onsubmit="return false">
       <div class="quote__main">

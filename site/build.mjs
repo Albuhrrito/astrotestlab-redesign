@@ -40,7 +40,7 @@ fs.writeFileSync(path.join(OUT, 'assets/js/quote-wordmark.js'), `export default 
 const hash = crypto.createHash('sha1');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => e.isDirectory() ? walk(path.join(d, e.name)) : hash.update(fs.readFileSync(path.join(d, e.name))));
 walk(path.join(OUT, 'assets'));
-Object.assign(ctx, { base, site, assetVersion: hash.digest('hex').slice(0, 10) });
+Object.assign(ctx, { base, site, assetVersion: hash.digest('hex').slice(0, 10), photos: read('photos.json') });
 
 const write = (file, html) => {
   const p = path.join(OUT, file);

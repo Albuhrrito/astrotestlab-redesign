@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fmt, sanitizeTyping, clampQty, promoActive, computeQuote, EMAIL_RE, stamp } from '../assets/js/quote-core.js';
+import { fmt, sanitizeTyping, clampQty, promoActive, computeQuote, EMAIL_RE, stamp, promoView } from '../assets/js/quote-core.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cfg = JSON.parse(fs.readFileSync(path.join(here, '../content/quote-config.json'), 'utf8'));
@@ -65,6 +65,10 @@ check('promo 2027-01-01 00:00:00 PST', promoActive(cfg, Date.parse('2027-01-01T0
 const st = stamp(new Date('2026-12-17T01:48:18Z'));
 check('stamp id', st.id, 'ASTRO-Q-20261216-174818');
 check('stamp label', st.label, 'December 16, 2026, 5:48 PM PST');
+
+// page state around the end date (Q4 default)
+check('view during promo', promoView(cfg, true), { headline: 'Quote in 2026, save up to 50% off', showPoNote: true, showPills: true, showDiscount: true, note: cfg.discount.noteActive });
+check('view after promo', promoView(cfg, false), { headline: 'Instant Quote', showPoNote: false, showPills: false, showDiscount: false, note: 'Additional fatigue hours are billed separately.' });
 
 // rates as read from the live page source
 check('rates', cfg.groups.flatMap((g) => g.items.map((i) => i.price)), [50, 150, 300, 250, 300, 250]);
