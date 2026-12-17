@@ -1,0 +1,93 @@
+{
+  "path": "/",
+  "file": "index.html",
+  "meta": {
+    "title": "ASTRO | Qualify Hardware With Confidence",
+    "description": "ASTRO provides deployable additive manufacturing labs, ISO/IEC 17025 testing, material qualification, and quick-turn printing for aerospace and critical hardware."
+  },
+  "hero": {
+    "eyebrow": "Build Your Lab",
+    "title": "INDUSTRIAL SOVEREIGNTY STARTS IN THE LAB.",
+    "lede": "A single organization or an entire nation that can’t qualify its own hardware doesn’t fully own its industry. The ASTRO Deployable Lab puts material, process and part qualification inside your factory, on your soil and under your control.",
+    "cta": { "label": "Explore the Deployable Lab", "href": "/deployable-lab" }
+  },
+  "services": {
+    "eyebrow": "Use Our Services",
+    "title": "THE FASTEST PATH TO THE LAUNCHPAD.",
+    "lede": "Certified mechanical and metallurgical testing for critical applications, advanced materials and novel manufacturing methodologies. Quick-turn, data-driven qualification from coupon to full system integration.",
+    "cta": { "label": "Request Testing", "href": "mailto:sales@astrotestlab.com?subject=Testing%20Request" }
+  },
+  "sides": {
+    "eyebrow": "WHAT EACH SIDE DELIVERS",
+    "lab": {
+      "title": "DEPLOYABLE AM QUALIFICATION LAB",
+      "text": "A turnkey qualification lab installed inside your production facility and run by cobots. The standard core covers parameter-development builds, tensile and fatigue testing, automated metallographic prep and metallurgical analysis, and dimensional inspection. X-ray CT and powder characterization are available as modular add-ons. Every lab connects to the ASTRO evidence network, and engineers in Los Angeles review and sign off the results.",
+      "bullets": [
+        "Material qualification, process qualification and part conformance at the point of manufacture",
+        "Built on NASA-STD-6030 and ASTM F42 practice, adapted to OEM requirements",
+        "Each coupon, build and test is recorded as traceable qualification evidence",
+        "Taking orders for deployment as soon as 2027"
+      ],
+      "cta": { "label": "Learn more", "href": "/deployable-lab" }
+    },
+    "testing": {
+      "title": "TESTING SERVICES: AVAILABLE NOW",
+      "text": "Mechanical and metallurgical testing for AM and conventionally processed metals and polymers, from cryogenic to elevated temperatures.",
+      "bullets": [
+        "Tensile at ambient, elevated and cryogenic temperatures",
+        "High-cycle (load-controlled) and low-cycle (strain-controlled) fatigue",
+        "Compression, bend, Charpy impact and hardness",
+        "Metallography, porosity, grain size, surface roughness",
+        "Powder characterization",
+        "Specimen machining, wire EDM, finishing and thermal cycling",
+        "Test matrices designed for specific materials to a hardware's proposed limit",
+        "Building custom rigs and fixturing for full application hardware",
+        "Development of internal specs for post-processing and thermal conditioning"
+      ],
+      "cta": { "label": "View Testing Services", "href": "/testing-services" }
+    }
+  },
+  "portfolio": {
+    "eyebrow": "WHAT WE QUALIFY",
+    "title": "MATERIAL DEVELOPMENT PORTFOLIO",
+    "processesLabel": "Processes:",
+    "processes": ["LPBF", "EBM", "DED"],
+    "columns": ["Family", "Alloys"],
+    "families": [
+      { "family": "Aluminum", "alloys": ["AlSi10Mg", "AlSi7Mg / F357", "A20X", "A205", "CP1", "Scalmalloy", "Al 4047", "Al 6061", "A6061-RAM2", "Al 7075", "7A77", "AlSi12", "2319", "5356"] },
+      { "family": "Nickel", "alloys": ["Inconel 625", "Inconel 718", "Inconel 738LC", "Inconel 939", "Hastelloy X", "Hastelloy C-22", "Hastelloy C-276", "Haynes 230", "Haynes 282", "ABD-900", "CM247LC", "René 41", "Monel K-500", "Waspaloy", "Haynes 214", "IN713C", "Inconel 600"] },
+      { "family": "Cobalt", "alloys": ["L-605 / Haynes 25", "Haynes 188", "MM509", "CoCrMo", "Stellite 6"] },
+      { "family": "Steel", "alloys": ["316L", "304L", "15-5 PH", "17-4 PH", "310", "420", "H13", "M300 maraging (1.2709)", "4340", "Custom 465", "A286", "Ferrium M54 or C64", "4140", "H11", "M2"] },
+      { "family": "Titanium", "alloys": ["Ti-6Al-4V (Grade 5)", "Ti-6Al-4V ELI (Grade 23)", "CP-Ti (Grade 2)", "Ti-6Al-2Sn-4Zr-2Mo", "Ti-5553", "CP-Ti Grade 1", "Ti-48Al-2Cr-2Nb"] },
+      { "family": "Copper", "alloys": ["GRCop-42", "GRCop-84", "CuCrZr", "C18150", "pure copper (C10100)", "CuNi2SiCr", "CuSn10", "CuNi"] },
+      { "family": "Iron-Nickel", "alloys": ["Invar 36", "FeNi"] },
+      { "family": "Refractory", "alloys": ["C103 (Nb)", "Tantalum", "Tungsten", "Molybdenum", "Nb-1Zr", "Ta-10W", "Rhenium", "W-Ni-Fe heavy alloys"] },
+      { "family": "Soft Magnetic", "alloys": ["Fe-3Si", "Fe-6.5Si"] },
+      { "family": "Shape Memory", "alloys": ["NiTi (Nitinol)"] },
+      { "family": "Nuclear-Grade", "alloys": ["316H", "Alloy 800H", "Grade 91", "Zircaloy"] }
+    ]
+  },
+  "chain": {
+    "eyebrow": "THE QUALIFICATION CHAIN",
+    "title": "FROM POWDER TO SIGNED CERTIFICATE",
+    "stages": [
+      { "title": "Feedstock", "text": "PSD, morphology, flow, apparent and tap density, chemistry of composition." },
+      { "title": "Process", "text": "Parameter windows, witness coupons, build-to-build and machine-to-machine variability." },
+      { "title": "Material properties", "text": "Static, fatigue and fracture-relevant properties across orientation, location, tool path or other parameters." },
+      { "title": "Part conformance", "text": "First article inspection, dimensional and surface metrology, volumetric defect evaluation." },
+      { "title": "Qualification", "text": "ASTRO engineering review, disposition and a traceable data package." }
+    ]
+  },
+  "stats": [
+    { "value": 120, "suffix": "+", "label": "customers" },
+    { "value": 60, "suffix": "+", "label": "ALLOYS" }
+  ],
+  "closing": {
+    "title": "WE PUSH YOUR SPECIMENS TO FAILURE, SO YOUR HARDWARE DOESN’T FAIL.",
+    "ctas": [
+      { "label": "Request a Quote", "href": "mailto:sales@astrotestlab.com?subject=Quote%20Request" },
+      { "label": "Talk to an Engineer", "href": "mailto:sales@astrotestlab.com?subject=Talk%20to%20an%20Engineer" }
+    ],
+    "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH."
+  }
+}

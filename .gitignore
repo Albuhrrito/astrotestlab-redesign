@@ -1,0 +1,6 @@
+# build output
+site/_site/
+node_modules/
+# local-only: captures of the live site (third-party images) and internal planning documents
+reference/
+docs/

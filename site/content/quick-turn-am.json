@@ -1,0 +1,132 @@
+{
+  "path": "/quick-turn-am",
+  "file": "quick-turn-am.html",
+  "meta": {
+    "title": "Quick-Turn Printing | SLS, Large-Format FDM, Composites, Ceramics, Metal LPBF | ASTRO — ASTRO",
+    "description": "Fast-turn SLS, meter-scale FDM, continuous fiber composites, technical ceramics and metal LPBF parameter development, plus reverse engineering from 3D scans. Engineered, printed, inspected and tested in Los Angeles."
+  },
+  "hero": {
+    "title": "Quick Turn Printing",
+    "lede": "ASTRO prints functional polymer, composite and ceramic parts for prototypes, tooling, fixtures and production runs. Our metal LPBF systems are dedicated to parameter development for new alloys. And because our test lab is under the same roof, you can get measured properties from the same build that produced your part. Engineered, printed, inspected and tested under one roof."
+  },
+  "volumes": {
+    "title": "Build volumes at one scale",
+    "hint": "Select a system to see its stated build volume. Drawn to a common scale from the dimensions in the tables below.",
+    "items": [
+      { "id": "sls-std", "section": "sls", "label": "SLS, standard format", "shape": "box", "w": 165, "d": 165, "h": 300, "text": "165 × 165 × 300 mm (8.2 L)" },
+      { "id": "sls-lg", "section": "sls", "label": "SLS, large format", "shape": "box", "w": 330, "d": 330, "h": 565, "text": "330 × 330 × 565 mm (61.5 L)" },
+      { "id": "fdm", "section": "fdm", "label": "Large-format FDM", "shape": "box", "w": 800, "d": 800, "h": 1000, "text": "800 × 800 × 1000 mm (640 L)" },
+      { "id": "cfc", "section": "cfc", "label": "Continuous fiber composites", "shape": "box", "w": 300, "d": 300, "h": 245, "text": "300 × 300 × 245 mm" },
+      { "id": "cer", "section": "ceramics", "label": "Technical ceramics", "shape": "box", "w": 200, "d": 200, "h": 200, "text": "200 × 200 × 200 mm" },
+      { "id": "lpbf", "section": "lpbf", "label": "Metal LPBF", "shape": "cyl", "w": 100, "d": 100, "h": 100, "text": "Ø100 × 100 mm" }
+    ]
+  },
+  "processes": [
+    { "id": "sls", "title": "SELECTIVE LASER SINTERING", "intro": "Powder-bed fusion of thermoplastics with no support structures, for complex, nested and enclosed geometry with near-isotropic properties.",
+      "columns": ["Parameter", "Standard Format", "Large Format"],
+      "rows": [
+        ["Build volume (W × D × H)", "165 × 165 × 300 mm (8.2 L)", "330 × 330 × 565 mm (61.5 L)"],
+        ["Layer thickness", "110 µm", "110 µm"],
+        ["Print environment", "Air or nitrogen", "Nitrogen"]
+      ],
+      "notes": [
+        { "lead": "Materials:", "text": "PA12 (nylon 12), PA11 (nylon 11), glass-filled PA12, carbon-filled PA, TPU (flexible)" },
+        { "lead": "Best for:", "text": "ducting, enclosures, snap-fit and living-hinge parts, brackets, clips, lattice parts, high-volume production batches nested in a single build." },
+        { "lead": "Finishing:", "text": "media blasting, vapor smoothing, dyeing, painting and coating, sealing and impregnation for fluid-tight parts." }
+      ] },
+    { "id": "fdm", "title": "LARGE-FORMAT FDM", "intro": "Extrusion-based printing of thermoplastics, for parts up to 1 meter tall in a single piece.",
+      "columns": ["Parameter", "Value"],
+      "rows": [
+        ["Build volume (W × D × H)", "800 × 800 × 1000 mm (640 L)"],
+        ["Layer height", "Down to 0.05 mm"]
+      ],
+      "notes": [
+        { "lead": "Best for:", "text": "layup and trim tooling, drill guides, assembly and inspection fixtures, large housings, full-scale form-and-fit mockups, display and exhibit hardware." },
+        { "lead": "Engineering controls:", "text": "build orientation chosen for load path, since FDM is anisotropic and Z-direction strength is typically the limiting case. Infill, wall count and raster angle are specified to the load case." }
+      ] },
+    { "id": "cfc", "title": "CONTINUOUS FIBER COMPOSITES", "intro": "Composite fiber co-extrusion lays continuous carbon or glass fiber, impregnated with a thermoplastic matrix, along programmed load paths inside the part. A second nozzle prints the thermoplastic body around the reinforcement, so fiber goes only where the load is.",
+      "columns": ["Parameter", "Value"],
+      "rows": [
+        ["Build volume (W × D × H)", "300 × 300 × 245 mm"],
+        ["Minimum layer thickness", "50 µm"],
+        ["Reinforcement", "Continuous carbon fiber, continuous glass fiber"],
+        ["Matrix / body materials", "PLA, PETG, PC, PA, carbon-filled PA, glass-filled PETG"],
+        ["Build environment", "Enclosed, actively heated chamber"]
+      ],
+      "notes": [
+        { "lead": "Print modes:", "text": "thermoplastic only for fast prototypes, fiber plus thermoplastic for reinforced parts, and all-fiber for maximum stiffness and strength." },
+        { "lead": "Best for:", "text": "lightweight brackets and mounts, end-of-arm tooling, fixtures, drone and robotics structures, and replacements for machined aluminum parts." },
+        { "lead": "Verified, not assumed:", "text": "composite properties are measured in our lab, with tensile per ASTM D3039 and flexural per ASTM D790, on coupons printed with the same fiber layout as the part." }
+      ] },
+    { "id": "ceramics", "title": "TECHNICAL CERAMICS", "intro": "Material-extrusion printing of highly loaded ceramic and metal filaments.",
+      "columns": ["Parameter", "Value"],
+      "rows": [
+        ["Build volume (W × D × H)", "200 × 200 × 200 mm"],
+        ["Process", "Ceramic and metal filament extrusion (FFF)"],
+        ["Ceramics", "Alumina (Al2O3), zirconia (ZrO2), silicon carbide (SiC)"],
+        ["Metals", "Ti-6Al-4V, 316L, 17-4 PH, copper"]
+      ],
+      "notes": [
+        { "lead": "Workflow:", "text": "print, then debind and sinter through qualified partners, then inspect for density, shrinkage and dimensions." },
+        { "lead": "Best for:", "text": "high-temperature fixtures and insulators, wear components, thermal management parts, nozzles, and chemically inert hardware." }
+      ] },
+    { "id": "lpbf", "title": "METAL LPBF FOR MATERIAL PARAMETER DEVELOPMENT", "intro": "Open-parameter LPBF systems dedicated to developing and qualifying parameter sets for new, custom and hard-to-print alloys. Every process parameter is engineer-controlled. The small build envelope keeps powder quantities low, so a new alloy can be screened with just a few kilograms of powder or less.",
+      "columns": ["Parameter", "Value"],
+      "rows": [
+        ["Build envelope", "Ø100 × 100 mm"],
+        ["Layer thickness", "15–100 µm"],
+        ["Scan system", "Galvo scan head with F-theta lens"],
+        ["Process gas", "Argon"],
+        ["Parameters", "Fully open: laser power, scan speed, hatch spacing, layer thickness, scan strategy, contour and infill"]
+      ],
+      "workflowTitle": "Development workflow:",
+      "workflow": [
+        { "lead": "Feedstock baseline.", "text": "PSD, morphology, flow and density, chemical composition of the incoming powder lot." },
+        { "lead": "Single-track and single-layer screening.", "text": "Melt-pool width, depth and stability across laser power and scan speed." },
+        { "lead": "Density-cube DOE.", "text": "Designed experiments across power, speed, hatch and layer thickness, mapped against volumetric energy density." },
+        { "lead": "Process window definition.", "text": "Density, porosity type (lack of fusion vs. keyhole), microstructure and hardness used to set the window." },
+        { "lead": "Property verification.", "text": "Tensile and fatigue coupons built at the selected parameters and tested in our lab, as-built and after thermal treatment." },
+        { "lead": "Parameter release.", "text": "A documented parameter set with traceable evidence, ready to transfer to production-scale machines." }
+      ],
+      "notes": [
+        { "lead": "Alloy families:", "text": "stainless steels (316L, 17-4 PH), tool and maraging steels (H13, M300), nickel superalloys (Inconel 625, 718), titanium (Ti-6Al-4V, TiAl), aluminum (AlSi10Mg, 6061), cobalt-chrome, copper (pure Cu, CuCrZr) and refractory metals (W, Ta, Nb, Mo)." },
+        { "lead": "Built for qualification:", "text": "each build is linked to its powder lot, parameter set and plate layout, and the data feeds the same evidence record used for material and process qualification." }
+      ] }
+  ],
+  "reverse": {
+    "eyebrow": "Reverse engineering",
+    "title": "NO DRAWING? NO MODEL? NO PROBLEM. WE SCAN IT.",
+    "intro": "For legacy, obsolete or out-of-production parts with missing or outdated drawings or CAD models, ASTRO turns the physical part into a new, printable digital design.",
+    "steps": [
+      { "lead": "3D scanning.", "text": "High-resolution non-contact 3D scanning captures the full surface of the original part, including freeform surfaces, worn areas and hard-to-reach features." },
+      { "lead": "Mesh processing.", "text": "The point cloud is aligned, cleaned and converted into a closed mesh. Scan artifacts and noise are removed." },
+      { "lead": "CAD reconstruction.", "text": "Datums, primary features and design intent are rebuilt as editable parametric CAD (STEP), not just a scanned mesh. Wear and damage are corrected back to nominal geometry where needed." },
+      { "lead": "Deviation analysis.", "text": "The reconstructed CAD is compared with the scan in a color deviation map, so every difference from the original is visible and documented." },
+      { "lead": "Redesign for AM (optional).", "text": "Wall thickness, ribbing, consolidated assemblies and material choice are revised to suit the chosen AM process (SLS, FDM, continuous fiber or ceramic), or to improve on the original design." },
+      { "lead": "Print and verify.", "text": "The new part is printed, finished and scanned again, then compared with the original or with the reconstructed CAD to confirm fit and form." }
+    ],
+    "notes": [
+      { "lead": "Deliverables:", "text": "scan data (STL), parametric CAD (STEP), deviation report, printed parts and, if requested, a 2D drawing with critical dimensions." },
+      { "lead": "Best for:", "text": "obsolete spare parts, legacy tooling and fixtures, ride and machine components without drawings, parts that need replacing faster than a re-tooled supply chain can deliver, and existing parts that need a redesign." }
+    ]
+  },
+  "different": {
+    "eyebrow": "Engineered, not just printed",
+    "title": "WHAT MAKES ASTRO QUICK-TURN DIFFERENT",
+    "items": [
+      { "lead": "DfAM review.", "text": "Wall thickness, orientation, warpage risk and tolerance stack reviewed before print." },
+      { "lead": "Measured properties.", "text": "Tensile (ASTM D638), flexural (ASTM D790), impact (ASTM D256) and hardness (ASTM D2240) tested from witness coupons in the same build." },
+      { "lead": "Dimensional inspection.", "text": "Critical-feature measurement and CAD comparison." },
+      { "lead": "Leak-tight design rules.", "text": "Wall, orientation and impregnation guidance for fluid parts, backed by our in-house pressure and leak testing." },
+      { "lead": "Post-processing and assembly.", "text": "Machining of critical interfaces, inserts, painting, coating and assembly in our shop." },
+      { "lead": "Production scale.", "text": "Hundreds of parts per month across the printer fleet." }
+    ],
+    "after": "Also available on request: SLA."
+  },
+  "closing": {
+    "title": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH.",
+    "ctas": [
+      { "label": "Upload Files for a Quote", "href": "mailto:sales@astrotestlab.com?subject=Quick-Turn%20AM%20Quote" }
+    ]
+  }
+}

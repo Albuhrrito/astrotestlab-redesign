@@ -1,0 +1,178 @@
+{
+ "_comment": "All rates, discounts, dates and strings for the instant quote. Values read from the live tool's source on 2026-12-16. Change here, not in code.",
+ "currency": "USD",
+ "contactEmail": "sales@astrotestlab.com",
+ "timeZone": "America/Los_Angeles",
+ "maxQty": 9999,
+ "prep": {
+  "label": "Ready to test, as-built",
+  "note": "Specimens arrive ready to load.",
+  "price": 0
+ },
+ "groups": [
+  {
+   "id": "tensile",
+   "title": "Tensile",
+   "pill": "Limited-time rate",
+   "items": [
+    {
+     "id": "t-rt",
+     "name": "Tensile, room temp",
+     "price": 50
+    },
+    {
+     "id": "t-elev",
+     "name": "Tensile, elevated temp",
+     "price": 150
+    },
+    {
+     "id": "t-cryo",
+     "name": "Tensile, cryogenic",
+     "price": 300
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "title": "Fatigue, room temp",
+   "pill": "Limited-time rate",
+   "items": [
+    {
+     "id": "hcf",
+     "name": "High cycle fatigue (HCF), room temp",
+     "price": 250,
+     "params": [
+      {
+       "label": "R ratio",
+       "placeholder": "e.g. 0.1"
+      },
+      {
+       "label": "Frequency",
+       "placeholder": "e.g. 30 Hz"
+      },
+      {
+       "label": "Max stress",
+       "placeholder": "e.g. 60 ksi"
+      }
+     ]
+    },
+    {
+     "id": "lcf",
+     "name": "Low cycle fatigue (LCF), room temp",
+     "price": 300,
+     "params": [
+      {
+       "label": "R ratio",
+       "placeholder": "e.g. -1"
+      },
+      {
+       "label": "Frequency",
+       "placeholder": "e.g. 0.5 Hz"
+      },
+      {
+       "label": "Max strain",
+       "placeholder": "e.g. 0.8%"
+      }
+     ]
+    }
+   ],
+   "note": "Includes the first 24 hours of run time per specimen. Additional hours are $20/hr and confirmed when we approve your quote."
+  },
+  {
+   "id": "met",
+   "title": "Metallurgical",
+   "pill": "Limited-time rate",
+   "items": [
+    {
+     "id": "met",
+     "name": "Metallography / microstructure",
+     "price": 250
+    }
+   ],
+   "note": "Section, mount, polish, etch, 1–2 magnifications."
+  }
+ ],
+ "nre": {
+  "label": "Engineering + reporting (NRE)",
+  "tiers": [
+   {
+    "upTo": 20000,
+    "flat": 400
+   },
+   {
+    "upTo": 100000,
+    "percent": 7
+   },
+   {
+    "percent": 10
+   }
+  ],
+  "zeroWhenNoTests": true
+ },
+ "discount": {
+  "label": "Year-end discount, 10% on testing",
+  "percent": 10,
+  "appliesTo": "testing",
+  "rounding": "round",
+  "endsAt": "2026-12-31T23:59:59-08:00",
+  "noteActive": "10% off testing for any order submitted through December 31, 2026. Additional fatigue hours are billed separately.",
+  "noteExpired": "Additional fatigue hours are billed separately.",
+  "pdfNote": "The 10% discount applies to testing on POs issued in 2026."
+ },
+ "copy": {
+  "headline": "Quote in 2026, save up to 50% off",
+  "otherTestsBefore": "Any other tests not listed can be quoted through ",
+  "otherTestsAfter": ".",
+  "poNote": "You are eligible to receive an additional 10% discount on every order for the testing below if you issue a PO in 2026.",
+  "step1": "Prep",
+  "step2": "Tests",
+  "materialLabel": "Material *",
+  "materialPlaceholder": "e.g. Ti-6Al-4V, LPBF, HIP",
+  "dimsLabel": "Specimen dimensions *",
+  "dimsPlaceholder": "e.g. 0.25 in dia x 4 in",
+  "machiningBefore": "Need machining? Send us your drawing at ",
+  "machiningAfter": " and we will quote it for you.",
+  "summaryTitle": "Your quote",
+  "prepRow": "Prep",
+  "testingRow": "Testing",
+  "totalRow": "Total",
+  "nameLabel": "Name *",
+  "emailLabel": "Email address *",
+  "companyLabel": "Company *",
+  "submitButton": "Submit Quote for Approval",
+  "pdfButton": "Download quote PDF",
+  "mailtoButton": "Email the quote",
+  "mailtoNote": "Opens your email app with the quote summary addressed to sales@astrotestlab.com. Attach the PDF you just saved.",
+  "msgHintShare": "Choose Mail and send the PDF to {to}.",
+  "msgHintDownload": "Download the PDF and email it to {to}.",
+  "msgApproval": " Allow 1 business day for approval.",
+  "msgNoTests": "Add at least one test first.",
+  "msgFields": "Please complete the highlighted fields. Enter material, specimen dimensions, name, a valid email address and company.",
+  "msgBuilding": "Building your PDF...",
+  "msgSaved": "PDF saved. It is stamped {stamp}. ASTRO approves quotes within 1 business day.",
+  "msgPdfError": "Could not build the PDF. Check your connection and try again.",
+  "msgShareInstruct": "Choose Mail, address the message to {to} and press Send.",
+  "msgShareFail": "Sending not confirmed. Download the PDF and attach it in Mail to {to}.",
+  "stepperFewer": "Fewer",
+  "stepperMore": "More",
+  "qtyLabel": "Quantity, {name}"
+ },
+ "pdf": {
+  "library": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  "integrity": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk",
+  "title": "TESTING QUOTE",
+  "idPrefix": "ASTRO-Q-",
+  "shareTitle": "ASTRO quote request {id}",
+  "notes": [
+   "ASTRO has 1 business day to approve this quote. Once approved, ASTRO will approve your PO submittal.",
+   "Additional fatigue hours beyond the first 24 hours are billed separately."
+  ],
+  "footer": "ASTRO  |  sales@astrotestlab.com  |  astrotestlab.com"
+ },
+ "submission": {
+  "mode": "share-pdf",
+  "endpoint": "",
+  "mailtoFallback": true,
+  "mailtoSubject": "Quote request {id}"
+ }
+}

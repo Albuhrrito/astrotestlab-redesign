@@ -1,0 +1,34 @@
+{
+  "name": "ASTRO",
+  "legalName": "Additive Science & Technology Research Operations",
+  "productionOrigin": "https://astrotestlab.com",
+  "preview": true,
+  "previewNotice": "Design preview. The live ASTRO site is astrotestlab.com.",
+  "email": "sales@astrotestlab.com",
+  "logo": { "src": "/img/ASTRO-LOGOS-white-01-just-astro.png", "alt": "ASTRO", "width": 320, "height": 82 },
+  "favicons": ["/img/favicon-white.png", "/img/favicon.jpg"],
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Deployable Lab", "href": "/deployable-lab" },
+    { "label": "Testing Services", "href": "/testing-services" },
+    { "label": "Quick Turn Printing", "href": "/quick-turn-am" },
+    { "label": "Why Astro?", "href": "/why-astro" },
+    { "label": "Instant Quote", "href": "/instant-quote" }
+  ],
+  "headerCta": { "label": "Request a Quote", "href": "mailto:sales@astrotestlab.com?subject=Quote%20Request" },
+  "footer": {
+    "accreditation": "NADCAP Compliant | ISO 17025 Accredited | AS9100 Certified",
+    "links": [
+      { "label": "Deployable Lab", "href": "/deployable-lab" },
+      { "label": "Testing Services", "href": "/testing-services" },
+      { "label": "Quick Turn Printing", "href": "/quick-turn-am" },
+      { "label": "Why ASTRO?", "href": "/why-astro" }
+    ],
+    "secondaryLinks": [
+      { "label": "Supplier Terms", "href": "/supplier-terms" }
+    ],
+    "copyright": "@2026, ASTRO. ALL RIGHTS RESERVED. ADDITIVE SCIENCE & TECHNOLOGY RESEARCH OPERATIONS"
+  },
+  "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH.",
+  "illustrativeLabel": "Illustrative schematic, not ASTRO data"
+}

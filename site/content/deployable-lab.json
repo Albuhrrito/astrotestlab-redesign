@@ -1,0 +1,180 @@
+{
+  "path": "/deployable-lab",
+  "file": "deployable-lab.html",
+  "meta": {
+    "title": "Deployable AM Qualification Lab | ASTRO — ASTRO",
+    "description": "A turnkey additive manufacturing qualification lab installed in your factory, connected to ASTRO’s evidence network, with engineering sign-off in Los Angeles."
+  },
+  "hero": {
+    "title": "QUALIFICATION SOVEREIGNTY.",
+    "lede": "Your lab, your people, your data, qualified on your premises. Raw data never leaves your facility. ASTRO engineers in Los Angeles provide independent, third-party sign-off on every certificate of conformance that is tied to a specification or requirement.",
+    "cta": { "label": "Request a Deployable Lab Briefing", "href": "mailto:sales@astrotestlab.com?subject=Deployable%20Lab%20Briefing%20Request" }
+  },
+  "sovereignty": {
+    "eyebrow": "WHAT IS QUALIFICATION SOVEREIGNTY?",
+    "title": "THE MISSING LAYER OF INDUSTRIAL SOVEREIGNTY.",
+    "paragraphs": [
+      "Qualification sovereignty is the ability to qualify your own materials, processes and parts without sending hardware or data off your shop floor. The ASTRO Deployable AM Qualification Lab delivers it: a fully equipped lab, procedures built on industry standards, and on-site training that prepares your M&P and Engineering teams to run it, while ASTRO continues to provide independent engineering verification.",
+      "Welcome to the ASTRO Lab. It just happens to be in your building where the lab coats come in your company colors."
+    ]
+  },
+  "problem": {
+    "eyebrow": "THE PROBLEM",
+    "title": "QUALIFICATION IS THE BOTTLENECK, NOT PRINTING.",
+    "paragraphs": [
+      "Additive machines can now produce flight-relevant geometry in days. Qualifying the material, the process and the part still takes months. Coupons ship out, sit in queues and come back as PDFs that don’t connect to the build that made them.",
+      "Every OEM writes its own requirements. Suppliers pay to qualify with no guarantee of a contract. Innovators need validated material and process data before they can commit to application geometry. Generative design and FEA have moved ahead, but there is still a gap between what build simulation predicts and what the measured material actually does.",
+      "The Deployable AM Qualification Lab closes that gap by putting the proof next to the machine."
+    ],
+    "graphic": { "print": "Produce flight-relevant geometry", "printSpan": "days", "qualify": "Qualify the material, the process and the part", "qualifySpan": "months" }
+  },
+  "whatItIs": {
+    "eyebrow": "WHAT IT IS",
+    "title": "A LAB AT THE CENTER OF YOUR FACTORY OF THE FUTURE.",
+    "lede": "ASTRO doesn't design your factory architecture. We put the qualification lab right into it. Each Deployable Lab is a turnkey, configurable installation with three parts:",
+    "parts": [
+      { "title": "Physical lab", "text": "A standard core of build, test, metallography and inspection equipment run by cobots, plus modular add-ons like Xray CT, particle analysis, and fatigue testing. ASTRO specifies and commissions everything." },
+      { "title": "Methods", "text": "ASTRO’s procedures for material qualification, process qualification and part conformance, built on NASA-STD-6030 and ASTM practice and adapted to your OEM and program requirements." },
+      { "title": "Evidence Intelligence", "text": "A software layer that ties each material lot, manufactured build, coupon, scan and test into one traceable record, sends results to ASTRO engineers in Los Angeles for review and supports conformance sign-off." }
+    ]
+  },
+  "modules": {
+    "eyebrow": "LAB MODULES",
+    "title": "A STANDARD CORE PLUS MODULAR ADD-ONS",
+    "lede": "Every Deployable Lab is built around a standard core. Collaborative robots (cobots) run it, moving specimens from build plate to prep to test, so the lab can run lights-out with less hands-on technician time. Add-on modules extend the lab to the alloys, part classes and requirements of each program.",
+    "coreLabel": "Full System",
+    "addonLabel": "Modular Add-Ons",
+    "core": [
+      { "id": "cobot", "title": "Cobot automation cell", "items": [
+        "Collaborative robots load and unload specimens on the test frames and move them between stations",
+        "Barcode/ID scanning at each handoff. Every movement is written to the digital thread",
+        "Scheduled queues run lights-out overnight and on weekends, so frames and prep equipment are used for more hours each day",
+        "Load, position and handling are the same for every specimen, which removes operator-to-operator variability"
+      ] },
+      { "id": "build", "title": "Build and process development", "items": [
+        "Small-format build platform for parameter sweeps, density cubes and witness coupons",
+        "Design-of-experiments planning for laser power, scan speed, hatch spacing, layer thickness and contour strategy",
+        "Process window mapping against density, surface and property responses"
+      ] },
+      { "id": "mech", "title": "Mechanical testing: tensile and fatigue frames", "items": [
+        "Tensile frames for ambient tensile, yield, elongation, reduction of area and modulus (ASTM E8/E8M, ISO 6892-1, ASTM E111)",
+        "Fatigue frames for load-controlled high-cycle fatigue (ASTM E466) and strain-controlled low-cycle fatigue (ASTM E606/E606M)",
+        "Cobot-tended specimen loading, video extensometer and continuous testing in a queue",
+        "Raw load, displacement, strain and cycle data streamed straight into the evidence record"
+      ] },
+      { "id": "prep", "title": "Automated metallographic prep", "items": [
+        "Automated sectioning, mounting, grinding and polishing (ASTM E3)",
+        "Programmed prep recipes for each alloy, with consumables and step times logged per specimen"
+      ] },
+      { "id": "met", "title": "Automated metallurgical analysis", "items": [
+        "Motorized optical microscopy with automated stitching of full cross-sections",
+        "Porosity and defect quantification by image analysis (ASTM E1245, ASTM E2109), with gas pores and lack-of-fusion classified separately",
+        "Grain size (ASTM E112, ASTM E1382) and melt-pool and phase features, measured by ML image models",
+        "Automated microhardness traverses (ASTM E384, ASTM E92)"
+      ] },
+      { "id": "inspect", "title": "Dimensional and surface inspection", "titleNote": "Shown on the live page with the placeholder heading “New List Item”; this title is the module’s own image label (open question Q5.4).", "items": [
+        "Laser and optical 3D dimensional inspection with CAD comparison and GD&T reporting",
+        "Areal and profile surface roughness (ISO 25178, ISO 21920 / ASME B46.1)",
+        "First article inspection as the part-qualification gate"
+      ] }
+    ],
+    "addons": [
+      { "id": "ct", "title": "X-ray computed tomography", "items": [
+        "Volumetric detection of porosity, lack of fusion and inclusions, plus verification of internal channels and lattices",
+        "ML defect segmentation, with defect size, shape and location checked against acceptance criteria",
+        "Voltage class and shielded cabinet chosen to suit part size and alloy density (aluminum through nickel superalloys)"
+      ] },
+      { "id": "powder", "title": "Powder characterization", "items": [
+        "Particle size distribution by laser diffraction or dynamic image analysis (ASTM B822, ISO 13322-2)",
+        "Morphology, aspect ratio, sphericity, satellite and agglomerate fraction",
+        "Apparent density (ASTM B212 / B417), tap density (ASTM B527), Hall and Carney flow (ASTM B213 / B964)",
+        "Moisture and lot-to-lot reuse tracking, per ASTM F3049 guidance"
+      ] }
+    ]
+  },
+  "stages": {
+    "eyebrow": "WHAT WE QUALIFY",
+    "title": "MATERIAL DEVELOPMENT PORTFOLIO",
+    "columns": ["Stage", "Question It Answers", "Typical Evidence"],
+    "rows": [
+      ["Material qualification", "Is this feedstock what we think it is, and does it stay that way?", "Chemistry certs, PSD, flow, density, reuse lineage"],
+      ["Process qualification", "Does this machine, parameter set and post-process reliably produce the required material?", "Density cubes, witness coupons, tensile/fatigue lots, microstructure, machine-to-machine comparison"],
+      ["Part conformance", "Does this part meet the drawing and requirements?", "FAI, CT, dimensional reports, surface data, witness coupon results"],
+      ["System validation", "Does it perform in the assembly and environment?", "Proof, leak, thermal cycling and functional test data"],
+      ["ASTRO sign-off", "Is the evidence complete and within requirements?", "Reviewed data package and signed certificate"]
+    ]
+  },
+  "evidence": {
+    "eyebrow": "EVIDENCE INTELLIGENCE",
+    "title": "EVERY COUPON MAKES THE NEXT DECISION SMARTER.",
+    "lede": "Each Deployable Lab runs on ASTRO’s qualification intelligence platform. It combines a digital thread, machine learning models trained on physics, a federated learning network and a large language model engineering assistant. The AI speeds up planning, analysis and documentation. Sign-off always stays with ASTRO’s engineers.",
+    "layers": [
+      { "title": "Layer 1: Digital Thread and As-Built Digital Twin", "intro": "Every object in the lab gets an ID and links to everything before and after it:", "items": [
+        "Powder lot, chemistry certificate, PSD and reuse history",
+        "Machine, build file, parameter set, scan strategy, plate layout and in-situ build logs",
+        "Coupon and part location, orientation and post-processing history (stress relief, HIP, heat treatment, machining)",
+        "CT volumes, dimensional scans, surface data, micrographs, raw test curves"
+      ], "outro": "Together these build an as-built digital twin of each part and coupon, a queryable record of how it was made and how it measured. Any value on a certificate can be traced back through the twin to the powder lot and build behind it." },
+      { "title": "Layer 2: Machine Learning Models", "intro": "The models start from physics and add data-driven learning, so they can make useful predictions from the small data sets typical of qualification:", "items": [
+        "Process-property prediction. Physics-informed Gaussian process regression predicts density, tensile and fatigue response from process parameters, energy density, geometry and post-processing, with uncertainty bounds on every prediction.",
+        "Parameter optimization. Bayesian optimization recommends the next set of parameter-sweep experiments. This reduces the number of builds and coupons needed to define a process window.",
+        "Defect detection on CT data. Computer vision models segment and classify volumetric defects (gas porosity, lack of fusion, keyhole pores, inclusions) and measure size, shape and location against acceptance criteria.",
+        "Microstructure analysis. Image models measure porosity fraction, grain size and phase features from micrographs, consistently from one operator and one lab to the next.",
+        "Build anomaly detection. Unsupervised models flag unusual behavior in machine logs and in-situ monitoring data before the parts reach the test lab.",
+        "Pass/fail screening. Gradient-boosted classifiers screen parts and coupons once enough labeled results exist. Every prediction is shown alongside the physical features behind it.",
+        "Uncertainty first. Each model reports how confident it is. Low-confidence results go to physical testing instead of being accepted."
+      ] },
+      { "title": "Layer 3: Federated Learning Network", "intro": "Every Deployable Lab is a node in the ASTRO network.", "items": [
+        "Models train locally on each lab’s own data.",
+        "Only model updates (learned weights and statistics) are shared with the network. Each customer’s raw data, part geometry and build files stay in that customer’s lab.",
+        "The network model learns process-property relationships across alloys, machines and sites. Each new lab starts with the knowledge of the whole network instead of starting from zero.",
+        "Comparisons across machines and sites show where a process drifts, so variability is caught early."
+      ] },
+      { "title": "Layer 4: LLM Engineering Assistant", "intro": "A large language model trained on qualification work, connected to the lab’s evidence record and the governing standards:", "items": [
+        "Qualification planning. Turns a requirement, such as “qualify Inconel 718 on this machine to NASA-STD-6030,” into a draft test matrix, coupon count, build layout and schedule.",
+        "Spec-aware retrieval. Answers plain-language questions against the lab’s own data and the standards behind it, and cites the record or clause each answer came from.",
+        "Data review. Compares measured results with acceptance criteria and points out deviations, outliers and missing evidence.",
+        "Documentation. Drafts test reports, nonconformance reports and release packages for engineers to review.",
+        "Root-cause support. Links a failed coupon to its CT data, fractography, build log and powder lot, and suggests hypotheses for engineers to test."
+      ] }
+    ],
+    "signoff": {
+      "title": "Engineer Sign-off",
+      "text": "The Agentic AI that is building with your datasets recommends and engineers decide. Every disposition and certificate is reviewed and signed by ASTRO engineers in Los Angeles. Each model output is versioned and logged with the inputs it used, so every decision can be audited."
+    }
+  },
+  "pathfinder": {
+    "eyebrow": "Pathfinder reference lab",
+    "title": "SEE IT BEFORE YOU BUY IT.",
+    "text": "The ASTRO Pathfinder Lab in Los Angeles is the reference build for every Polaris Deployable Lab. Customers use it for hardware demonstrations, hands-on training of their technical teams and validation of the software and evidence pipeline before their own lab ships."
+  },
+  "deployment": {
+    "eyebrow": "How deployment works",
+    "title": "FROM SCOPE TO SIGN-OFF",
+    "steps": [
+      { "lead": "Requirements review.", "text": "Alloys, processes, governing specifications, part classes, throughput." },
+      { "lead": "Lab configuration.", "text": "Module selection, equipment classes, facility interfaces (power, compressed air, inert gas, HVAC, floor loading, cobot safety zoning, and radiation shielding if the CT add-on is selected)." },
+      { "lead": "Build and factory acceptance.", "text": "Assembled and verified against the Pathfinder reference." },
+      { "lead": "Installation and site acceptance.", "text": "Commissioning, calibration and golden-specimen correlation." },
+      { "lead": "Training.", "text": "Operator and engineer training at your site and at Pathfinder in Los Angeles." },
+      { "lead": "Connected operation.", "text": "Evidence flows to ASTRO for review and sign-off." }
+    ]
+  },
+  "audiences": {
+    "title": "WHO IT’S FOR",
+    "items": [
+      "Aerospace and space OEMs bringing AM in-house at production rate",
+      "Tier 1 and Tier 2 suppliers qualifying to several OEM specifications",
+      "National and regional industrial programs building domestic AM capability",
+      "Universities and research centers that need production-grade qualification infrastructure"
+    ]
+  },
+  "closing": {
+    "eyebrow": "Availability",
+    "title": "NOW TAKING ORDERS FOR 2027 DEPLOYMENT.",
+    "ctas": [
+      { "label": "Request a Deployable Lab Briefing", "href": "mailto:sales@astrotestlab.com?subject=Request%20a%20Deployable%20Lab%20Briefing" }
+    ],
+    "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH."
+  }
+}

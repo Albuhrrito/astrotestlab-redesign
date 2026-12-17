@@ -1,0 +1,75 @@
+{
+  "path": "/why-astro",
+  "file": "why-astro.html",
+  "meta": {
+    "title": "Why ASTRO | Additive Manufacturing Qualification Experts, Los Angeles — ASTRO",
+    "description": "Six years of qualification focused on additive manufacturing, ISO/IEC 17025 and AS9100, and an engineering team that connects powder, process, part and proof."
+  },
+  "hero": {
+    "title": "The first test lab dedicated to Additive Science.",
+    "lede": "THROUGH FOCUSED QUALIFICATION AND CERTIFICATION PATHWAYS, ASTRO DRIVES THE INDUSTRIAL-SCALE ADOPTION OF ADVANCED MANUFACTURING. BY EXPLORING MATHEMATICAL COMPLEXITIES IN MANUFACTURING OPTIMIZATION AND MANAGING THE PRODUCTION HORIZONTAL, WE ALGORITHMICALLY REDEFINE CAPABILITIES AND TACKLE THE CHALLENGES OF VALIDATING COMPLEX FLIGHT COMPONENTS."
+  },
+  "builtFor": {
+    "eyebrow": "Built for additive",
+    "title": "WE DON’T JUST PULL TEST BARS.",
+    "items": [
+      { "lead": "Specimens tied to the build.", "text": "Plate location, orientation, contour/hatch region and powder lot are recorded, because in AM these drive the properties." },
+      { "lead": "AM failure modes.", "text": "Lack-of-fusion versus keyhole porosity, surface-initiated fatigue, anisotropy, residual stress, and post-process sensitivity to HIP and heat treatment." },
+      { "lead": "Process-property thinking.", "text": "We read a micrograph back to the parameter set that made it." }
+    ]
+  },
+  "campus": {
+    "eyebrow": "One team from powder to proof",
+    "title": "ONE CAMPUS. FULL CHAIN OF CUSTODY.",
+    "intro": "ASTRO’s 20,000 sq ft Los Angeles campus houses:",
+    "units": [
+      { "id": "lab", "lead": "Testing laboratory.", "text": "Mechanical, metallurgical and powder characterization, thermal cycling and conditioning." },
+      { "id": "am", "lead": "AM production house.", "text": "SLS, large-format FDM, SLA, continuous carbon fiber, ceramic and metal LPBF." },
+      { "id": "cnc", "lead": "CNC machine shop.", "text": "Specimen machining, wire EDM, finishing, and custom test-rig and fixture fabrication." }
+    ],
+    "outro": "A material can go from build to machined specimen, to fracture, to micrograph, to signed report without leaving our chain of custody.",
+    "flow": [
+      { "label": "build", "unit": "am" },
+      { "label": "machined specimen", "unit": "cnc" },
+      { "label": "fracture", "unit": "lab" },
+      { "label": "micrograph", "unit": "lab" },
+      { "label": "signed report", "unit": "lab" }
+    ]
+  },
+  "standards": {
+    "eyebrow": "Standards & quality",
+    "title": "ACCOUNTABLE TO THE STANDARD.",
+    "items": [
+      "ISO/IEC 17025 certified",
+      "AS9100 certified",
+      "Testing to ASTM, ISO, NASA-STD-6030 / NASA-STD-6033, ECSS and OEM specifications",
+      "Member of ASTM Committee F42 on Additive Manufacturing Technologies",
+      "Member of ASTM Committee F50 on Artificial Intelligence in Manufacturing Systems"
+    ],
+    "leadershipTitle": "INDUSTRY LEADERSHIP",
+    "leadership": [
+      "Event Advisory Board, RAPID + TCT",
+      "Women in 3D Printing",
+      "ASM International"
+    ]
+  },
+  "rigs": {
+    "eyebrow": "Engineers who build things",
+    "title": "TEST RIGS BUILT HERE.",
+    "text": "When a standard fixture doesn’t exist, we design and build it in our own shop: pressure-test rigs for AM propulsion tanks, custom grips for lattice and thin-wall specimens, and fixtures for component-level testing. You get the test your hardware actually needs, not the nearest catalog test."
+  },
+  "deployable": {
+    "eyebrow": "From test lab to qualification infrastructure",
+    "title": "WHAT WE LEARNED, NOW DEPLOYABLE.",
+    "text": "Our collection of hundreds of millions of data points shows us where qualification breaks down: coupons in transit, requirements that vary by OEM, and aspects that never link back to the build. The Deployable AM Qualification Lab packages our IP, equipment, methods and evidence software so manufacturers can produce qualification evidence in their own facility, with ASTRO sign-off behind it.",
+    "cta": { "label": "Explore the Deployable Lab", "href": "/deployable-lab" }
+  },
+  "closing": {
+    "title": "QUALIFICATION IS THE CATALYST THAT SHOULD IGNITE CONFIDENCE, NOT EXTINGUISH INNOVATION.",
+    "ctas": [
+      { "label": "Request a Quote", "href": "mailto:sales@astrotestlab.com?" },
+      { "label": "Talk to an Engineer", "href": "mailto:sales@astrotestlab.com?" }
+    ],
+    "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH."
+  }
+}

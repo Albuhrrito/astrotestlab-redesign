@@ -1,0 +1,12 @@
+{
+  "name": "astrotestlab-site",
+  "private": true,
+  "type": "module",
+  "description": "ASTRO website: static build for GitHub Pages. No dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/quote.test.mjs",
+    "serve": "node serve.mjs"
+  }
+}
