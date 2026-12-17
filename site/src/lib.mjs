@@ -122,7 +122,7 @@ ${page.meta.description ? `<meta property="og:description" content="${esc(page.m
 ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(ogImage)}">` : ''}
 <meta name="twitter:title" content="${esc(page.meta.title)}">
 <meta name="theme-color" content="#05070A">
-${s.favicons.map((f) => `<link rel="icon" href="${esc(img(f))}">`).join('\n')}
+${s.favicons.map((f) => `<link rel="icon" href="${esc(img(f))}"${f.endsWith('.svg') ? ' type="image/svg+xml"' : ''}>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">

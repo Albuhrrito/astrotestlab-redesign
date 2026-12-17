@@ -12,9 +12,9 @@
     "height": 132
   },
   "favicons": [
-    "/img/favicon.svg",
     "/img/favicon-white.png",
-    "/img/favicon.jpg"
+    "/img/favicon.jpg",
+    "/img/favicon.svg"
   ],
   "nav": [
     {

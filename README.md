@@ -30,7 +30,7 @@ node site/serve.mjs                # local preview that behaves like GitHub Page
 Do these in order; until step 2 is done the preview stays on github.io.
 
 1. DNS (at the registrar for astrotestlab.com): apex `A` records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (optional `AAAA` 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153) and `www` CNAME `albuhrrito.github.io`. Remove the Squarespace A/CNAME records only; leave MX, SPF, DKIM and any TXT records for email untouched.
-2. Repository variable: `gh variable set CUSTOM_DOMAIN --body astrotestlab.com` (Settings → Secrets and variables → Actions → Variables). The next deploy builds for the domain root, writes `CNAME`, removes the preview ribbon, `noindex` and the robots block.
+2. Repository variable: `gh variable set CUSTOM_DOMAIN --body astrotestlab.com` (Settings → Secrets and variables → Actions → Variables). The next deploy builds for the domain root, removes the preview ribbon, `noindex` and the robots block.
 3. Settings → Pages → Custom domain `astrotestlab.com` (or `gh api -X PUT repos/Albuhrrito/astrotestlab-redesign/pages -f cname=astrotestlab.com`), wait for the DNS check, then tick "Enforce HTTPS".
 4. Re-run the workflow (`gh workflow run pages.yml`). Old Squarespace paths keep working through the redirect pages.
 

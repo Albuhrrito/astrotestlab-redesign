@@ -533,7 +533,7 @@ tr.is-on { background: rgba(255, 92, 0, .1); }
 
 /* ---------- print ---------- */
 @media print {
-  .site-header, .preview-ribbon, .hero__gl, .hero-scene, .scroll-cue, .closing__horizon { display: none !important; }
+  .site-header, .preview-ribbon, .hero__gl, .hero-scene, .scroll-cue, .closing__horizon, .bg-photo { display: none !important; }
   body { background: #fff; color: #000; }
   [data-scrub] { --p: 1 !important; }
 }

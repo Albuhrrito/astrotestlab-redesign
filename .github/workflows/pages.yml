@@ -30,7 +30,8 @@ jobs:
       - name: Build
         env:
           # Launch switch: set the repository variable CUSTOM_DOMAIN (e.g. astrotestlab.com) once DNS points at
-          # GitHub Pages. That builds for the domain root, writes CNAME and turns the preview mode off.
+          # GitHub Pages. That builds for the domain root and turns preview mode off. The domain itself must also
+          # be set in Settings -> Pages (an Actions deploy does not attach it from the CNAME file).
           CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
