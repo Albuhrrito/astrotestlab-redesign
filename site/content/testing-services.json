@@ -5,6 +5,39 @@
     "title": "Testing Services | Request Testing Expertise — ASTRO",
     "description": "Explore ASTRO testing services for materials, parts, and processes across aerospace, space, nuclear, energy, EV, and robotics. Request standards-based qualification and traceable reporting."
   },
+  "fork": {
+    "title": "Testing Services",
+    "chill": {
+      "eyebrow": "Data center cooling",
+      "title": "CHILL.",
+      "text": "Testing for AI hardware, from the chip to the rack. We 3D print prototypes, test parts and validate new technologies to Open Compute Project (OCP) specs.",
+      "tags": [
+        "Cold plates",
+        "Quick disconnects",
+        "Coolant distribution",
+        "Power",
+        "Racks"
+      ],
+      "cta": "Explore CHILL"
+    },
+    "materials": {
+      "eyebrow": "Materials, processes and parts",
+      "title": "MECHANICAL AND METALLURGICAL TESTING.",
+      "text": "Mechanical and metallurgical testing for AM and conventionally processed metals and polymers, from cryogenic to elevated temperatures.",
+      "cta": {
+        "label": "Explore materials testing",
+        "href": "#testing"
+      },
+      "hold": "Hold to pull",
+      "holding": "Loading",
+      "broken": "Fracture",
+      "reset": "New specimen",
+      "axis": [
+        "Stress",
+        "Strain"
+      ]
+    }
+  },
   "hero": {
     "title": "BORN AS THE FIRST LABORATORY DEDICATED TO AM QUALIFICATION. NOW QUALIFYING WHATEVER COMES NEXT.",
     "subtitle": "Built for Every Critical Industry that is Innovating",

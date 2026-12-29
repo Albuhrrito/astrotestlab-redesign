@@ -1,6 +1,8 @@
 // Home page qualification chain: powder -> LPBF build -> tensile test -> scan -> qualified.
 // Scroll-driven (getProgress 0..1, five stages). Renders on demand; static final frame for reduced motion.
+// data-mode="pull": only the tensile test, driven by the visitor holding a button (host.__load 0..1).
 import * as THREE from 'three';
+import { rbox, finish, shadows, solidShadows, details } from './studio.js';
 
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x || 0));
 const lin = (a, b, x) => cl((x - a) / (b - a));
@@ -96,7 +98,7 @@ function ribbon(pts, w) {
 }
 
 export default function mount({ canvas, host, reduced, getProgress }) {
-  const small = (host.clientWidth || innerWidth) < 700, rand = rng(7);
+  const small = (host.clientWidth || innerWidth) < 700, rand = rng(7), pull = host.dataset.mode === 'pull';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
@@ -117,6 +119,7 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   scene.add(new THREE.HemisphereLight(0x9fb4c8, 0x050607, 0.35));
   const key = new THREE.DirectionalLight(0xfff1e6, 2.0); key.position.set(4, 6, 5); scene.add(key);
   const rim = new THREE.DirectionalLight(0x8fd3ff, 2.6); rim.position.set(-5, 2, -4); scene.add(rim);
+  if (pull) { scene.environmentIntensity = 1.7; key.intensity = 4; key.position.set(5, 8, 7); shadows(renderer, key, { half: 4.2, far: 24, radius: 4 }); }
   const laserL = new THREE.PointLight(0xff5c00, 0, 2.5, 2), flashL = new THREE.PointLight(0xff7a20, 0, 6, 2);
   scene.add(laserL, flashL);
 
@@ -190,16 +193,34 @@ if(bk&&uClipOn>.5){float d=length(vWP.xz-uSpot.xz);gl_FragColor=vec4(mix(vec3(.3
   const SRC = new THREE.Vector3(0.6, 7, -0.4), tmpV = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
 
   // ---- Test frame: columns, crossheads, wedge jaws ----
-  const fm = new THREE.MeshStandardMaterial({ color: 0x313945, metalness: 0.85, roughness: 0.3, transparent: true });
-  const cols = [-2.15, 2.15].map((x) => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 5.8, 16), fm)); c.position.x = x; return c; });
-  const jawG = new THREE.BoxGeometry(0.56, 0.92, 0.95), headG = new THREE.BoxGeometry(4.7, 0.32, 0.95), jawE = new THREE.EdgesGeometry(jawG), headE = new THREE.EdgesGeometry(headG);
+  const fm = finish(new THREE.MeshPhysicalMaterial({ color: 0x566371, metalness: 0.1, roughness: 0.46, clearcoat: 0.3, clearcoatRoughness: 0.35, transparent: true }), 'paint', { scale: 0.45 });
+  const fcol = new THREE.MeshStandardMaterial({ color: 0xcdd3da, metalness: 1, roughness: 0.14, transparent: true }), fb = new THREE.MeshStandardMaterial({ color: 0x0d1014, metalness: 0.1, roughness: 0.5, transparent: true });
+  const cols = [-2.15, 2.15].map((x) => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, pull ? 11 : 5.8, 32), fcol)); c.position.x = x; return c; });
+  const jawG = rbox(0.56, 0.92, 0.95, 0.09, 0.03).translate(0, -0.46, 0), headG = rbox(4.7, 0.34, 0.95, 0.12, 0.03).translate(0, -0.17, 0), jawE = new THREE.EdgesGeometry(jawG, 40), headE = new THREE.EdgesGeometry(headG, 40);
+  const fw = finish(new THREE.MeshStandardMaterial({ color: 0xa9b0b8, metalness: 0.95, roughness: 0.36, transparent: true }), 'brushed', { scale: 0.4 });
+  const fo_ = finish(new THREE.MeshPhysicalMaterial({ color: 0xf05400, metalness: 0, roughness: 0.42, clearcoat: 0.4, emissive: 0xff5c00, emissiveIntensity: 0.12, transparent: true }), 'paint', { scale: 0.45 });
+  const fs = finish(new THREE.MeshStandardMaterial({ color: 0xc3cad2, metalness: 1, roughness: 0.22, transparent: true }), 'turned', { scale: 0.45 });
   const edgeM = new THREE.LineBasicMaterial({ color: 0x8d97a6, transparent: true, opacity: 0, toneMapped: false });
   const jaws = [-1, 1].map((s) => {
     const g = add(new THREE.Group(), sg);
-    const blocks = [-1, 1].map(() => { const m = add(new THREE.Mesh(jawG, fm), g); add(new THREE.LineSegments(jawE, edgeM), m); return m; });
-    const head = add(new THREE.Mesh(headG, fm), g); head.position.y = s * 0.62; add(new THREE.LineSegments(headE, edgeM), head);
+    const blocks = [-1, 1].map(() => { const m = add(new THREE.Mesh(jawG, fw), g); add(new THREE.LineSegments(jawE, edgeM), m); const o = add(new THREE.Mesh(new THREE.BoxGeometry(0.575, 0.05, 0.965), fo_), m); o.position.y = s * -0.36; for (let k = 0; k < 4; k++) { const b = add(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 6).rotateX(Math.PI / 2), fs), m); b.position.set((k % 2 ? 1 : -1) * 0.17, s * (k < 2 ? 0.05 : 0.27), 0.485); } return m; });
+    const head = add(new THREE.Mesh(headG, fm), g); head.position.y = s * 0.68; add(new THREE.LineSegments(headE, edgeM), head);
+    for (const x of [-2.15, 2.15]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.46, 28), fw), g); c.position.set(x, s * 0.68, 0); }
+    if (s > 0) { const lc = add(new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.2, 40), fs), g); lc.position.y = 0.95; const lr = add(new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.018, 8, 48).rotateX(Math.PI / 2), fo_), g); lr.position.y = 0.95; }
+    // serrated jaw faces, crosshead bolts, ball-screw nuts and the hydraulic lines to the grips
+    blocks.forEach((m, i) => { const k = details(m); for (let q = 0; q < 9; q++) k.box(0.03, 0.05, 0.8, fb, (i ? -1 : 1) * 0.28, -0.42 + q * 0.09, 0, 0.004); k.cyl(0.05, 0.1, fs, (i ? 1 : -1) * 0.3, s * 0.12, 0.2, 18, 0, 0, Math.PI / 2); k.done(); });
+    { const k = details(g); for (const x of [-2.15, 2.15]) for (let q = 0; q < 6; q++) { const a = q / 6 * 6.2832; k.cyl(0.026, 0.03, fb, x + Math.cos(a) * 0.155, s * 0.68 + 0.24, Math.sin(a) * 0.155, 6); }
+      for (const x of [-1.45, 1.45]) { k.cyl(0.13, 0.44, fs, x, s * 0.68, -0.12, 28); k.box(0.34, 0.2, 0.05, fb, x, s * 0.68 - 0.1, 0.48, 0.02); } for (const x of [-1.05, 1.05]) k.cyl(0.05, 0.03, fs, x, s * 0.68, 0.485, 6, Math.PI / 2);
+      if (s < 0) { k.box(5.1, 0.5, 1.9, fm, 0, -1.4, 0, 0.12); k.box(4.9, 0.05, 1.75, fw, 0, -0.9, 0, 0.05); for (const z of [-0.5, 0.5]) k.box(4.88, 0.012, 0.09, fb, 0, -0.852, z, 0.004); }
+      k.done(); }
     return { g, blocks, s };
   });
+
+  for (const x of [-1.45, 1.45]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, pull ? 11 : 5.8, 20), fs)); c.position.set(x, 0, -0.12); cols.push(c); }
+
+  // clip-on extensometer: two knife edges on the gauge length that separate as the specimen stretches
+  const ext = add(new THREE.Group(), sg), exA = add(new THREE.Group(), ext), exB = add(new THREE.Group(), ext);
+  for (const [q, s] of [[exA, -1], [exB, 1]]) { const arm = add(new THREE.Mesh(rbox(0.62, 0.07, 0.09, 0.02, 0.008), fw), q); arm.position.set(0.58, -0.035, 0); const tip = add(new THREE.Mesh(new THREE.TorusGeometry(RG + 0.015, 0.014, 8, 40).rotateX(Math.PI / 2), fo_), q); tip.position.y = 0; const pod = add(new THREE.Mesh(rbox(0.14, 0.3, 0.16, 0.03, 0.01), s > 0 ? fw : fs), q); pod.position.set(0.9, s > 0 ? -0.32 : 0.0, 0); }
 
   // ---- Fracture sparks (event-driven burst) ----
   const NS = 120, SP = new Float32Array(NS * 6), SC = new Float32Array(NS * 6), HP = new Float32Array(NS * 3), HC = new Float32Array(NS * 3), SV = [];
@@ -265,7 +286,7 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
   const cPos = new THREE.Vector3(), cTgt = new THREE.Vector3();
   let aspect = 1.36;
 
-  let ps = reduced ? 1 : cl(getProgress()), pT = ps, prevPs = ps, burst = -1, intro = reduced ? 1 : 0, raf = 0, last = 0, visible = false, alive = true;
+  let ps = reduced && !pull ? 1 : cl(getProgress()), pT = ps, prevPs = ps, burst = -1, intro = reduced ? 1 : 0, raf = 0, last = 0, visible = false, alive = true;
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
 
   function update(now) {
@@ -321,7 +342,8 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     low.visible = up.visible = fractured && out < 0.999;
     if (low.visible) { gLow.deform(e, nk); gUp.deform(e, nk); up.position.y = gap; mHalf.opacity = 1 - out; mHalf.depthWrite = out < 0.01; }
     const frame = tIn * (1 - out);
-    fm.opacity = frame; edgeM.opacity = 0.35 * frame; cols.forEach((c) => (c.visible = frame > 0.005));
+    fcol.opacity = fb.opacity = fm.opacity = fw.opacity = fo_.opacity = fs.opacity = frame; edgeM.opacity = 0.22 * frame;
+    ext.visible = frame > 0.005 && tClose > 0.6; exA.position.y = -0.5 * (1 + e); exB.position.y = 0.5 * (1 + e) + gap; const pop = sm(0.72, 0.8, t2); ext.position.x = pop * 0.5 + (1 - tClose) * 1.2; cols.forEach((c) => (c.visible = frame > 0.005));
     for (const j of jaws) {
       j.g.visible = frame > 0.005;
       j.g.position.y = j.s * (1.62 + 2.2 * (1 - tIn)) + (j.s > 0 ? G * e + gap : 0);
@@ -362,6 +384,7 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     ring.material.uniforms.uDraw.value = ringGl.material.uniforms.uDraw.value = dr; nodeR.material.uniforms.uDraw.value = dn; check.material.uniforms.uDraw.value = dc;
     head.visible = dr > 0 && dr < 1; const ha = A0 + DEL + dr * (Math.PI * 2 - 2 * DEL); head.position.set(SR * Math.cos(ha), SR * Math.sin(ha), 0);
     // camera
+    if (pull) { const z = 1 + 0.12 * (1 - ie) - 0.05 * t2, nar = Math.max(1, 1.02 / aspect) ** 0.8, ty = aspect < 1.3 ? 2.15 : 0.6; cTgt.set(aspect > 0.75 ? 0.95 : 0, ty, 0); cPos.set(2.5 + ptr.x * 1.2, 0.9 - ptr.y * 0.7, 15.4).multiplyScalar(z * nar); camera.position.copy(cTgt).add(cPos); camera.lookAt(cTgt); seal.quaternion.copy(camera.quaternion); canvas.style.opacity = reduced ? '' : String(ie); return; }
     let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
     const w = sm(K[i][0], K[i + 1][0], p), A = K[i], B = K[i + 1];
     cTgt.set(mix(A[2][0], B[2][0], w), mix(A[2][1], B[2][1], w), mix(A[2][2], B[2][2], w));
@@ -378,7 +401,8 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
     if (!reduced) {
       pT = cl(getProgress());
-      const k = 1 - Math.exp(-dt * 7);
+      const k = 1 - Math.exp(-dt * (pull ? 14 : 7));
+      if (host.__snap) { ps = pT; host.__snap = false; }
       ps += (pT - ps) * k; if (Math.abs(pT - ps) < 2e-4) ps = pT;
       ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
       intro = Math.min(1, intro + dt / 1.2);
@@ -390,6 +414,7 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     const busy = !reduced && (pT !== ps || intro < 1 || Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 1e-3 || (burst >= 0 && now - burst < 1600));
     if (busy && visible && alive) raf = requestAnimationFrame(frame);
   }
+  if (pull) solidShadows(sg), cols.forEach((c) => { c.castShadow = c.receiveShadow = true; });
   // compile every shader up front (all objects are still visible here) so no stage stalls mid-scroll
   let ready = false;
   renderer.debug.checkShaderErrors = false;
@@ -413,7 +438,7 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
   if (!reduced) {
     canvas.style.opacity = '0';
     addEventListener('scroll', kick, { passive: true });
-    host.addEventListener('pointermove', onMove, { passive: true });
+    host.addEventListener('pointermove', onMove, { passive: true }); host.addEventListener('scene:kick', kick);
     host.addEventListener('pointerleave', onLeave);
   }
 

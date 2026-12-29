@@ -1,0 +1,19 @@
+{
+  "name": "astrotestlab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node site/tests/quote.test.mjs",
+    "build": "node site/build.mjs",
+    "check": "node site/tests/links.mjs",
+    "ci": "npm test && npm run build && npm run check",
+    "preview": "node site/build.mjs && node site/serve.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

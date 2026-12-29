@@ -107,11 +107,21 @@ window.addEventListener('scroll', request, { passive: true });
 window.addEventListener('resize', () => { setupPins(); request(); });
 applyMode();
 
+// ---------- pause / play motion (remembered on this device) ----------
+const toggles = [...document.querySelectorAll('[data-motion-toggle]')];
+const paintToggles = () => { const off = root.classList.contains('motion-off'); toggles.forEach((b) => { b.setAttribute('aria-pressed', String(off)); b.textContent = off ? 'Play motion' : 'Pause motion'; b.hidden = reduced; }); };
+toggles.forEach((b) => b.addEventListener('click', () => {
+  const off = root.classList.toggle('motion-off');
+  try { localStorage.setItem('astro-motion', off ? 'off' : 'on'); } catch (e) { /* storage blocked: applies to this page only */ }
+  paintToggles(); window.dispatchEvent(new Event('astro:motion'));
+}));
+paintToggles();
+
 // ---------- headline word reveal ----------
 const splits = [...document.querySelectorAll('[data-split]')];
 if (io && !reduced) {
   splits.forEach((el) => {
-    if (el.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    if (el.closest('.hero:not(.hero--second), .fork')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
     else io.observe(el);
   });
 } else splits.forEach((el) => el.classList.add('is-in'));

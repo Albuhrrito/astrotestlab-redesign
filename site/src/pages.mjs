@@ -1,36 +1,32 @@
 import { esc, rich, url, head, eyebrow, list, notes, table, steps, figure, closing, ctaRow, button, item, illustrative, slug, ctx, photo, bgPhoto } from './lib.mjs';
 import * as G from './graphics.mjs';
 
+// Two paths side by side. The panel under the pointer (or with focus) opens a little wider.
+const forkPanel = ({ key, scene, attrs = '', fallback = '', body, extra = '' }) => `
+  <article class="fork__panel fork__panel--${key}" data-fork-panel="${key}">
+    <div class="fork__scene scene-host" data-scene="${scene}"${attrs} aria-hidden="true"><div class="scene-fallback">${fallback}</div></div>
+    <div class="fork__copy">${body}</div>${extra}
+  </article>`;
+
 // ======================= HOME =======================
 export function home(c) {
   const total = c.portfolio.families.reduce((n, f) => n + f.alloys.length, 0);
   const max = Math.max(...c.portfolio.families.map((f) => f.alloys.length));
   return {
-    bodyClass: 'home', scripts: ['alloys.js'],
+    bodyClass: 'home', scripts: ['alloys.js', 'fork.js'], preloadScenes: ['lab', 'globe'],
     body: `
-<section class="hero hero--home" aria-labelledby="hero-title" data-scrub="pass" data-hero>
-  <div class="hero__scene scene-host" data-scene="globe"><div class="scene-fallback">${G.heroScene()}</div></div>
-  <div class="wrap hero__inner">
+<section class="fork fork--home" aria-label="Choose a path" data-fork data-scrub="pass" data-hero>
+  ${forkPanel({ key: 'lab', scene: 'lab', attrs: ' data-lab="hero"', fallback: photo('polaris-lab', { sizes: '(min-width: 900px) 50vw, 100vw', eager: true }), body: `
     ${eyebrow(c.hero.eyebrow)}
-    <h1 class="hd" id="hero-title">${esc(c.hero.title)}</h1>
-    <p class="hero__lede">${rich(c.hero.lede)}</p>
-    ${ctaRow([c.hero.cta])}
-  </div>
-  <p class="scroll-cue" aria-hidden="true"><span></span>Scroll</p>
-</section>
-
-<section class="band band--services band--photo" aria-labelledby="svc-title" data-scrub="pass">
-  ${bgPhoto('launch')}
-  <div class="wrap split">
-    <div>
-      ${eyebrow(c.services.eyebrow)}
-      <h2 class="hd hd--2" id="svc-title">${esc(c.services.title)}</h2>
-    </div>
-    <div class="split__aside" data-reveal>
-      <p class="lede">${rich(c.services.lede)}</p>
-      ${ctaRow([c.services.cta])}
-    </div>
-  </div>
+    <h1 class="hd fork__title" id="hero-title">${esc(c.hero.title)}</h1>
+    <p class="fork__lede">${rich(c.hero.lede)}</p>
+    ${ctaRow([c.hero.cta])}` })}
+  ${forkPanel({ key: 'testing', scene: 'globe', fallback: G.heroScene(), body: `
+    ${eyebrow(c.services.eyebrow)}
+    <h2 class="hd fork__title" id="svc-title">${esc(c.services.title)}</h2>
+    <p class="fork__lede">${rich(c.services.lede)}</p>
+    ${ctaRow([{ label: 'Explore testing', href: '/testing-services' }, c.services.cta])}` })}
+  <span class="fork__seam" aria-hidden="true"></span>
 </section>
 
 <section class="band" aria-labelledby="sides-title">
@@ -101,13 +97,14 @@ ${closing(c.closing, '', 'falling')}
 }
 
 // ======================= DEPLOYABLE LAB =======================
+const SHORT = { cobot: 'Cobot', build: 'Build', mech: 'Mechanical', prep: 'Prep', met: 'Metallurgy', inspect: 'Inspection', ct: 'X-ray CT', powder: 'Powder' };
 export function deployableLab(c) {
   const mod = (m, kind) => `<article class="module module--${kind}" id="module-${m.id}" data-tilt>
     <h4 class="h4">${esc(m.title)}</h4>${list(m.items)}</article>`;
   const btn = (m, kind) => `<a class="lab-node lab-node--${kind}" href="#module-${m.id}" data-node="${m.id}"><span>${esc(m.title)}</span></a>`;
   const core = c.modules.core;
   return {
-    bodyClass: 'dl', scripts: [],
+    bodyClass: 'dl', scripts: ['lab-explorer.js'],
     body: `
 <section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
   ${bgPhoto('polaris-lab', true)}
@@ -145,12 +142,18 @@ export function deployableLab(c) {
 <section class="band band--deep" aria-labelledby="mod-title">
   <div class="wrap">
     ${head({ eyebrow: c.modules.eyebrow, title: c.modules.title, id: 'mod-title', lede: c.modules.lede })}
-    <div class="lab-map" data-reveal role="group" aria-label="Lab layout: select a module to read its capabilities">
+    <div class="lab3d" data-lab3d>
+      <div class="lab3d__pick" role="group" aria-label="Choose a station">${[...core, ...c.modules.addons].map((m) => `<button type="button" class="filter__btn" data-lab-pick="${m.id}" data-short="${esc(SHORT[m.id])}" aria-pressed="${m.id === 'cobot'}">${esc(SHORT[m.id])}</button>`).join('')}</div>
+      <div class="lab3d__stage scene-host" data-scene="lab" data-lab="explore"><div class="scene-fallback">
+    <div class="lab-map" role="group" aria-label="Lab layout: select a module to read its capabilities">
       <div class="lab-map__core"><p class="lab-map__label">${esc(c.modules.coreLabel)}</p>
         <div class="lab-map__ring">${core.filter((m) => m.id !== 'cobot').map((m) => btn(m, 'core')).join('')}</div>
         <div class="lab-map__hub">${btn(core.find((m) => m.id === 'cobot'), 'hub')}</div>
       </div>
       <div class="lab-map__addons"><p class="lab-map__label">${esc(c.modules.addonLabel)}</p>${c.modules.addons.map((m) => btn(m, 'addon')).join('')}</div>
+    </div>
+      </div><p class="scene-hint" aria-hidden="true">Drag to turn · select a station</p></div>
+      <aside class="lab3d__info" data-lab-info aria-live="polite"></aside>
     </div>
     <div class="modules">
       <h3 class="h3 modules__label">${esc(c.modules.coreLabel)}</h3>
@@ -224,14 +227,35 @@ export function testingServices(c) {
   </div>`;
   const total = allTables.reduce((n, t) => n + t.rows.length, 0);
   return {
-    bodyClass: 'ts', scripts: ['explorer.js'],
+    bodyClass: 'ts', scripts: ['explorer.js', 'fork.js'], preloadScenes: ['coldplate', 'specimen'],
     body: `
-<section class="hero hero--text hero--photo" aria-labelledby="hero-title" data-scrub="pass">
-  ${bgPhoto('test-lab', true)}
+<section class="fork fork--testing" aria-labelledby="fork-title" data-fork data-scrub="pass" data-hero>
+  <h1 class="fork__page" id="fork-title">${esc(c.fork.title)}</h1>
+  ${forkPanel({ key: 'chill', scene: 'coldplate', body: `
+    ${eyebrow(c.fork.chill.eyebrow)}
+    <h2 class="hd fork__title fork__title--xl">${esc(c.fork.chill.title)}</h2>
+    <p class="fork__lede">${rich(c.fork.chill.text)}</p>
+    <ul class="fork__tags">${c.fork.chill.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="cta-row"><a class="btn btn--cryo" href="${esc(ctx.site.chill.url)}" data-track="chill_opened"><span>${esc(c.fork.chill.cta)}</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.5 4.5M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens the CHILL site)</span></a></div>` })}
+  ${forkPanel({ key: 'materials', scene: 'specimen', attrs: ' data-mode="pull"', fallback: photo('test-frame', { sizes: '(min-width: 900px) 50vw, 100vw' }), body: `
+    ${eyebrow(c.fork.materials.eyebrow)}
+    <h2 class="hd fork__title">${esc(c.fork.materials.title)}</h2>
+    <p class="fork__lede">${rich(c.fork.materials.text)}</p>
+    ${ctaRow([c.fork.materials.cta])}`, extra: `
+    <div class="pull" data-pull data-t='${JSON.stringify(c.fork.materials).replace(/'/g, '&#39;').replace(/</g, '&lt;')}' hidden>
+      ${G.pullCurve(c.fork.materials.axis)}
+      <button class="pull__btn" type="button" data-pull-btn><span class="pull__fill" aria-hidden="true"></span><span data-pull-label>${esc(c.fork.materials.hold)}</span></button>
+      <p class="illus-tag">${esc(ctx.site.illustrativeLabel)}</p>
+    </div>` })}
+  <span class="fork__seam" aria-hidden="true"></span>
+</section>
+
+<section class="hero hero--text hero--photo hero--second" id="testing" aria-labelledby="hero-title" data-scrub="pass">
+  ${bgPhoto('test-lab')}
   <div class="wrap">
-    <h1 class="hd hd--long" id="hero-title">${esc(c.hero.title)}</h1>
+    <h2 class="hd hd--long" id="hero-title">${esc(c.hero.title)}</h2>
     <div class="split split--hero">
-      <h2 class="h3 hero__sub">${esc(c.hero.subtitle)}</h2>
+      <h3 class="h3 hero__sub">${esc(c.hero.subtitle)}</h3>
       <div class="split__aside"><p class="lede">${rich(c.hero.text)}</p>
       <ul class="industry-row" aria-label="Industries named above">${c.hero.industries.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>
     </div>
@@ -447,7 +471,7 @@ export function instantQuote(page, q) {
       <p class="quote__po">${esc(C.otherTestsBefore)}${mail}${esc(C.otherTestsAfter)}</p>
       <p class="quote__po" data-po-note>${esc(C.poNote)}</p>
     </header>
-    <form class="quote__grid" data-quote novalidate onsubmit="return false">
+    <form class="quote__grid" data-quote novalidate>
       <div class="quote__main">
         <h2 class="q-step"><span class="q-step__n" aria-hidden="true">1</span>${esc(C.step1)}</h2>
         <div class="q-card">
@@ -487,7 +511,7 @@ export function instantQuote(page, q) {
     <noscript><p class="note">The instant quote needs JavaScript. Email ${esc(q.contactEmail)} for a quote.</p></noscript>
   </div>
 </section>
-<script type="application/json" id="quote-config">${JSON.stringify(q).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="quote-config">${JSON.stringify({ ...q, pdf: { ...q.pdf, library: ctx.base + q.pdf.library } }).replace(/</g, '\\u003c')}</script>
 `,
   };
 }
@@ -506,6 +530,13 @@ export function supplierTerms(c) {
   }
   if (inList) out.push('</ol>');
   return { bodyClass: 'doc', scripts: [], body: `<section class="band doc"><div class="wrap wrap--narrow prose">${out.join('\n')}</div></section>` };
+}
+
+// ======================= PRIVACY =======================
+export function privacy(c) {
+  const on = !!ctx.site.analytics.posthogKey, mail = `<a href="mailto:${esc(ctx.site.email)}">${esc(ctx.site.email)}</a>`;
+  return { bodyClass: 'doc', scripts: [], body: `<section class="band doc"><div class="wrap wrap--narrow prose"><h1 class="hd hd--2">${esc(c.title)}</h1>
+${c.sections.filter((s) => on || !s.analytics).map((s) => `<h2 class="h3 doc__h">${esc(s.title)}</h2>${s.text ? `<p>${esc(s.text).replace('{email}', mail)}</p>` : ''}${s.items ? list(s.items, 'list list--ticks') : ''}`).join('\n')}</div></section>` };
 }
 
 // ======================= 404 =======================

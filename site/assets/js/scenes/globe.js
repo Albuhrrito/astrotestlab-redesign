@@ -1,7 +1,8 @@
 // Home hero: Earth from orbit. A dotted globe (land from a baked Natural Earth 110m mask), the
 // atmosphere on the lit limb, and a launch arc from Los Angeles climbing to a parking orbit.
-// Intro ~3 s on first view, then motion follows the scroll only. Renders on demand.
+// Intro ~3 s on first view, then a rocket keeps flying the arc until motion is paused or the scene leaves the screen.
 import * as THREE from 'three';
+import { motionOff } from './studio.js';
 
 const MW = 240, MH = 120; // Natural Earth 110m land (public domain), 1.5 degree cells
 const MASK = '~#~#~#~#~#~#~#~#~#~#~#p-~#~#65%?&&~#~#+*&,%E<*1%@)~#.$(&$%$($+(F9)Z&~#$%7*+E:&]%~#&($%&&&%($3?X(724(b&N<W%73y($&$$$%%&$%%*5:V%-%*D+%=%1$:$&,*%%018V&+&$I%16$/3*(%$&/$$$%)$(+-8A-6$(&$^+)%%+G(%(%$(%%*(.3B4&%&%$,$&$n$%*Y*,)1D6&6$l&%(Y$$(+%$+,0*5*&*(~#(1S%%$%))-+1%6+%~#3/T*$&&&%/)D,%~#*$,0/$G/*3%D-%~#$))6).B/*%%R,(u%$%%(%>$$$1?/.I$/&)r0&=$6B+.I%+%$&&s0)9$:D%3E$$%+$($$r2(O$%C%4C%$&&~#&-&TC$3G(%~#&-$VM%%H%&~#($$aJ$%(&E$$~#)eL+$E~#*eOK9%$%+&^fI%$N-%-+)&^&%bHM,)%&+-(&Y)&bGN+,%%*%(%*&VlFO*.$%%&3&P$$$%,%dDP*.$&%%3&O(&+$fBS&&$$&/d&%)&fBS%$,-%($$](%%*h?S05],&l<T4&%,_*$p$$9T6$iw$$0%$)$SK%Sw%$-.$QC%-%Ry$$,.%$$ME$-(Oz$%+[E%-%%+F~#$*ZG%1+D%$~)0$MH$2*1%2~#*))%*&JH%0.-(-~#/)&&.%GH%//++,$%~#.,TI%-0*,,-%~#($%*QI%+2)-$$+,$~#-*PK$(5&0,+$~#0%QM8&1+-$~#/$+$$$HK&%5%4&-$$$~#/$)%$*DO5%5$~#=$%0CN8$/%3%~#31CM8$1$3$~#35A*&AD$%%,%~#95L>D%$%+%~#96L=F%$$))~#78K;I&(*$&%$~#/;I:K%()+$%$~#,<H9L&&)$%,$$%~#(@E8M&)$($%$(+~#$BD6O%9)~CC6P%%$2$%**$wBD5T&3($%+$v@E6[$3%}?F6~#n>F6a(($~#(=F7)$W$$)&%~#)<F7(&U,&&~#*:F5((U/$&~#+9F4)(T5~#*8H2+%S8.$x8H3)&Q;.$w6K2)&P=~#&3N1*%Q>~#%3N0Z>~#%3N0Z>~#$3P.]=~#$2R,^=~#$1S+_,(1~#$0T)a*+$$-~#%.~#M,3$p/~#N+4$o.~#P%$$6&m,~#i%n*~#W%5$o*~#W%3%o*~#h%q)~#h&q*~#~#])~#~#^(~#~#_()%~#~#X(~#~#`)~#~#~#~#~#~#~#~#~#~#~#~#~#~#~#~#7%~#~#^$~#~#`%r(8$,(%)&.~#3$n5+R~#(*d=(]z&$(H$%%$Q%fh$2(D~#FS(,>C~#DCYC~#F=$$%%VB~#L:%&X7()~#RCT-$(*/~#IBb-%&~#SB~#~#H,.3~#~#~#~#~#~#~#~#~#~#Q';
@@ -73,8 +74,9 @@ export default function mount({ canvas, host, reduced, getProgress }) {
        if(f<-.01){ gl_Position=vec4(2.,2.,2.,1.); vA=0.; return; }
        float rim=1.-f, lit=smoothstep(-.35,.8,dot(n,uSun));
        float a=mix(.13,.78,aL)*(.45+1.*rim*rim)*(.5+.5*lit)*smoothstep(-.01,.1,f)*(.8+.4*aR);
-       vA=a*uA; vC=mix(vec3(.84,.89,.95),vec3(.56,.83,1.),clamp(rim*.7+(1.-aL)*.5,0.,1.));
-       gl_PointSize=uSize*uDpr*mix(.72,1.,aL)*(1.6/-mv.z); }`,
+       float city=aL*step(.93,aR)*(1.-smoothstep(-.15,.45,dot(n,uSun)))*smoothstep(.02,.2,f); a=max(a,city*.95);
+       vA=a*uA; vC=mix(mix(vec3(.84,.89,.95),vec3(.56,.83,1.),clamp(rim*.7+(1.-aL)*.5,0.,1.)),vec3(1.,.66,.32),city);
+       gl_PointSize=uSize*uDpr*mix(.72,1.,aL)*(1.+city*.7)*(1.6/-mv.z); }`,
     `varying float vA; varying vec3 vC; void main(){ float r=length(gl_PointCoord-.5); float a=vA*smoothstep(.5,.15,r); gl_FragColor=vec4(vC*a,a); }`);
   globe.add(mesh(THREE.Points, dg, dotsMat, 3));
 
@@ -192,6 +194,24 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   const marks = mesh(THREE.Points, mg, markMat, 8);
   globe.add(marks);
 
+  // ---- rocket: body, nose, fins, plume (scaled up to be readable)
+  const rocket = new THREE.Group(), RS = small ? 0.05 : 0.044; globe.add(rocket); rocket.scale.setScalar(RS);
+  const litMat = (c) => { const m = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Color(c) }, uSun: shared.uSun, uA: { value: 0 } }, transparent: true, side: THREE.DoubleSide,
+    vertexShader: 'varying vec3 vN,vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader: 'uniform vec3 uC,uSun;uniform float uA;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=max(0.,dot(n,uSun)),k=max(0.,dot(n,normalize(vec3(-.5,.35,.8)))),r=pow(1.-abs(dot(n,v)),2.5);vec3 c=uC*(.22+.75*d+.55*k)+vec3(.45,.7,1.)*r*.55;gl_FragColor=vec4(c,uA);}' }); m.toneMapped = false; return m; };
+  const hull = litMat(0xf2f4f7), black = litMat(0x20262e), hot = litMat(0xff5c00);
+  const rp = (g, m, y) => { const o = new THREE.Mesh(g, m); o.position.y = y; o.renderOrder = 9; o.frustumCulled = false; rocket.add(o); return o; };
+  rp(new THREE.CylinderGeometry(0.115, 0.115, 1.1, 24), hull, 0); rp(new THREE.CylinderGeometry(0.117, 0.117, 0.09, 24), black, 0.18); rp(new THREE.CylinderGeometry(0.117, 0.117, 0.05, 24), hot, -0.36);
+  rp(new THREE.LatheGeometry([[0.115, 0], [0.108, 0.1], [0.085, 0.22], [0.05, 0.32], [0.018, 0.38], [0, 0.395]].map(([x, y]) => new THREE.Vector2(x, y)), 24), hull, 0.55);
+  rp(new THREE.CylinderGeometry(0.07, 0.1, 0.12, 20, 1, true), black, -0.61);
+  for (let i = 0; i < 4; i++) { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(0.17, -0.12); s.lineTo(0.17, -0.24); s.lineTo(0, -0.2); const f = rp(new THREE.ShapeGeometry(s), black, -0.32); f.rotation.y = i * Math.PI / 2 + Math.PI / 4; f.position.x = Math.cos(f.rotation.y) * 0.11; f.position.z = -Math.sin(f.rotation.y) * 0.11; }
+  const plumeMat = new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 }, uA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: 'uniform float uT;varying float vY;varying vec3 vN,vV;void main(){vY=uv.y;vec3 p=position;float k=1.-vY;p.xz*=1.+.12*sin(uT*37.+k*9.)*k;p.y-=k*.25*sin(uT*23.);vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}',
+    fragmentShader: 'uniform float uA;varying float vY;varying vec3 vN,vV;void main(){float f=abs(dot(normalize(vN),normalize(vV)));float a=pow(vY,1.6)*pow(f,1.4)*uA;vec3 c=mix(vec3(1.,.3,.02),vec3(1.,.93,.78),smoothstep(.55,1.,vY)*f);gl_FragColor=vec4(c*a,a);}' });
+  plumeMat.toneMapped = false;
+  rp(new THREE.CylinderGeometry(0.085, 0.3, 2.1, 24, 12, true), plumeMat, -1.7); rp(new THREE.CylinderGeometry(0.05, 0.1, 1.0, 20, 6, true), plumeMat, -1.15);
+  const ahead = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+
   // ---- overlay label (the only text: the lab's city)
   const label = document.createElement('div');
   label.className = 'scene-label is-on';
@@ -204,7 +224,7 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   const qBase = new THREE.Quaternion(), qSpin = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
   let F = null, W = 1, H = 1;
   function framingFor(aspect) {
-    const portrait = aspect < 0.9;
+    const portrait = aspect < 1.25;
     let halfV = Math.atan(Math.tan((portrait ? 20 : 17) * D) / aspect);
     halfV = portrait ? Math.min(halfV, 38 * D) : Math.min(Math.max(halfV, 8.5 * D), 14 * D);
     const rho = (portrait ? 24 : 22) * D;
@@ -231,14 +251,16 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   }
 
   // ---- state + loop
-  let raf = 0, visible = false, dead = false, t0 = -1, ps = reduced ? 0 : clamp01(getProgress()), pxT = 0, pyT = 0, px = 0, py = 0, last = 0;
+  let fly = 0, raf = 0, visible = false, dead = false, t0 = -1, ps = reduced ? 0 : clamp01(getProgress()), pxT = 0, pyT = 0, px = 0, py = 0, last = 0;
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
   function update(now) {
     if (t0 < 0 && visible) t0 = now;
     const t = reduced ? 99 : t0 < 0 ? 0 : (now - t0) / 1000;
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    let busy = t < 3.2;
+    const live = !reduced && !motionOff();
+    let busy = t < 3.2 || live;
+    if (live && t > 3.0) fly += dt;
     if (!reduced) {
       const p = clamp01(getProgress());
       ps += (p - ps) * Math.min(1, dt * 7);
@@ -257,7 +279,8 @@ export default function mount({ canvas, host, reduced, getProgress }) {
     ringMat.uniforms.uHead.value = easeInOut((t - 0.8) / 1.3);
     // trajectory head (u along path): intro draws to 60% of the ascent, scroll completes it and flies the orbit
     const arcF = reduced ? 1 : easeInOut((t - 1.5) / 1.5) * (0.6 + 0.4 * sstep(0, 0.4, ps));
-    const head = arcF < 1 ? Math.max(0, arcF) * arcU : arcU + sstep(0.4, 1, ps) * (1 - arcU);
+    const cyc = (fly / 9) % 1.25; // up the arc, around the orbit, then a short wait before the next launch
+    const head = reduced ? arcU : fly > 0 ? Math.min(1, cyc < 0.0001 ? 0 : (0.6 * arcU + cyc * 1.05) % 1.32) : Math.max(0, arcF) * arcU;
     pathMat.uniforms.uHead.value = trackMat.uniforms.uHead.value = head;
     const la = backOut((t - 1.1) / 0.6);
     siteMat.uniforms.uA.value = 0.55 * clamp01((t - 1.3) / 0.5);
@@ -270,7 +293,13 @@ export default function mount({ canvas, host, reduced, getProgress }) {
     tmp.applyQuaternion(globe.quaternion).sub(camera.position);
     const L = tmp.length(), b = camera.position.dot(tmp.normalize()), disc = b * b - camera.position.lengthSq() + 1;
     const hidden = disc > 0 && -b - Math.sqrt(disc) < L;
-    markMat.uniforms.uM.value.set(la, clamp01(la), 1, head > 0.002 && !hidden ? 1 : 0);
+    const gone = sstep(0.93, 1, head), on = head > 0.004 && !hidden ? (1 - gone) * clamp01(head / 0.03) : 0;
+    markMat.uniforms.uM.value.set(la, clamp01(la), 0.8, on * 0.5);
+    pathMat.uniforms.uA.value = 1 - gone; trackMat.uniforms.uA.value = 0.5 * (1 - gone);
+    // rocket: sits at the head of the path, nose along the direction of flight
+    const i2 = Math.min(path.length - 1, i + 1); ahead.copy(path[i2]).sub(path[Math.max(0, i2 - 2)]).normalize();
+    rocket.position.set(mp[3], mp[4], mp[5]); rocket.quaternion.setFromUnitVectors(UP, ahead); rocket.visible = on > 0.01;
+    hull.uniforms.uA.value = black.uniforms.uA.value = hot.uniforms.uA.value = on; plumeMat.uniforms.uA.value = on * (1 - 0.75 * sstep(arcU * 0.92, arcU * 1.12, head)); plumeMat.uniforms.uT.value = t;
     // label
     tmp.copy(nB).applyQuaternion(globe.quaternion);
     const facing = tmp.dot(tmp2.copy(camera.position).sub(tmp)) > 0;
@@ -311,12 +340,13 @@ export default function mount({ canvas, host, reduced, getProgress }) {
   const onMove = (e) => { pxT = (e.clientX / innerWidth - 0.5) * 2; pyT = -(e.clientY / innerHeight - 0.5) * 2; kick(); };
   window.addEventListener('scroll', onScroll, { passive: true });
   if (fine && !reduced) window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('astro:motion', kick);
 
   return {
     destroy() {
       dead = true; cancelAnimationFrame(raf); raf = 0;
       ro.disconnect(); io.disconnect();
-      window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('astro:motion', kick); window.removeEventListener('scroll', onScroll); window.removeEventListener('pointermove', onMove);
       scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
       renderer.dispose(); label.remove();
     },

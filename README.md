@@ -1,41 +1,56 @@
-# ASTRO website (redesign preview)
+# ASTRO website
 
-Static site for ASTRO (Additive Science & Technology Research Operations), built for GitHub Pages.
-No framework and no runtime dependencies; the only third-party script is jsPDF 2.5.1, loaded on demand by the instant quote (same as the current site).
+Static site for ASTRO (Additive Science & Technology Research Operations). Plain HTML, CSS and JavaScript, no server code.
 
-## Layout
+- **Host:** Cloudflare Workers static assets (`wrangler.jsonc`), rebuilt on every push to `main`
+- **Analytics:** PostHog, cookieless and self-hosted (`site/assets/js/analytics.js`)
+- **Preview:** https://astrotestlab.albruh.workers.dev (hidden from search engines until launch)
 
-```
-site/
-  build.mjs            content -> _site/ (Node >= 20, no packages)
-  content/*.json       all copy, tables and the quote configuration (edit here, not in components)
-  content/quote-config.json   rates, NRE tiers, discount and dates for the instant quote
-  src/                 layout, components, SVG graphics and page templates
-  assets/css, js/      visual system and interaction scripts
-  public/              logo and favicons (as supplied), social images
-  tests/               quote.test.mjs (pricing regression), parity.py (copy parity, needs the local capture)
-.github/workflows/pages.yml   test, build and deploy on push to main
-```
-
-## Commands
+## Commands (Node 22 or newer)
 
 ```
-node site/tests/quote.test.mjs     # 16 live-verified quotes + input, email, date and stamp rules
-node site/build.mjs                # writes site/_site (SITE_BASE defaults to /astrotestlab-redesign)
-node site/serve.mjs                # local preview that behaves like GitHub Pages
+npm run preview    build, then open http://localhost:4173
+npm run ci         quote price tests, build, link check
 ```
 
-## Going live on astrotestlab.com
+## Where things are
 
-Do these in order; until step 2 is done the preview stays on github.io.
+```
+site/content/*.json     all words, tables, links and prices. Edit here first.
+  site.json             navigation, footer, CHILL link, analytics key, preview switch
+  quote-config.json     instant quote prices, NRE tiers, discount and dates
+  testing-services.json testing page, including the CHILL / materials split
+  privacy.json          privacy page
+site/src/               page templates and SVG graphics
+site/assets/css, js     styles and scripts
+  js/scenes/            3D: lab (robot cell), globe, coldplate, specimen, volumes; studio.js is shared
+  vendor/               three.js r187, jsPDF 2.5.1, PostHog 1.467.17 (versions are in the file names)
+site/public/            logos, photos, social images
+site/tests/             price tests and link check
+```
 
-1. DNS (at the registrar for astrotestlab.com): apex `A` records 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (optional `AAAA` 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153) and `www` CNAME `albuhrrito.github.io`. Remove the Squarespace A/CNAME records only; leave MX, SPF, DKIM and any TXT records for email untouched.
-2. Repository variable: `gh variable set CUSTOM_DOMAIN --body astrotestlab.com` (Settings → Secrets and variables → Actions → Variables). The next deploy builds for the domain root, removes the preview ribbon, `noindex` and the robots block.
-3. Settings → Pages → Custom domain `astrotestlab.com` (or `gh api -X PUT repos/Albuhrrito/astrotestlab-redesign/pages -f cname=astrotestlab.com`), wait for the DNS check, then tick "Enforce HTTPS".
-4. Re-run the workflow (`gh workflow run pages.yml`). Old Squarespace paths keep working through the redirect pages.
+## Common changes
 
-To roll back, delete the variable and the custom domain; the site returns to the github.io preview.
+| To change | Do this |
+| --- | --- |
+| Where CHILL links to | `chill.url` in `site/content/site.json` |
+| Instant quote prices or dates | `site/content/quote-config.json`, then `npm test` |
+| Turn analytics off | Build variable `ANALYTICS=off`, or empty `analytics.posthogKey` |
 
-## Photos and logo
+## Cloudflare build settings
 
-`site/tools/prepare_photos.py` turns ASTRO's photos (captured from the current site, used with permission) into the responsive files in `site/public/photos`. The SVG logos in `site/public/img/logo/` are traced from ASTRO's existing wordmark and Ø mark; the original PNGs are kept in `site/public/img/`.
+Build command `npm run ci`, deploy command `npx wrangler deploy`, production branch `main`. No variables are needed for the preview.
+
+The build writes `_headers` (security policy and caching) and `_redirects` (old Squarespace addresses). The security policy allows only this site's own scripts plus two hashed inline ones, so a new third-party script or service must be added to the list in `site/build.mjs`.
+
+## Launch on astrotestlab.com
+
+1. Get ASTRO's approval of the content, prices and privacy page.
+2. Copy every current DNS record. The email records (MX, SPF, DKIM, DMARC) must be identical after the move.
+3. Add astrotestlab.com to the Cloudflare account that hosts this site and check the imported records against the copy.
+4. Set the build variables `SITE_PREVIEW=false` and `SITE_ORIGIN=https://astrotestlab.com`. This removes the preview banner and lets search engines in.
+5. Uncomment `routes` in `wrangler.jsonc`, push, then change the nameservers at the registrar.
+6. Send a test email to and from sales@astrotestlab.com, open the main pages, and submit the sitemap in Google Search Console.
+7. Delete `.github/workflows/pages.yml` and turn off GitHub Pages.
+
+**Undo:** Cloudflare dashboard > the Worker > Deployments > roll back to an earlier version. Keep the Squarespace site until the new one has run for a few weeks.

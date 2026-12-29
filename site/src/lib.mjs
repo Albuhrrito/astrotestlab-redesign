@@ -20,15 +20,16 @@ export const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>
 
 export const url = (href) => {
   if (!href) return '#';
+  if (href === 'chill:') return ctx.site.chill.url; // one place to change if CHILL moves (content/site.json)
   if (href.startsWith('/') && !href.startsWith('//')) return (ctx.base + href).replace(/\/{2,}/g, '/') || '/';
   return href;
 };
-export const asset = (p) => `${ctx.base}/assets/${p}?v=${ctx.assetVersion}`;
+export const asset = (p) => `${ctx.base}/assets/${ctx.assetVersion}/${p}` // versioned folder: safe to cache forever, imports between files included;
 export const img = (p) => `${ctx.base}${p}`;
 
 export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const isExternal = (href) => /^https?:/.test(href);
+const isExternal = (href) => /^(https?|chill):/.test(href);
 
 export const link = (l, cls = '', extra = '') =>
   `<a class="${cls}" href="${esc(url(l.href))}"${isExternal(l.href) ? ' rel="noopener"' : ''}${extra}>${esc(l.label)}</a>`;
@@ -87,6 +88,11 @@ export const closing = ({ title, ctas, tagline, eyebrow: e }, graphic = '', phot
   </div>
 </section>`;
 
+// ---------- inline scripts (hashed into the Content-Security-Policy by build.mjs) ----------
+export const THREE_FILE = 'three-r187.min.js';
+export const INLINE_JS = "(function(r){r.classList.add('js');try{if(localStorage.getItem('astro-motion')==='off')r.classList.add('motion-off')}catch(e){}})(document.documentElement)";
+export const importMap = () => JSON.stringify({ imports: { three: `${ctx.base}/assets/vendor/${THREE_FILE}` } });
+
 // ---------- layout ----------
 const navItems = (current, cls) => ctx.site.nav.map((n) =>
   `<li><a class="${cls}" href="${esc(url(n.href))}"${n.href === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
@@ -107,7 +113,7 @@ export function layout(page) {
     ] });
   }
   return `<!DOCTYPE html>
-<html lang="en-US" data-v="${ctx.assetVersion}">
+<html lang="en-US" data-v="${ctx.assetVersion}" data-base="${ctx.base}"${s.analytics.posthogKey ? ` data-ph="${esc(s.analytics.posthogKey)}" data-ph-host="${esc(s.analytics.posthogHost)}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,13 +130,12 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}"><meta property=
 <meta name="twitter:title" content="${esc(page.meta.title)}">
 <meta name="theme-color" content="#05070A">
 ${s.favicons.map((f) => `<link rel="icon" href="${esc(img(f))}"${f.endsWith('.svg') ? ' type="image/svg+xml"' : ''}>`).join('\n')}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" href="${asset('fonts/barlow-condensed-latin-600-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('fonts/barlow-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/site.css')}">
-<script>document.documentElement.classList.add('js')</script>
-<script type="importmap">${JSON.stringify({ imports: { three: `${ctx.base}/assets/vendor/three.min.js?v=r187` } })}</script>
-${/class="hero[^"]*"[\s\S]{0,400}data-scene="(\w+)"/.test(page.body) ? `<link rel="modulepreload" href="${ctx.base}/assets/vendor/three.min.js?v=r187"><link rel="modulepreload" href="${ctx.base}/assets/js/scenes/${page.body.match(/class="hero[^"]*"[\s\S]{0,400}data-scene="(\w+)"/)[1]}.js?v=${ctx.assetVersion}">` : ''}
+<script>${INLINE_JS}</script>
+<script type="importmap">${importMap()}</script>
+${page.preloadScenes ? [`${ctx.base}/assets/vendor/${THREE_FILE}`, ...['studio', ...page.preloadScenes].map((n) => asset(`js/scenes/${n}.js`))].map((h) => `<link rel="modulepreload" href="${h}">`).join('') : ''}
 <script type="application/ld+json">${JSON.stringify(jsonld.length === 1 ? jsonld[0] : jsonld)}</script>
 </head>
 <body class="page-${page.bodyClass || 'default'}">
@@ -162,12 +167,14 @@ ${palette()}
     <p class="site-footer__acc">${esc(s.footer.accreditation)}</p>
     <nav class="site-footer__nav" aria-label="Footer"><ul>${s.footer.links.map((l) => `<li>${link(l)}</li>`).join('')}</ul>
     <ul class="site-footer__secondary">${s.footer.secondaryLinks.map((l) => `<li>${link(l)}</li>`).join('')}</ul></nav>
-    <p class="site-footer__copy">${esc(s.footer.copyright)}</p>
+    <p class="site-footer__copy">${esc(s.footer.copyright.replace('{year}', new Date().getFullYear()))}</p>
+    <button class="motion-btn" type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
   </div>
 </footer>
 <script type="module" src="${asset('js/motion.js')}"></script>
 <script type="module" src="${asset('js/nav.js')}"></script>
 ${page.body.includes('data-scene=') ? `<script type="module" src="${asset('js/scene-loader.js')}"></script>` : ''}
+${s.analytics.posthogKey ? `<script type="module" src="${asset('js/analytics.js')}"></script>` : ''}
 ${(page.scripts || []).map((sc) => `<script type="module" src="${asset('js/' + sc)}"></script>`).join('\n')}
 </body>
 </html>`;

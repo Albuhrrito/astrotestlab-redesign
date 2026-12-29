@@ -3,6 +3,7 @@ import { fmt, sanitizeTyping, clampQty, promoActive, computeQuote, EMAIL_RE, sta
 
 const cfg = JSON.parse(document.getElementById('quote-config').textContent);
 const form = document.querySelector('[data-quote]');
+form.addEventListener('submit', (e) => e.preventDefault()); // never put quote details in the address bar
 const C = cfg.copy, TO = cfg.contactEmail;
 const $ = (s) => form.querySelector(s);
 const tpl = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -22,8 +23,13 @@ if (!promo) {
   if (!view.showPills) form.querySelectorAll('.q-pill').forEach((el) => { el.hidden = true; });
 }
 
+// Analytics hook: event names only, never what the visitor typed (see analytics.js).
+const track = (name, props) => window.dispatchEvent(new CustomEvent('astro:track', { detail: { name, props } }));
+const seen = new Set();
+
 function calc() {
   state = computeQuote(cfg, qtyOf(), promo);
+  state.items.forEach((it) => { if (!seen.has(it.id)) { seen.add(it.id); track('quote_test_added', { test: it.id }); } });
   rows.forEach((r) => {
     const item = cfg.groups.flatMap((g) => g.items).find((i) => i.id === r.dataset.item);
     const q = parseInt(r.querySelector('[data-qty]').value, 10) || 0;
@@ -166,7 +172,7 @@ pdfBtn.addEventListener('click', () => {
     doc.save(st.id + '.pdf');
     say(tpl(C.msgSaved, { stamp: st.label }));
     if (cfg.submission.mailtoFallback) { mailBtn.href = mailtoFor(st); mailBtn.hidden = false; mailBtn.title = C.mailtoNote; }
-    confirmState(st);
+    confirmState(st); track('quote_pdf_created', { method: 'download' });
   }).catch(() => say(C.msgPdfError, 1));
 });
 
@@ -180,10 +186,11 @@ if (shareSupported) {
       const file = new File([(await makePdf(st)).output('blob')], st.id + '.pdf', { type: 'application/pdf' });
       say(tpl(C.msgShareInstruct, { to: TO }));
       await navigator.share({ files: [file], title: tpl(cfg.pdf.shareTitle, { id: st.id }) });
-      confirmState(st);
+      confirmState(st); track('quote_pdf_created', { method: 'share' });
     } catch (e) { say(tpl(C.msgShareFail, { to: TO })); }
   });
 }
+mailBtn.addEventListener('click', () => track('quote_email_opened'));
 
 // Optional hand-off to a form service or serverless function (Q2). Off by default: mode "share-pdf".
 if (cfg.submission.mode === 'form-endpoint' && cfg.submission.endpoint) {

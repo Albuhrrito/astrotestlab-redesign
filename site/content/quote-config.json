@@ -158,8 +158,7 @@
   "qtyLabel": "Quantity, {name}"
  },
  "pdf": {
-  "library": "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
-  "integrity": "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk",
+  "library": "/assets/vendor/jspdf-2.5.1.umd.min.js",
   "title": "TESTING QUOTE",
   "idPrefix": "ASTRO-Q-",
   "shareTitle": "ASTRO quote request {id}",

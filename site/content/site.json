@@ -58,6 +58,10 @@
         "href": "/testing-services"
       },
       {
+        "label": "Data Center Cooling (CHILL)",
+        "href": "chill:"
+      },
+      {
         "label": "Quick Turn Printing",
         "href": "/quick-turn-am"
       },
@@ -70,10 +74,23 @@
       {
         "label": "Supplier Terms",
         "href": "/supplier-terms"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy"
       }
     ],
-    "copyright": "@2026, ASTRO. ALL RIGHTS RESERVED. ADDITIVE SCIENCE & TECHNOLOGY RESEARCH OPERATIONS"
+    "copyright": "@{year}, ASTRO. ALL RIGHTS RESERVED. ADDITIVE SCIENCE & TECHNOLOGY RESEARCH OPERATIONS"
   },
   "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH.",
-  "illustrativeLabel": "Illustrative schematic, not ASTRO data"
+  "illustrativeLabel": "Illustrative schematic, not ASTRO data",
+  "chill": {
+    "url": "https://albuhrrito.github.io/astro-data-center-cooling/",
+    "label": "CHILL: Data Center Cooling"
+  },
+  "analytics": {
+    "_comment": "PostHog project key: public by design (it can only send events). Override with POSTHOG_KEY / POSTHOG_HOST at build time. Empty key = no analytics code runs.",
+    "posthogKey": "phc_ApFVUQkiY9DyoQ9wLBK8iw82y7wkfnsua9RT5ZGrA8QU",
+    "posthogHost": "https://us.i.posthog.com"
+  }
 }

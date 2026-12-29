@@ -55,6 +55,10 @@ export function chainPipeline(stages) {
 </svg>`;
 }
 
+// ---------- Small live curve for the press-and-hold tensile test (illustrative) ----------
+export const pullCurve = (axis) => `<svg class="pull__curve" viewBox="0 0 220 120" role="img" aria-label="Illustrative curve that draws as the specimen is loaded"><path class="axis" d="M18 8V104H214"/><path class="pull__ghost" d="${PULL_D}"/><path class="pull__line" pathLength="1" d="${PULL_D}"/><path class="pull__x" d="M193 45l12 12M205 45l-12 12"/><text class="axis-label" x="24" y="15">${esc(axis[0].toUpperCase())}</text><text class="axis-label" x="212" y="117" text-anchor="end">${esc(axis[1].toUpperCase())}</text></svg>`;
+const PULL_D = 'M18 104 L40 42 C 46 28, 60 24, 78 21 C 110 15, 140 14, 164 20 C 182 25, 192 36, 199 51';
+
 // ---------- Stress-strain (illustrative) ----------
 export function stressStrain(labels) {
   // schematic ductile metal curve; no numbers on axes

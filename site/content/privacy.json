@@ -1,0 +1,48 @@
+{
+  "path": "/privacy",
+  "file": "privacy.html",
+  "meta": {
+    "title": "Privacy — ASTRO",
+    "description": "What this website collects, what it does not, and who to contact."
+  },
+  "title": "PRIVACY",
+  "sections": [
+    {
+      "title": "The short version",
+      "text": "This website uses no cookies and does not ask you to sign in. We count visits so we can improve the site. We do not sell visitor data."
+    },
+    {
+      "title": "What we measure",
+      "analytics": true,
+      "items": [
+        "Pages opened, the site that linked to you, and your browser and device type",
+        "A few actions: choosing a path or the CHILL link, adding a type of test to a quote, creating a quote PDF, opening the quote email, and choosing a contact link"
+      ]
+    },
+    {
+      "title": "What we do not collect",
+      "items": [
+        "Your name, email address, company, material or specimen dimensions from the instant quote",
+        "Quote amounts",
+        "Recordings of your screen, typing or mouse movements"
+      ]
+    },
+    {
+      "title": "The instant quote",
+      "text": "Your quote is calculated and turned into a PDF inside your own browser. ASTRO receives it only when you choose to send it."
+    },
+    {
+      "title": "Who processes the data",
+      "analytics": true,
+      "text": "Visit counts are processed for us by PostHog in the United States, without cookies or a lasting visitor ID. This website is hosted by Cloudflare, which handles technical request data such as IP addresses to deliver and protect the site."
+    },
+    {
+      "title": "Email and other sites",
+      "text": "If you email us, we use your message to reply and to do the work you ask for. Links to other sites, including CHILL, follow the privacy terms of those sites."
+    },
+    {
+      "title": "Questions",
+      "text": "Write to {email}."
+    }
+  ]
+}

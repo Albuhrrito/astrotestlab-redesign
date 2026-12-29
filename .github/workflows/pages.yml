@@ -1,4 +1,5 @@
-name: Deploy to GitHub Pages
+name: GitHub Pages backup preview
+# Cloudflare is the host (see README). This keeps a second preview until launch; delete this file afterwards.
 
 on:
   push:
@@ -35,6 +36,7 @@ jobs:
           CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          ANALYTICS: 'off' # only the Cloudflare site is counted in PostHog
         run: |
           if [ -n "$CUSTOM_DOMAIN" ]; then
             export SITE_BASE="" SITE_CNAME="$CUSTOM_DOMAIN" SITE_ORIGIN="https://$CUSTOM_DOMAIN" SITE_PREVIEW=false
@@ -42,6 +44,7 @@ jobs:
             export SITE_BASE="$PAGES_BASE" SITE_ORIGIN="$PAGES_ORIGIN"
           fi
           node site/build.mjs
+          node site/tests/links.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/_site

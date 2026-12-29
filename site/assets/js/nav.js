@@ -1,7 +1,7 @@
 // Navigation: search palette (Ctrl/⌘K or "/"), "on this page" rail, scroll ring (back to top), chain stage jumps.
 const root = document.documentElement;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const base = (document.querySelector('link[rel="stylesheet"][href*="/assets/css/"]')?.getAttribute('href') || '').split('/assets/')[0];
+const base = root.dataset.base || '';
 
 // ---------- search palette ----------
 const dlg = document.querySelector('[data-palette]');
@@ -15,7 +15,7 @@ const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>
 
 async function loadIndex() {
   if (index) return index;
-  const r = await fetch(`${base}/assets/search-index.json?v=${root.dataset.v || ''}`);
+  const r = await fetch(`${base}/assets/${root.dataset.v}/search-index.json`);
   index = (await r.json()).map((e) => ({ ...e, h: norm(`${e.t} ${e.s || ''} ${e.c || ''} ${e.k}`), ht: norm(e.t) }));
   return index;
 }
@@ -148,7 +148,7 @@ if (ring) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
     fill.style.strokeDashoffset = String(1 - p);
-    const on = window.scrollY > 360;
+    const on = window.scrollY > (document.querySelector('[data-fork]')?.offsetHeight || 360);
     ring.classList.toggle('is-on', on);
     ring.tabIndex = on ? 0 : -1;
     ring.toggleAttribute('aria-hidden', !on);
