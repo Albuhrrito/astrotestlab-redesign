@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-site="astro" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05070A">
+<title>ASTRO site stats</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the numbers</a>
+<header class="top">
+  <div class="top__in">
+    <span class="logo"><img class="logo__a" src="/img/astro-wordmark-white.svg" alt="ASTRO" width="560" height="132"><img class="logo__c" src="/img/astro-wordmark-black.svg" alt="ASTRO" width="560" height="132"></span>
+    <div class="tabs" role="tablist" aria-label="Website">
+      <button role="tab" id="tab-astro" aria-controls="main" aria-selected="true" data-tab="astro">ASTRO</button>
+      <button role="tab" id="tab-chill" aria-controls="main" aria-selected="false" tabindex="-1" data-tab="chill">CHILL</button>
+      <i class="tabs__pill" aria-hidden="true"></i>
+    </div>
+    <div class="range" role="group" aria-label="Time range">
+      <button data-days="7">7 days</button><button data-days="30" aria-pressed="true">30 days</button><button data-days="90">90 days</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" role="tabpanel" aria-labelledby="tab-astro" tabindex="-1">
+  <div class="notice" id="notice" role="status" hidden></div>
+  <section class="hero" aria-label="Summary">
+    <div class="hero__text">
+      <p class="site-link"><a id="site-link" href="https://astrotestlab.com" target="_blank" rel="noopener noreferrer">astrotestlab.com</a></p>
+      <h1 id="headline"><span id="hero-n">–</span> <span id="hero-label">visitors</span></h1>
+      <p class="hero__sub" id="sub">Loading the latest numbers.</p>
+      <dl class="kpis" id="kpis"></dl>
+    </div>
+    <figure class="stage" id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="stage__labels" id="stage-labels" aria-hidden="true"></div>
+      <figcaption id="stage-cap"></figcaption>
+    </figure>
+  </section>
+
+  <div class="grid">
+    <section class="panel w8" aria-labelledby="h-daily"><h2 id="h-daily">Visitors each day</h2><p class="note" id="n-daily"></p><div class="plot" id="daily"></div></section>
+    <section class="panel w4" aria-labelledby="h-clock"><h2 id="h-clock">Time of day they visit</h2><p class="note">Page views by hour, Los Angeles time. Noon is at the top.</p><div class="plot plot--clock" id="clock"></div></section>
+    <section class="panel w12" aria-labelledby="h-flow"><h2 id="h-flow">The route people take</h2><p class="note" id="n-flow"></p><p class="note swipe">Swipe sideways to see the whole route.</p><div class="plot plot--flow" id="flow" tabindex="0" role="region" aria-labelledby="h-flow"></div></section>
+    <section class="panel w5" aria-labelledby="h-steps"><h2 id="h-steps"></h2><p class="note" id="n-steps"></p><div class="plot" id="steps"></div></section>
+    <section class="panel w7" aria-labelledby="h-parts"><h2 id="h-parts"></h2><p class="note" id="n-parts"></p><div class="plot" id="parts"></div></section>
+    <section class="panel w7" aria-labelledby="h-pages"><h2 id="h-pages">Pages</h2><p class="note">Time open is the middle value, so one page left open all day does not skew it.</p><div id="pages"></div></section>
+    <section class="panel w5" aria-labelledby="h-split"><h2 id="h-split">Devices and choices</h2><div id="split"></div></section>
+  </div>
+
+  <details class="tables" id="tables"><summary>Show every number as a table</summary><div id="tables-in"></div></details>
+</main>
+
+<footer class="foot">
+  <p id="updated"></p>
+  <p>No cookies are used, so someone who comes back on another day counts as a new visitor. Ad blockers hide some visits.</p>
+  <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+</footer>
+
+<div class="tip" id="tip" role="presentation" hidden></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+</body>
+</html>
