@@ -1,7 +1,7 @@
 // Local look at the dashboard with made-up numbers: node stats/dev/serve.mjs [empty|real], then open http://localhost:4180
 // This file and its numbers are never uploaded; only stats/public is.
 import http from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join } from 'node:path';
-const dir = new URL('../public/', import.meta.url).pathname, mode = process.argv[2] || 'busy', types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const dir = new URL('../public/', import.meta.url).pathname, mode = process.argv[2] || 'busy', types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 const day = (i) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date(Date.now() - i * 864e5)), r = (i) => { const x = Math.sin(i * 91.7) * 9999; return x - Math.floor(x); };
 function fake(site, days) {
   const A = site === 'astro', k = days / 30, last = { k: 'last', a: day(0) + ' 12:54:17.751000', b: '2026-10-02 09:00:00.000000', n: 3, u: 0 };
@@ -18,7 +18,9 @@ function fake(site, days) {
   for (let h = 0; h < 24; h++) c.push({ k: 'hour', a: String(h), n: Math.round(Math.max(0, Math.sin((h - 6) / 13 * Math.PI)) * 40 * (0.7 + r(h) * 0.5) + r(h + 40) * 4), u: 1 });
   add('device', { Desktop: 130, Mobile: 62, Tablet: 7 });
   if (A) { add('path_chosen', { lab: 61, testing: 82, materials: 44, chill: 21 }); add('quote_test_added', { 't-rt': 24, 'hcf-rt': 17, hard: 13, 't-elev': 11, micro: 9, sem: 8, arch: 6, comp: 5, psd: 3, flow: 2 }); add('chill_opened', { '': 18 }); } else { add('model_used', { 'cold-plates': 31, 'quick-disconnects': 22, 'coolant-distribution': 17, power: 9, racks: 12 }); add('spec_pdf_opened', { 'cold-plates': 24, 'quick-disconnects': 19, 'coolant-distribution': 8, power: 11, racks: 5 }); add('main_site_opened', { '': 12 }); }
-  return { site, days, at: Date.now(), daily, visits, counts: [...c, last] };
+  const places = [['Los Angeles', 'California', 'US', 34.1, -118.2, 41], ['Houston', 'Texas', 'US', 29.8, -95.4, 22], ['Huntsville', 'Alabama', 'US', 34.7, -86.6, 17], ['Denver', 'Colorado', 'US', 39.7, -105, 14], ['Seattle', 'Washington', 'US', 47.6, -122.3, 11], ['London', 'England', 'GB', 51.5, -0.1, 9], ['Munich', 'Bavaria', 'DE', 48.1, 11.6, 7], ['San Diego', 'California', 'US', 32.7, -117.2, 7], ['Boston', 'Massachusetts', 'US', 42.4, -71.1, 6], ['Singapore', 'Singapore', 'SG', 1.3, 103.8, 4], ['Tokyo', 'Tokyo', 'JP', 35.7, 139.7, 4], ['Bengaluru', 'Karnataka', 'IN', 13, 77.6, 3], ['Toronto', 'Ontario', 'CA', 43.7, -79.4, 3], ['', '', 'AU', -33.9, 151.2, 2]]
+    .map(([city, region, country, lat, lon, u], i) => ({ city, region, country, lat, lon, u: Math.ceil((A ? u : 1 + (u * 7 + i * 5) % 23) * k) })).sort((a, b) => b.u - a.u);
+  return { site, days, at: Date.now(), daily, visits, places, counts: [...c, last] };
 }
 http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x');
   if (u.pathname === '/api/stats') { s.setHeader('Content-Type', 'application/json'); return s.end(JSON.stringify(fake(u.searchParams.get('site'), +u.searchParams.get('days')))); }

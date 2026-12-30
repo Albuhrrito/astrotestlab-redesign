@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-site="astro" class="loading">
+<html lang="en" data-site="astro" data-mode="dark" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,8 +21,11 @@
       <button role="tab" id="tab-chill" aria-controls="main" aria-selected="false" tabindex="-1" data-tab="chill">CHILL</button>
       <i class="tabs__pill" aria-hidden="true"></i>
     </div>
+    <div class="top__right">
     <div class="range" role="group" aria-label="Time range">
       <button data-days="7">7 days</button><button data-days="30" aria-pressed="true">30 days</button><button data-days="90">90 days</button>
+    </div>
+    <button class="mode" id="mode" type="button"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g class="mode__sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g><path class="mode__moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z"/></svg></button>
     </div>
   </div>
 </header>
@@ -44,6 +47,10 @@
   </section>
 
   <div class="grid">
+    <section class="panel w12 where" aria-labelledby="h-where">
+      <div class="globe" id="globe"><canvas id="globe-gl" aria-hidden="true"></canvas><div class="stage__labels" id="globe-labels" aria-hidden="true"></div><button class="globe__back" id="globe-back" type="button" hidden>Show the whole globe</button></div>
+      <div class="where__side"><h2 id="h-where">Where visitors are</h2><p class="note" id="n-where"></p><ol class="places" id="places"></ol><div id="countries"></div><p class="note" id="n-places"></p></div>
+    </section>
     <section class="panel w8" aria-labelledby="h-daily"><h2 id="h-daily">Visitors each day</h2><p class="note" id="n-daily"></p><div class="plot" id="daily"></div></section>
     <section class="panel w4" aria-labelledby="h-clock"><h2 id="h-clock">Time of day they visit</h2><p class="note">Page views by hour, Los Angeles time. Noon is at the top.</p><div class="plot plot--clock" id="clock"></div></section>
     <section class="panel w12" aria-labelledby="h-flow"><h2 id="h-flow">The route people take</h2><p class="note" id="n-flow"></p><p class="note swipe">Swipe sideways to see the whole route.</p><div class="plot plot--flow" id="flow" tabindex="0" role="region" aria-labelledby="h-flow"></div></section>

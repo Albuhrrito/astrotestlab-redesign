@@ -38,6 +38,8 @@ export function queries(siteId, days) {
           countIf(${view}) as pv, ${s.steps.map((q, i) => `${q} as q${i}`).join(', ')}, ${s.outcome} as outcome
         from events where ${now} group by s having pv > 0)
       group by src, entry, outcome order by visits desc limit 400`,
+    places: `select toString(properties.city) as city, toString(properties.region) as region, toString(properties.country) as country, any(toFloat(properties.lat)) as lat, any(toFloat(properties.lon)) as lon, uniq(distinct_id) as u
+      from events where event='visitor_place' and ${now} and properties.lat is not null group by city, region, country order by u desc, city limit 200`,
     counts: `select k, a, b, n, u from (
         select 'page' as k, toString(properties.$pathname) as a, '' as b, count() as n, uniq(distinct_id) as u from events where ${view} and ${now} group by a
         union all select 'dwell' as k, toString(properties.$prev_pageview_pathname) as a, '' as b, count() as n, toInt(round(ifNull(quantile(0.5)(toFloat(properties.$prev_pageview_duration)), 0))) as u from events where event='$pageleave' and ${now} group by a
