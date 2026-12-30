@@ -27,6 +27,7 @@ site/assets/css, js     styles and scripts
   vendor/               three.js r187, jsPDF 2.5.1, PostHog 1.467.17 (versions are in the file names)
 site/public/            logos, photos, social images
 site/tests/             price tests and link check
+stats/                  private stats dashboard, a separate Worker (see stats/README.md)
 ```
 
 ## Common changes

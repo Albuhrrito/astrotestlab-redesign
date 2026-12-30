@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Private stats dashboard. Cloudflare Access decides who gets in; src/worker.js checks that on every request.
+  "name": "astro-stats",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-29",
+  // No public side doors: the only address is the one behind Access.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [{ "pattern": "stats.astrotestlab.com", "custom_domain": true }],
+  "vars": {
+    "TEAM_DOMAIN": "https://astrotestlab.cloudflareaccess.com",
+    "ACCESS_AUD": "8c6c4c3d26d1f302fcdd1cef1ab61fe13fc5a939bd2d8f5edfa84bb48c192067",
+    "POSTHOG_PROJECT": "855693"
+  }
+  // Secret, set in the Cloudflare dashboard: POSTHOG_KEY, a PostHog personal API key with only "Query Read".
+}
