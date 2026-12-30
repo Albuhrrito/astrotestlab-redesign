@@ -22,7 +22,7 @@ document.addEventListener('click', (e) => {
   const href = a.getAttribute('href') || '';
   if (a.classList.contains("qt-opt")) return; // counted as quote_email_opened
   if (a.dataset.track) send(a.dataset.track);
-  else if (/astro-data-center-cooling/.test(href)) send('chill_opened');
+  else if (/astrocoolinglab\.com/.test(href)) send('chill_opened');
   else if (href.startsWith('mailto:')) send('contact_clicked', { label: a.textContent.trim().slice(0, 40), page: location.pathname });
   const p = a.closest('[data-fork-panel]'); if (p) send('path_chosen', { path: p.dataset.forkPanel });
 }, true);

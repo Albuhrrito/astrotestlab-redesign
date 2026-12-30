@@ -9,20 +9,21 @@
   "sections": [
     {
       "title": "The short version",
-      "text": "This website uses no cookies and does not ask you to sign in. We count visits so we can improve the site. We do not sell visitor data."
+      "text": "This page covers astrotestlab.com and astrocoolinglab.com. Neither site uses cookies or asks you to sign in. We count visits so we can improve the sites. We do not sell visitor data."
     },
     {
       "title": "What we measure",
       "analytics": true,
       "items": [
         "Pages opened, the site that linked to you, and your browser and device type",
-        "A few actions: choosing a path or the CHILL link, adding a type of test to a quote, creating a quote PDF, opening the quote email, and choosing a contact link"
+        "A few actions: choosing a path or the CHILL link, adding a type of test to a quote, creating a quote PDF, opening the quote email, and choosing a contact link",
+        "On astrocoolinglab.com: using a 3D model, opening a spec PDF, opening the contact email, and choosing a link to this site"
       ]
     },
     {
       "title": "What we do not collect",
       "items": [
-        "Your name, email address, company, material or specimen dimensions from the instant quote",
+        "Your name, email address, company, material or specimen dimensions from the quote tool, or anything you type in the contact form",
         "Quote amounts",
         "Recordings of your screen, typing or mouse movements"
       ]
@@ -34,11 +35,11 @@
     {
       "title": "Who processes the data",
       "analytics": true,
-      "text": "Visit counts are processed for us by PostHog in the United States, without cookies or a lasting visitor ID. This website is hosted by Cloudflare, which handles technical request data such as IP addresses to deliver and protect the site."
+      "text": "Visit counts are processed for us by PostHog in the United States, without cookies or a lasting visitor ID. Both sites are hosted by Cloudflare, which handles technical request data such as IP addresses to deliver and protect the sites."
     },
     {
       "title": "Email and other sites",
-      "text": "If you email us, we use your message to reply and to do the work you ask for. Links to other sites, including CHILL, follow the privacy terms of those sites."
+      "text": "If you email us, we use your message to reply and to do the work you ask for. Links to other sites follow the privacy terms of those sites."
     },
     {
       "title": "Questions",

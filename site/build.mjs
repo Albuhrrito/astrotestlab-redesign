@@ -1,7 +1,7 @@
 // Build: content/*.json -> _site/ (static, GitHub Pages ready). No dependencies. Node >= 20.
 // Env: SITE_BASE (default "": served from the domain root; "/astrotestlab-redesign" for a GitHub project page)
 //      SITE_ORIGIN (absolute origin where the build is served, for og:image URLs)
-//      SITE_PREVIEW=false at launch: removes the preview banner and lets search engines in
+//      SITE_PREVIEW=true builds a hidden preview: banner on, search engines out
 //      POSTHOG_KEY / POSTHOG_HOST override content/site.json; ANALYTICS=off removes tracking from the build
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,8 +16,8 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'u
 
 const site = read('site.json');
 const base = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
-site.previewOrigin = process.env.SITE_ORIGIN ?? 'https://astrotestlab.albruh.workers.dev';
-if (process.env.SITE_PREVIEW === 'false') site.preview = false;
+site.previewOrigin = process.env.SITE_ORIGIN ?? 'https://astrotestlab.com';
+if (process.env.SITE_PREVIEW) site.preview = process.env.SITE_PREVIEW !== 'false';
 if (process.env.POSTHOG_KEY) site.analytics.posthogKey = process.env.POSTHOG_KEY;
 if (process.env.POSTHOG_HOST) site.analytics.posthogHost = process.env.POSTHOG_HOST;
 if (process.env.ANALYTICS === 'off') site.analytics.posthogKey = '';

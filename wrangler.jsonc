@@ -8,7 +8,6 @@
     "directory": "./site/_site",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
-  // At launch, add the real domain here:
-  // "routes": [{ "pattern": "astrotestlab.com", "custom_domain": true }, { "pattern": "www.astrotestlab.com", "custom_domain": true }]
+  },
+  "routes": [{ "pattern": "astrotestlab.com", "custom_domain": true }, { "pattern": "www.astrotestlab.com", "custom_domain": true }]
 }

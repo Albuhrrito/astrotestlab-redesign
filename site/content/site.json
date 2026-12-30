@@ -2,7 +2,7 @@
   "name": "ASTRO",
   "legalName": "Additive Science & Technology Research Operations",
   "productionOrigin": "https://astrotestlab.com",
-  "preview": true,
+  "preview": false,
   "previewNotice": "Design preview. The live ASTRO site is astrotestlab.com.",
   "email": "sales@astrotestlab.com",
   "logo": {
@@ -85,7 +85,7 @@
   "tagline": "BECAUSE NOBODY WANTS TO FALL BACK TO EARTH.",
   "illustrativeLabel": "Illustrative schematic, not ASTRO data",
   "chill": {
-    "url": "https://albuhrrito.github.io/astro-data-center-cooling/",
+    "url": "https://astrocoolinglab.com/",
     "label": "CHILL: Data Center Cooling"
   },
   "analytics": {
