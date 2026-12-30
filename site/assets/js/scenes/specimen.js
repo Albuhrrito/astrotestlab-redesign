@@ -193,9 +193,9 @@ if(bk&&uClipOn>.5){float d=length(vWP.xz-uSpot.xz);gl_FragColor=vec4(mix(vec3(.3
   const SRC = new THREE.Vector3(0.6, 7, -0.4), tmpV = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
 
   // ---- Test frame: columns, crossheads, wedge jaws ----
-  const fm = finish(new THREE.MeshPhysicalMaterial({ color: 0x566371, metalness: 0.1, roughness: 0.46, clearcoat: 0.3, clearcoatRoughness: 0.35, transparent: true }), 'paint', { scale: 0.45 });
+  const fm = finish(new THREE.MeshPhysicalMaterial({ color: 0x566371, metalness: 0.1, roughness: 0.46, clearcoat: 0.3, clearcoatRoughness: 0.35, transparent: true }), 'paint', { scale: 0.7, bump: 0.22 });
   const fcol = new THREE.MeshStandardMaterial({ color: 0xcdd3da, metalness: 1, roughness: 0.14, transparent: true }), fb = new THREE.MeshStandardMaterial({ color: 0x0d1014, metalness: 0.1, roughness: 0.5, transparent: true });
-  const cols = [-2.15, 2.15].map((x) => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, pull ? 11 : 5.8, 32), fcol)); c.position.x = x; return c; });
+  const cols = [-2.15, 2.15].map((x) => { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, pull ? 8.6 : 5.8, 32), fcol)); c.position.set(x, pull ? 1.4 : 0, 0); return c; });
   const jawG = rbox(0.56, 0.92, 0.95, 0.09, 0.03).translate(0, -0.46, 0), headG = rbox(4.7, 0.34, 0.95, 0.12, 0.03).translate(0, -0.17, 0), jawE = new THREE.EdgesGeometry(jawG, 40), headE = new THREE.EdgesGeometry(headG, 40);
   const fw = finish(new THREE.MeshStandardMaterial({ color: 0xa9b0b8, metalness: 0.95, roughness: 0.36, transparent: true }), 'brushed', { scale: 0.4 });
   const fo_ = finish(new THREE.MeshPhysicalMaterial({ color: 0xf05400, metalness: 0, roughness: 0.42, clearcoat: 0.4, emissive: 0xff5c00, emissiveIntensity: 0.12, transparent: true }), 'paint', { scale: 0.45 });
@@ -216,7 +216,7 @@ if(bk&&uClipOn>.5){float d=length(vWP.xz-uSpot.xz);gl_FragColor=vec4(mix(vec3(.3
     return { g, blocks, s };
   });
 
-  for (const x of [-1.45, 1.45]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, pull ? 11 : 5.8, 20), fs)); c.position.set(x, 0, -0.12); cols.push(c); }
+  for (const x of [-1.45, 1.45]) { const c = add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, pull ? 8.6 : 5.8, 20), fs)); c.position.set(x, pull ? 1.4 : 0, -0.12); cols.push(c); }
 
   // clip-on extensometer: two knife edges on the gauge length that separate as the specimen stretches
   const ext = add(new THREE.Group(), sg), exA = add(new THREE.Group(), ext), exB = add(new THREE.Group(), ext);
@@ -384,7 +384,7 @@ gl_FragColor=vec4(${v3(CRYO)}*(.045*fade+grid*.16*fade+edge*.45+corner*.8)*uOp,1
     ring.material.uniforms.uDraw.value = ringGl.material.uniforms.uDraw.value = dr; nodeR.material.uniforms.uDraw.value = dn; check.material.uniforms.uDraw.value = dc;
     head.visible = dr > 0 && dr < 1; const ha = A0 + DEL + dr * (Math.PI * 2 - 2 * DEL); head.position.set(SR * Math.cos(ha), SR * Math.sin(ha), 0);
     // camera
-    if (pull) { const z = 1 + 0.12 * (1 - ie) - 0.05 * t2, nar = Math.max(1, 1.02 / aspect) ** 0.8, ty = aspect < 1.3 ? 2.15 : 0.6; cTgt.set(aspect > 0.75 ? 0.95 : 0, ty, 0); cPos.set(2.5 + ptr.x * 1.2, 0.9 - ptr.y * 0.7, 15.4).multiplyScalar(z * nar); camera.position.copy(cTgt).add(cPos); camera.lookAt(cTgt); seal.quaternion.copy(camera.quaternion); canvas.style.opacity = reduced ? '' : String(ie); return; }
+    if (pull) { const z = 1 + 0.12 * (1 - ie) - 0.05 * t2, nar = Math.max(1, 1.02 / aspect) ** 0.8, ty = aspect < 1.3 ? 2.15 : 1.75; cTgt.set(aspect > 0.75 ? 0.95 : 0, ty, 0); cPos.set(2.5 + ptr.x * 1.2, 0.9 - ptr.y * 0.7, 15.4).multiplyScalar(z * nar); camera.position.copy(cTgt).add(cPos); camera.lookAt(cTgt); seal.quaternion.copy(camera.quaternion); canvas.style.opacity = reduced ? '' : String(ie); return; }
     let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
     const w = sm(K[i][0], K[i + 1][0], p), A = K[i], B = K[i + 1];
     cTgt.set(mix(A[2][0], B[2][0], w), mix(A[2][1], B[2][1], w), mix(A[2][2], B[2][2], w));

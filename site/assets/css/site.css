@@ -876,3 +876,12 @@ html:not(.js) .motion-btn { display: none; }
 .motion-off .scroll-cue span { animation: none; }
 .motion-off .bg-photo img { transform: none; }
 @media print { .fork { display: block; min-height: 0; margin: 0; } .fork__scene, .pull, .motion-btn, .lab3d__stage { display: none !important; } }
+/* Wide screens: panel text and the pull control line up with the logo and the header button. */
+@media (min-width: 1441px) {
+  .fork { --inset: calc((100vw - var(--max)) / 2 + var(--pad)); }
+  .fork__panel:first-of-type .fork__copy { margin-left: var(--inset); width: calc(50vw - var(--inset) - 24px); max-width: 560px; }
+  .fork .pull { right: calc(var(--inset) - 10px); }
+}
+@media (min-width: 1441px) { .fork__panel--lab .fork__scene { top: 14%; } .fork__panel--lab::before { background: linear-gradient(180deg, rgba(5, 7, 10, .94) 0%, rgba(5, 7, 10, .84) 46%, rgba(5, 7, 10, 0) 68%); } }
+@media (min-width: 1441px) and (max-height: 960px) { .fork__panel--lab .fork__scene { top: 38%; } }
+@media (min-width: 2200px) { .fork__panel--lab .fork__scene { top: 30%; } }

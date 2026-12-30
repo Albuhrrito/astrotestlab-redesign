@@ -13,7 +13,7 @@ export default function mount({ canvas, host, reduced }) {
   const mesh = (g, m, p, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return add(o, p); };
 
   const std = (color, metalness, roughness) => new THREE.MeshStandardMaterial({ color, metalness, roughness });
-  const copper = finish(std(0xf2a07a, 1, 0.24), 'brushed', { scale: 0.42, bump: 0.7, dirt: 0.7 });
+  const copper = finish(std(0xf2a07a, 1, 0.24), 'brushed', { scale: 0.42, bump: 0.5, dirt: 0.45 });
   const steel = finish(std(0xc6ccd3, 1, 0.22), 'turned', { scale: 0.5, dirt: 0.3 });
   const brass = finish(std(0xd8b26a, 1, 0.3), 'turned', { scale: 0.5 });
   const dark = finish(std(0x14191f, 0.1, 0.5), 'rough', { scale: 0.5, bump: 0.3 });
