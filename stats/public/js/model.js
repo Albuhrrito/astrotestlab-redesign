@@ -18,6 +18,7 @@ const OUTCOMES = {
 const HOSTS = { astro: 'astrotestlab.com', chill: 'astrocoolinglab.com' };
 
 const day = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
+const COUNTRY = new Intl.DisplayNames('en', { type: 'region' });
 const num = (x) => Number(x) || 0;
 const title = (s) => s.replace(/^\/|\.html$|\/$/g, '').replace(/[-_]/g, ' ').replace(/^./, (c) => c.toUpperCase()) || 'Home';
 export const plural = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
@@ -73,8 +74,12 @@ export function build(raw) {
   const byPart = (ev) => Object.keys(PARTS).map((p) => sum(pick(ev).filter((r) => partOf(r.a) === p), (r) => r.n));
   const paths = Object.fromEntries(pick('path_chosen').map((r) => [r.a, r.n]));
 
+  const land = (c) => { try { return COUNTRY.of(c) || c; } catch { return c; } }, the = (c) => (/^(US|GB|NL|AE|PH|CZ|DO|MV|BS)$/.test(c) ? 'the ' : '') + land(c);
+  const places = (raw.places || []).map((r) => ({ name: r.city || r.region || land(r.country), area: [r.city && r.region !== r.city ? r.region : '', r.city || r.region ? land(r.country) : ''].filter(Boolean).join(', '), code: r.country, lat: num(r.lat), lon: num(r.lon), n: num(r.u) }));
+  const countries = group(places, (p) => p.code, (p) => p.n).map((c) => ({ name: land(c.name), the: the(c.name), n: c.n }));
+
   return {
-    site, days, at: raw.at, stale: raw.stale, host: HOSTS[site], series, hadBefore, first: last.b, last: last.a, live: num(last.n),
+    site, days, places, countries, at: raw.at, stale: raw.stale, host: HOSTS[site], series, hadBefore, first: last.b, last: last.a, live: num(last.n),
     visitors: kpi('Visitors', 'visitors'), pages, visits, total: sum(visits, (v) => v.n), flow: { src, entry, out }, hours, devices,
     kpis: [kpi('Page views', 'views'), site === 'astro' ? kpi('Quote PDFs made', 'quotes') : kpi('Spec PDFs opened', 'specs'), kpi('Emails started', 'emails')],
     steps: (site === 'astro' ? ['Opened the quote page', 'Added a test', 'Made the PDF', 'Opened the email'] : ['Visited', 'Used a model or spec', 'Went to contact', 'Opened an email']).map((name, i) => ({ name, n: step(i) })),

@@ -1,5 +1,5 @@
 // PostHog, self-hosted and cookieless. Runs only when the build has a project key.
-// Sends page views, page leaves, web vitals and the named events below. Automatic click capture and session
+// Sends page views, page leaves, web vitals, the rough place once per visit and the named events below. Automatic click capture and session
 // replay stay off, and nothing typed into the quote form is ever passed here.
 import posthog from '../../vendor/posthog-1.467.17.slim.js';
 
@@ -15,6 +15,10 @@ if (d.ph && !local) {
   });
 }
 const send = (name, props = {}) => { if (d.ph && !local) posthog.capture(name, props, { transport: 'sendBeacon' }); };
+
+// Once per visit, record the rough place (city, region, country) for the traffic globe. See worker/place.js.
+const arriving = () => { try { return new URL(document.referrer).hostname !== location.hostname; } catch { return true; } };
+if (d.ph && !local && navigator.doNotTrack !== '1' && arriving()) fetch('/api/place').then((r) => (r.status === 200 ? r.json() : null)).then((p) => { if (p) send('visitor_place', p); }).catch(() => {});
 
 window.addEventListener('astro:track', (e) => send(e.detail.name, e.detail.props));
 document.addEventListener('click', (e) => {

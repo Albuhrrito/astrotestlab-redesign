@@ -28,7 +28,7 @@ async function stats(url, env, ctx) {
   if (!Object.hasOwn(SITES, site) || !RANGES.includes(days)) return reply({ error: 'bad_request' }, 400);
   if (!env.POSTHOG_KEY) return reply({ error: 'no_key' }, 503);
   // Kept only inside this Worker's cache, which is read after the sign-in check above.
-  const slot = new Request(`https://${url.hostname}/__cache/v1/${site}/${days}`), saved = await caches.default.match(slot);
+  const slot = new Request(`https://${url.hostname}/__cache/v2/${site}/${days}`), saved = await caches.default.match(slot);
   const old = saved && await saved.json();
   if (old && Date.now() - old.at < FRESH) return reply(old);
   try {

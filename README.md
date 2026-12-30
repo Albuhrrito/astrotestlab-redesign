@@ -1,6 +1,6 @@
 # ASTRO website
 
-Static site for ASTRO (Additive Science & Technology Research Operations). Plain HTML, CSS and JavaScript, no server code.
+Static site for ASTRO (Additive Science & Technology Research Operations). Plain HTML, CSS and JavaScript. The only server code is `worker/place.js`, a small helper for the traffic globe on the stats dashboard.
 
 - **Host:** Cloudflare Workers static assets (`wrangler.jsonc`), rebuilt on every push to `main`
 - **Analytics:** PostHog, cookieless and self-hosted (`site/assets/js/analytics.js`)
@@ -27,6 +27,7 @@ site/assets/css, js     styles and scripts
   vendor/               three.js r187, jsPDF 2.5.1, PostHog 1.467.17 (versions are in the file names)
 site/public/            logos, photos, social images
 site/tests/             price tests and link check
+worker/place.js         the visitor's rough city, asked once per visit (listed on the privacy page)
 stats/                  private stats dashboard, a separate Worker (see stats/README.md)
 ```
 
