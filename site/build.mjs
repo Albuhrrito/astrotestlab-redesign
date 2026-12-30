@@ -63,7 +63,7 @@ const og = (name) => fs.existsSync(path.join(ROOT, 'public/og', name + '.png')) 
 const pages = [
   { c: read('home.json'), fn: P.home, nav: 'Home', og: 'home' },
   { c: read('deployable-lab.json'), fn: P.deployableLab, nav: 'Deployable Lab', og: 'deployable-lab' },
-  { c: read('testing-services.json'), fn: P.testingServices, nav: 'Testing Services', og: 'testing-services' },
+  { c: read('testing-services.json'), fn: (c) => P.testingServices(c, read('quote-config.json')), nav: 'Testing Services', og: 'testing-services' },
   { c: read('quick-turn-am.json'), fn: P.quickTurn, nav: 'Quick Turn Printing', og: 'quick-turn-am' },
   { c: read('why-astro.json'), fn: P.whyAstro, nav: 'Why ASTRO?', og: 'why-astro' },
   { c: read('instant-quote.json'), fn: (c) => P.instantQuote(c, read('quote-config.json')), nav: 'Instant Quote', og: 'instant-quote' },

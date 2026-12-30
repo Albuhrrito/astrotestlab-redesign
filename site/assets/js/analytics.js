@@ -20,7 +20,7 @@ window.addEventListener('astro:track', (e) => send(e.detail.name, e.detail.props
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href], [data-track]'); if (!a) return;
   const href = a.getAttribute('href') || '';
-  if (a.id === 'q-mail') return; // counted as quote_email_opened
+  if (a.classList.contains("qt-opt")) return; // counted as quote_email_opened
   if (a.dataset.track) send(a.dataset.track);
   else if (/astro-data-center-cooling/.test(href)) send('chill_opened');
   else if (href.startsWith('mailto:')) send('contact_clicked', { label: a.textContent.trim().slice(0, 40), page: location.pathname });

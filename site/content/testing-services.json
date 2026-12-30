@@ -8,9 +8,9 @@
   "fork": {
     "title": "Testing Services",
     "chill": {
-      "eyebrow": "Data center cooling",
-      "title": "CHILL.",
-      "text": "Testing for AI hardware, from the chip to the rack. We 3D print prototypes, test parts and validate new technologies to Open Compute Project (OCP) specs.",
+      "eyebrow": "CHILL: data center cooling",
+      "title": "MAKING AI COOL.",
+      "text": "Testing for AI hardware, from the chip to the rack. We test parts and validate new technologies to Open Compute Project (OCP) specs.",
       "tags": [
         "Cold plates",
         "Quick disconnects",

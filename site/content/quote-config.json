@@ -1,183 +1,107 @@
 {
- "_comment": "All rates, discounts, dates and strings for the instant quote. Values read from the live tool's source on 2026-12-16. Change here, not in code.",
- "currency": "USD",
- "contactEmail": "sales@astrotestlab.com",
- "timeZone": "America/Los_Angeles",
- "maxQty": 9999,
- "prep": {
-  "label": "Ready to test, as-built",
-  "note": "Specimens arrive ready to load.",
-  "price": 0
- },
- "groups": [
-  {
-   "id": "tensile",
-   "title": "Tensile",
-   "pill": "Limited-time rate",
-   "items": [
-    {
-     "id": "t-rt",
-     "name": "Tensile, room temp",
-     "price": 50
-    },
-    {
-     "id": "t-elev",
-     "name": "Tensile, elevated temp",
-     "price": 150
-    },
-    {
-     "id": "t-cryo",
-     "name": "Tensile, cryogenic",
-     "price": 300
-    }
-   ]
+  "_comment": "Every rate and rule for the quote tool, from ASTRO's one-page pricing sheet \"Build a Quote\" (limited-time rates through Jan 29, 2027). Change here, not in code, then run npm test.",
+  "contactEmail": "sales@astrotestlab.com",
+  "timeZone": "America/Los_Angeles",
+  "maxQty": 9999,
+  "copy": {
+    "title": "Build a quote",
+    "lede": "Pick your prep and tests. The price updates as you go.",
+    "banner": "As-built tensile testing within 48 hours",
+    "bannerNote": "Most as-built static testing completed within 72 hours"
   },
-  {
-   "id": "fatigue",
-   "title": "Fatigue, room temp",
-   "pill": "Limited-time rate",
-   "items": [
-    {
-     "id": "hcf",
-     "name": "High cycle fatigue (HCF), room temp",
-     "price": 250,
-     "params": [
-      {
-       "label": "R ratio",
-       "placeholder": "e.g. 0.1"
-      },
-      {
-       "label": "Frequency",
-       "placeholder": "e.g. 30 Hz"
-      },
-      {
-       "label": "Max stress",
-       "placeholder": "e.g. 60 ksi"
-      }
-     ]
-    },
-    {
-     "id": "lcf",
-     "name": "Low cycle fatigue (LCF), room temp",
-     "price": 300,
-     "params": [
-      {
-       "label": "R ratio",
-       "placeholder": "e.g. -1"
-      },
-      {
-       "label": "Frequency",
-       "placeholder": "e.g. 0.5 Hz"
-      },
-      {
-       "label": "Max strain",
-       "placeholder": "e.g. 0.8%"
-      }
-     ]
-    }
-   ],
-   "note": "Includes the first 24 hours of run time per specimen. Additional hours are $20/hr and confirmed when we approve your quote."
+  "limited": {
+    "endsAt": "2027-01-29T23:59:59-08:00",
+    "pill": "Limited-time rate",
+    "note": "Issue a PO by January 29, 2027 to lock in limited-time rates.",
+    "endedPill": "Rate ended Jan 29, 2027",
+    "endedNote": "The limited-time rates ended January 29, 2027. ASTRO will confirm current rates before approving this quote."
   },
-  {
-   "id": "met",
-   "title": "Metallurgical",
-   "pill": "Limited-time rate",
-   "items": [
-    {
-     "id": "met",
-     "name": "Metallography / microstructure",
-     "price": 250
-    }
-   ],
-   "note": "Section, mount, polish, etch, 1–2 magnifications."
-  }
- ],
- "nre": {
-  "label": "Engineering + reporting (NRE)",
-  "tiers": [
-   {
-    "upTo": 20000,
-    "flat": 400
-   },
-   {
-    "upTo": 100000,
-    "percent": 7
-   },
-   {
-    "percent": 10
-   }
+  "prep": {
+    "ready": { "label": "Ready to test", "price": 0 },
+    "machining": { "label": "Machining, rounds or flats", "price": 85, "note": "Assume 5 to 10 days for machining." },
+    "finishing": { "label": "Optional finishing", "price": 50, "note": "Subsection polishing or recast layer removal." }
+  },
+  "custom": {
+    "materials": [
+      { "id": "metal", "label": "Metal or alloy" },
+      { "id": "refractory", "label": "Refractory alloy", "custom": "Refractory alloys are custom quoted." },
+      { "id": "nonmetal", "label": "Composite or polymer", "custom": "Composites and polymers are custom quoted." }
+    ],
+    "edm": "Needs custom wire EDM or extraction",
+    "edmNote": "Anything needing custom wire EDM or extraction is quoted separately."
+  },
+  "categories": [
+    { "id": "static", "label": "Static", "groups": [
+      { "id": "tensile", "title": "Tensile", "limited": true, "prep": true, "turn": "tensile", "items": [
+        { "id": "t-rt", "name": "Room temp", "full": "Tensile, room temp", "price": 50 },
+        { "id": "t-elev", "name": "Elevated temp", "full": "Tensile, elevated temp", "price": 150, "fields": [{ "id": "temp", "label": "Temperature", "placeholder": "e.g. 1200 °F" }] },
+        { "id": "t-cryo", "name": "Cryogenic", "full": "Tensile, cryogenic", "price": 300, "fields": [{ "id": "temp", "label": "Temperature", "placeholder": "e.g. -196 °C" }] }
+      ] },
+      { "id": "other", "title": "Other static and impact", "prep": true, "turn": "static", "note": "Hardness includes prep.", "items": [
+        { "id": "comp", "name": "Compression", "price": 50 },
+        { "id": "bend", "name": "Bend and flexural", "price": 50 },
+        { "id": "charpy-rt", "name": "Charpy, room temp", "price": 50 },
+        { "id": "charpy-cryo", "name": "Charpy, cryogenic", "price": 175, "fields": [{ "id": "temp", "label": "Temperature", "placeholder": "e.g. -196 °C" }] },
+        { "id": "hard", "name": "Hardness, Rockwell or Brinell", "price": 50, "prep": false, "choices": { "label": "Method", "options": ["Rockwell", "Brinell"], "single": true } },
+        { "id": "micro", "name": "Microhardness", "price": 200, "prep": false }
+      ] }
+    ] },
+    { "id": "dynamic", "label": "Fatigue", "groups": [
+      { "id": "hcf", "title": "High cycle fatigue (HCF)", "prep": true, "turn": "fatigue", "items": [
+        { "id": "hcf-rt", "name": "Room temp", "full": "HCF, room temp", "price": 250, "limited": true, "fatigue": "room" },
+        { "id": "hcf-elev", "name": "Elevated temp", "full": "HCF, elevated temp", "price": 525, "fatigue": "extreme", "temp": "e.g. 1200 °F" },
+        { "id": "hcf-cryo", "name": "Cryogenic", "full": "HCF, cryogenic", "price": 600, "fatigue": "extreme", "temp": "e.g. -196 °C" }
+      ] },
+      { "id": "lcf", "title": "Low cycle fatigue (LCF)", "prep": true, "turn": "fatigue", "items": [
+        { "id": "lcf-rt", "name": "Room temp", "full": "LCF, room temp", "price": 300, "limited": true, "fatigue": "room", "strain": true },
+        { "id": "lcf-elev", "name": "Elevated temp", "full": "LCF, elevated temp", "price": 825, "fatigue": "extreme", "strain": true, "temp": "e.g. 1200 °F" },
+        { "id": "lcf-cryo", "name": "Cryogenic", "full": "LCF, cryogenic", "price": 935, "fatigue": "extreme", "strain": true, "temp": "e.g. -196 °C" }
+      ] }
+    ] },
+    { "id": "met", "label": "Metallurgical", "groups": [
+      { "id": "met", "title": "Metallurgical", "turn": "inhouse", "items": [
+        { "id": "met", "name": "Metallography / microstructure", "price": 250, "limited": true, "sub": "Section, mount, polish, etch, 1–2 magnifications" },
+        { "id": "sem", "name": "SEM", "price": 300, "sub": "SE, BSE, EDS, EBSD", "choices": { "label": "Modes", "options": ["SE", "BSE", "EDS", "EBSD"] } },
+        { "id": "arch", "name": "Archimedes density", "price": 90 }
+      ] }
+    ] },
+    { "id": "chem", "label": "Chemistry", "groups": [
+      { "id": "leco", "title": "LECO", "turn": "chemistry", "items": [
+        { "id": "leco-cs", "name": "LECO C+S", "price": 125 },
+        { "id": "leco-on", "name": "LECO O+N", "price": 125 },
+        { "id": "leco-h", "name": "LECO H", "price": 125 },
+        { "id": "leco-all", "name": "LECO C, S, O, N + H", "price": 350 }
+      ] },
+      { "id": "icp", "title": "ICP", "turn": "chemistry", "note": "ICP / ICP-MS is the prep price plus $25 per element.", "items": [
+        { "id": "icp", "name": "ICP prep", "price": 215, "perElement": 25, "elementName": "ICP elements" },
+        { "id": "icpms", "name": "ICP + ICP-MS prep", "price": 340, "perElement": 25, "elementName": "ICP / ICP-MS elements" }
+      ] }
+    ] },
+    { "id": "powder", "label": "Powder", "groups": [
+      { "id": "powder", "title": "Powder", "turn": "powder", "items": [
+        { "id": "psd", "name": "Particle size distribution", "price": 385 },
+        { "id": "sieve", "name": "Sieve analysis (up to 6 screens)", "price": 295, "fields": [{ "id": "screens", "label": "Screens, up to 6", "placeholder": "e.g. 45, 63, 106 µm" }] },
+        { "id": "flow", "name": "Flow", "price": 220 },
+        { "id": "appd", "name": "Apparent density", "price": 220 }
+      ] }
+    ] }
   ],
-  "zeroWhenNoTests": true
- },
- "discount": {
-  "label": "Year-end discount, 10% on testing",
-  "percent": 10,
-  "appliesTo": "testing",
-  "rounding": "round",
-  "endsAt": "2026-12-31T23:59:59-08:00",
-  "noteActive": "10% off testing for any order submitted through December 31, 2026. Additional fatigue hours are billed separately.",
-  "noteExpired": "Additional fatigue hours are billed separately.",
-  "pdfNote": "The 10% discount applies to testing on POs issued in 2026."
- },
- "copy": {
-  "headline": "Quote in 2026, save up to 50% off",
-  "otherTestsBefore": "Any other tests not listed can be quoted through ",
-  "otherTestsAfter": ".",
-  "poNote": "You are eligible to receive an additional 10% discount on every order for the testing below if you issue a PO in 2026.",
-  "step1": "Prep",
-  "step2": "Tests",
-  "materialLabel": "Material *",
-  "materialPlaceholder": "e.g. Ti-6Al-4V, LPBF, HIP",
-  "dimsLabel": "Specimen dimensions *",
-  "dimsPlaceholder": "e.g. 0.25 in dia x 4 in",
-  "machiningBefore": "Need machining? Send us your drawing at ",
-  "machiningAfter": " and we will quote it for you.",
-  "summaryTitle": "Your quote",
-  "prepRow": "Prep",
-  "testingRow": "Testing",
-  "totalRow": "Total",
-  "nameLabel": "Name *",
-  "emailLabel": "Email address *",
-  "companyLabel": "Company *",
-  "submitButton": "Submit Quote for Approval",
-  "pdfButton": "Download quote PDF",
-  "mailtoButton": "Email the quote",
-  "mailtoNote": "Opens your email app with the quote summary addressed to sales@astrotestlab.com. Attach the PDF you just saved.",
-  "msgHintShare": "Choose Mail and send the PDF to {to}.",
-  "msgHintDownload": "Download the PDF and email it to {to}.",
-  "msgApproval": " Allow 1 business day for approval.",
-  "msgNoTests": "Add at least one test first.",
-  "msgFields": "Please complete the highlighted fields. Enter material, specimen dimensions, name, a valid email address and company.",
-  "msgBuilding": "Building your PDF...",
-  "msgSaved": "PDF saved. It is stamped {stamp}. ASTRO approves quotes within 1 business day.",
-  "msgPdfError": "Could not build the PDF. Check your connection and try again.",
-  "msgShareInstruct": "Choose Mail, address the message to {to} and press Send.",
-  "msgShareFail": "Sending not confirmed. Download the PDF and attach it in Mail to {to}.",
-  "stepperFewer": "Fewer",
-  "stepperMore": "More",
-  "qtyLabel": "Quantity, {name}"
- },
- "pdf": {
-  "library": "/assets/vendor/jspdf-2.5.1.umd.min.js",
-  "title": "TESTING QUOTE",
-  "idPrefix": "ASTRO-Q-",
-  "shareTitle": "ASTRO quote request {id}",
-  "notes": [
-   "ASTRO has 1 business day to approve this quote. Once approved, ASTRO will approve your PO submittal.",
-   "Additional fatigue hours beyond the first 24 hours are billed separately."
-  ],
-  "footer": "ASTRO  |  sales@astrotestlab.com  |  astrotestlab.com"
- },
- "submission": {
-  "mode": "share-pdf",
-  "endpoint": "",
-  "mailtoFallback": true,
-  "mailtoSubject": "Quote request {id}"
- },
- "afterPromotion": {
-  "_comment": "Applied automatically once discount.endsAt has passed. Live site behaviour only hid the discount row; the rest is the default chosen for Q4.",
-  "headline": "Instant Quote",
-  "hidePoNote": true,
-  "hidePills": true
- }
+  "fatigue": { "includedHours": 24, "rates": { "room": 20, "extreme": 25 }, "roundUpHours": true },
+  "reporting": { "label": "Eng. + reporting fee", "threshold": 10000, "flat": 400, "percent": 7, "note": "Prep plus tests, excluding extra fatigue hours.", "combine": "We combine POs for the same program within 30 days." },
+  "rawData": { "label": "Optional raw data", "price": 15 },
+  "turnaround": {
+    "tensile": { "label": "As-built tensile", "time": "48 hr" },
+    "static": { "label": "Most as-built static", "time": "72 hr" },
+    "inhouse": { "label": "Other in-house", "time": "7–10 days" },
+    "chemistry": { "label": "Chemistry", "time": "7–10 days" },
+    "powder": { "label": "Powder", "time": "7–10 days" },
+    "fatigue": { "label": "Fatigue", "time": "By run time" },
+    "order": ["tensile", "static", "inhouse", "chemistry", "powder", "fatigue"],
+    "machined": "Add 5 to 10 days if machined.",
+    "note": "Days are business days. Add 5 to 10 days if machined.",
+    "expedite": "Ask about faster turnaround",
+    "expediteNote": "Expedite options are available at additional cost, subject to lab capacity."
+  },
+  "approval": "ASTRO approves quotes within 1 business day.",
+  "pdf": { "library": "/assets/vendor/jspdf-2.5.1.umd.min.js", "idPrefix": "ASTRO-Q-", "footer": "ASTRO  |  sales@astrotestlab.com  |  astrotestlab.com" }
 }

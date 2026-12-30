@@ -18,7 +18,7 @@ npm run ci         quote price tests, build, link check
 ```
 site/content/*.json     all words, tables, links and prices. Edit here first.
   site.json             navigation, footer, CHILL link, analytics key, preview switch
-  quote-config.json     instant quote prices, NRE tiers, discount and dates
+  quote-config.json     quote tool prices, rules, turnaround and dates (from the pricing sheet)
   testing-services.json testing page, including the CHILL / materials split
   privacy.json          privacy page
 site/src/               page templates and SVG graphics
@@ -34,7 +34,7 @@ site/tests/             price tests and link check
 | To change | Do this |
 | --- | --- |
 | Where CHILL links to | `chill.url` in `site/content/site.json` |
-| Instant quote prices or dates | `site/content/quote-config.json`, then `npm test` |
+| Quote tool prices, rules or dates | `site/content/quote-config.json`, then `npm test` |
 | Turn analytics off | Build variable `ANALYTICS=off`, or empty `analytics.posthogKey` |
 
 ## Cloudflare build settings

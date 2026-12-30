@@ -79,8 +79,8 @@
     ]
   },
   "stats": [
-    { "value": 120, "suffix": "+", "label": "customers" },
-    { "value": 60, "suffix": "+", "label": "ALLOYS" }
+    { "value": 130, "suffix": "+", "label": "customers" },
+    { "value": 80, "suffix": "+", "label": "ALLOYS" }
   ],
   "closing": {
     "title": "WE PUSH YOUR SPECIMENS TO FAILURE, SO YOUR HARDWARE DOESN’T FAIL.",

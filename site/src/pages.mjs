@@ -115,12 +115,10 @@ export function deployableLab(c) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="sov-title">
+<section class="band band--tight" aria-labelledby="sov-title">
   <div class="wrap split">
     ${head({ eyebrow: c.sovereignty.eyebrow, title: c.sovereignty.title, id: 'sov-title' })}
     <div class="split__aside prose" data-reveal>${c.sovereignty.paragraphs.map((p) => `<p>${rich(p)}</p>`).join('')}</div>
-  </div>
-  <div class="wrap"><div class="media media--wide" data-reveal>${photo('lab-floor', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div>
   </div>
 </section>
 
@@ -190,22 +188,14 @@ export function deployableLab(c) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="pf-title">
-  <div class="wrap split">
-    ${head({ eyebrow: c.pathfinder.eyebrow, title: c.pathfinder.title, id: 'pf-title' })}
-    <div class="split__aside prose" data-reveal><p>${rich(c.pathfinder.text)}</p></div>
-  </div>
-  <div class="wrap"><div class="media media--banner" data-reveal>${photo('pathfinder', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div></div>
-</section>
-
-<section class="band band--deep" aria-labelledby="dep-title">
+<section class="band" aria-labelledby="dep-title">
   <div class="wrap split split--steps">
     ${head({ eyebrow: c.deployment.eyebrow, title: c.deployment.title, id: 'dep-title' })}
     ${steps(c.deployment.steps, { label: c.deployment.title })}
   </div>
 </section>
 
-<section class="band" aria-labelledby="who-title">
+<section class="band band--deep" aria-labelledby="who-title">
   <div class="wrap">
     ${head({ title: c.audiences.title, id: 'who-title' })}
     <ul class="audiences">${c.audiences.items.map((a, i) => `<li data-reveal data-tilt style="--d:${i}"><span class="audiences__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${rich(a)}</li>`).join('')}</ul>
@@ -218,7 +208,7 @@ ${closing(c.closing, '', 'falling')}
 }
 
 // ======================= TESTING SERVICES =======================
-export function testingServices(c) {
+export function testingServices(c, q) {
   const allTables = c.explorer.groups.flatMap((g) => g.tables.map((t) => ({ ...t, group: g.id })));
   const tableHtml = (t) => `<div class="method-table" data-method-table="${t.id}">
     ${t.hideTitle ? '' : `<h3 class="h3 method-table__title" id="mt-${t.id}">${esc(t.title)}</h3>`}
@@ -227,16 +217,10 @@ export function testingServices(c) {
   </div>`;
   const total = allTables.reduce((n, t) => n + t.rows.length, 0);
   return {
-    bodyClass: 'ts', scripts: ['explorer.js', 'fork.js'], preloadScenes: ['coldplate', 'specimen'],
+    bodyClass: 'ts', scripts: ['explorer.js', 'fork.js', 'quote.js'], preloadScenes: ['specimen', 'coldplate'],
     body: `
 <section class="fork fork--testing" aria-labelledby="fork-title" data-fork data-scrub="pass" data-hero>
   <h1 class="fork__page" id="fork-title">${esc(c.fork.title)}</h1>
-  ${forkPanel({ key: 'chill', scene: 'coldplate', body: `
-    ${eyebrow(c.fork.chill.eyebrow)}
-    <h2 class="hd fork__title fork__title--xl">${esc(c.fork.chill.title)}</h2>
-    <p class="fork__lede">${rich(c.fork.chill.text)}</p>
-    <ul class="fork__tags">${c.fork.chill.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-    <div class="cta-row"><a class="btn btn--cryo" href="${esc(ctx.site.chill.url)}" data-track="chill_opened"><span>${esc(c.fork.chill.cta)}</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.5 4.5M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens the CHILL site)</span></a></div>` })}
   ${forkPanel({ key: 'materials', scene: 'specimen', attrs: ' data-mode="pull"', fallback: photo('test-frame', { sizes: '(min-width: 900px) 50vw, 100vw' }), body: `
     ${eyebrow(c.fork.materials.eyebrow)}
     <h2 class="hd fork__title">${esc(c.fork.materials.title)}</h2>
@@ -247,6 +231,12 @@ export function testingServices(c) {
       <button class="pull__btn" type="button" data-pull-btn><span class="pull__fill" aria-hidden="true"></span><span data-pull-label>${esc(c.fork.materials.hold)}</span></button>
       <p class="illus-tag">${esc(ctx.site.illustrativeLabel)}</p>
     </div>` })}
+  ${forkPanel({ key: 'chill', scene: 'coldplate', body: `
+    ${eyebrow(c.fork.chill.eyebrow)}
+    <h2 class="hd fork__title">${esc(c.fork.chill.title)}</h2>
+    <p class="fork__lede">${rich(c.fork.chill.text)}</p>
+    <ul class="fork__tags">${c.fork.chill.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="cta-row"><a class="btn btn--cryo" href="${esc(ctx.site.chill.url)}" data-track="chill_opened"><span>${esc(c.fork.chill.cta)}</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11.5 4.5M6 4.5h5.5V10"/></svg><span class="sr-only"> (opens the CHILL site)</span></a></div>` })}
   <span class="fork__seam" aria-hidden="true"></span>
 </section>
 
@@ -323,6 +313,7 @@ export function testingServices(c) {
   </div>
 </section>
 
+${quoteTool(q, 2)}
 ${closing(c.closing, '', 'falling-2')}
 `,
   };
@@ -429,12 +420,11 @@ export function whyAstro(c) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="rg-title">
+<section class="band band--tight" aria-labelledby="rg-title">
   <div class="wrap split">
     ${head({ eyebrow: c.rigs.eyebrow, title: c.rigs.title, id: 'rg-title' })}
     <div class="split__aside prose" data-reveal><p>${rich(c.rigs.text)}</p></div>
   </div>
-  <div class="wrap"><div class="media media--wide" data-reveal>${photo('rig-lab', { sizes: '(min-width: 1440px) 1320px, 92vw' })}</div></div>
 </section>
 
 <section class="band band--deep" aria-labelledby="dp-title">
@@ -449,72 +439,115 @@ ${closing(c.closing, '', 'falling')}
   };
 }
 
-// ======================= INSTANT QUOTE =======================
-export function instantQuote(page, q) {
-  const C = q.copy;
-  const mail = `<a href="mailto:${esc(q.contactEmail)}">${esc(q.contactEmail)}</a>`;
+// ======================= QUOTE TOOL =======================
+// One tool, two places: the Instant Quote page and the bottom of the testing page. Rates: content/quote-config.json.
+export function quoteTool(q, h = 1) {
+  const C = q.copy, H = `h${h}`, H2 = `h${h + 1}`, H3 = `h${h + 2}`;
   const money = (n) => '$' + n.toLocaleString('en-US');
-  const row = (it) => `<div class="q-row" data-item="${esc(it.id)}">
-      <span class="q-row__name" id="qn-${it.id}">${esc(it.name)}</span>
-      <span class="q-row__price">${money(it.price)}</span>
-      <span class="q-qty"><button type="button" class="q-qty__btn" data-dec aria-label="${esc(C.stepperFewer + ': ' + it.name)}">−</button><input class="q-qty__in" inputmode="numeric" value="0" aria-label="${esc(C.qtyLabel.replace('{name}', it.name))}" data-qty><button type="button" class="q-qty__btn" data-inc aria-label="${esc(C.stepperMore + ': ' + it.name)}">+</button></span>
-      <span class="q-row__line" data-line aria-hidden="true">$0</span>
-    </div>${it.params ? `<div class="q-params" data-params="${esc(it.id)}" role="group" aria-labelledby="qn-${it.id}">${it.params.map((p, i) => `<label class="field"><span class="field__label">${esc(p.label)}</span><input class="q-in" data-param="${esc(p.label)}" placeholder="${esc(p.placeholder)}" autocomplete="off"></label>`).join('')}</div>` : ''}`;
-  const summary = (label, id, attrs = '') => `<div class="q-sum__row"${attrs}><span>${esc(label)}</span><span id="${id}">$0</span></div>`;
-  return {
-    bodyClass: 'iq', scripts: ['quote.js'],
-    body: `
-<section class="band quote" aria-labelledby="q-title">
+  const mail = `<a href="mailto:${esc(q.contactEmail)}">${esc(q.contactEmail)}</a>`;
+  const step = (n, t, sub, id) => `<header class="qt-step"><span class="qt-step__n" aria-hidden="true">${n}</span><div><${H2} class="qt-step__t" id="${id}">${esc(t)}</${H2}><p>${esc(sub)}</p></div></header>`;
+  const field = (id, label, ph, attrs = '') => `<label class="qt-field"><span>${esc(label)}</span><input id="${id}" placeholder="${esc(ph)}" autocomplete="off"${attrs}></label>`;
+  const stepper = (name, attr) => `<span class="qt-num"><button type="button" data-dec aria-label="Fewer: ${esc(name)}">−</button><input inputmode="numeric" value="0" aria-label="Quantity: ${esc(name)}" ${attr}><button type="button" data-inc aria-label="More: ${esc(name)}">+</button></span>`;
+  const pill = (t = q.limited.pill) => `<span class="qt-pill" data-pill>${esc(t)}</span>`;
+  // None / All / Some selector used by machining, finishing and raw data
+  const pick = (id, label, price, note, unit = '/ specimen') => `<div class="qt-pick" data-pick="${id}" role="group" aria-labelledby="qp-${id}">
+      <div class="qt-pick__txt"><b id="qp-${id}">${esc(label)}</b><span class="qt-price">${id === 'machining' ? '' : '+'}${money(price)} ${unit}</span>${note ? `<small>${esc(note)}</small>` : ''}</div>
+      <div class="qt-pick__ctl"><div class="qt-seg">${[['none', 'None'], ['all', 'All'], ['some', 'Some']].map(([m, t]) => `<button type="button" data-mode="${m}" aria-pressed="${m === 'none'}">${t}${m === 'all' ? '<i data-all></i>' : ''}</button>`).join('')}</div>
+      <div class="qt-slide" data-some><div>${stepper(label, 'data-some-n')}<span data-pick-of></span></div></div></div>
+      <output class="qt-line" data-pick-line></output></div>`;
+  const details = (it) => {
+    const f = [];
+    if (it.temp) f.push({ id: 'temp', label: 'Temperature', placeholder: it.temp });
+    if (it.fatigue) f.push({ id: 'cycles', label: 'Cycles per specimen', placeholder: 'e.g. 10,000,000' }, { id: 'hz', label: 'Frequency (Hz)', placeholder: it.strain ? 'e.g. 0.5' : 'e.g. 30' }, { id: 'r', label: 'R ratio', placeholder: it.strain ? 'e.g. -1' : 'e.g. 0.1' }, it.strain ? { id: 'load', label: 'Max strain', placeholder: 'e.g. 0.8%' } : { id: 'load', label: 'Max stress', placeholder: 'e.g. 60 ksi' });
+    f.push(...(it.fields || []));
+    const parts = [];
+    if (it.perElement) parts.push(`<div class="qt-el"><span><b>Elements per specimen</b> <span class="qt-price">+${money(it.perElement)} each</span></span>${stepper(it.name + ', elements', `data-elements="${it.id}"`)}<label class="qt-field"><span>Which elements</span><input data-f="elements" data-label="Elements" placeholder="e.g. Al, V, Fe" autocomplete="off"></label></div>`);
+    if (it.choices) parts.push(`<div class="qt-chips" role="group" aria-label="${esc(it.choices.label)}" data-choices="${esc(it.choices.label)}"${it.choices.single ? ' data-single' : ''}><span>${esc(it.choices.label)}</span>${it.choices.options.map((o) => `<button type="button" aria-pressed="false" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
+    if (f.length) parts.push(`<div class="qt-fields">${f.map((x) => `<label class="qt-field"><span>${esc(x.label)}</span><input data-f="${x.id}" data-label="${esc(x.label)}" placeholder="${esc(x.placeholder)}" autocomplete="off"></label>`).join('')}</div>`);
+    if (it.fatigue) parts.push(`<p class="qt-run" data-run aria-live="polite">First ${q.fatigue.includedHours} hours included per specimen. Add cycles and frequency to price extra hours at ${money(q.fatigue.rates[it.fatigue])} each.</p>`);
+    return parts.length ? `<div class="qt-slide qt-more" data-more><div>${parts.join('')}</div></div>` : '';
+  };
+  const row = (it, g) => `<li class="qt-row" data-item="${it.id}">
+      <div class="qt-row__main"><span class="qt-row__name">${esc(it.name)}${it.limited && !g.limited ? ' ' + pill() : ''}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>
+      <span class="qt-row__price">${money(it.price)}</span>${stepper(it.full || it.name, 'data-qty')}<output class="qt-line" data-line></output></div>${details(it)}</li>`;
+  const cat = (c) => `<section class="qt-cat" id="qc-${c.id}" data-cat="${c.id}" aria-label="${esc(c.label)}">${c.groups.map((g) => `<div class="qt-card"><div class="qt-card__h"><${H3}>${esc(g.title)}</${H3}>${g.limited ? pill() : ''}</div><ul class="qt-rows">${g.items.map((it) => row(it, g)).join('')}</ul>${g.note ? `<p class="qt-note">${esc(g.note)}</p>` : ''}</div>`).join('')}
+      ${c.id === 'dynamic' ? `<p class="qt-note qt-note--card">First ${q.fatigue.includedHours} hours included per specimen. Each additional hour is ${money(q.fatigue.rates.room)} at room temp and ${money(q.fatigue.rates.extreme)} at elevated or cryogenic. Run time in hours = cycles ÷ (Hz × 3,600).</p>` : ''}</section>`;
+  const T = q.turnaround, R = q.reporting;
+  return `
+<section class="band quote" id="quote" aria-labelledby="q-title">
   <div class="wrap">
-    <header class="quote__head">
-      <h1 class="hd hd--2" id="q-title">${esc(C.headline)}</h1>
-      <p class="quote__po">${esc(C.otherTestsBefore)}${mail}${esc(C.otherTestsAfter)}</p>
-      <p class="quote__po" data-po-note>${esc(C.poNote)}</p>
+    <header class="qt-head">
+      <div><${H} class="hd hd--2" id="q-title">${esc(C.title)}</${H}>
+        <p class="lede">${esc(C.lede)}</p>
+        <p class="qt-limited" data-limited-note>${esc(q.limited.note)}</p></div>
+      <p class="qt-banner"><b>${esc(C.banner)}</b>${esc(C.bannerNote)}</p>
     </header>
-    <form class="quote__grid" data-quote novalidate>
-      <div class="quote__main">
-        <h2 class="q-step"><span class="q-step__n" aria-hidden="true">1</span>${esc(C.step1)}</h2>
-        <div class="q-card">
-          <div class="q-prep"><div>${esc(q.prep.label)}<small>${esc(q.prep.note)}</small></div><b>${money(q.prep.price)}</b></div>
-          <div class="q-fields">
-            <label class="field"><span class="field__label">${esc(C.materialLabel)}</span><input class="q-in" id="q-matl" required placeholder="${esc(C.materialPlaceholder)}" autocomplete="off"></label>
-            <label class="field"><span class="field__label">${esc(C.dimsLabel)}</span><input class="q-in" id="q-dims" required placeholder="${esc(C.dimsPlaceholder)}" autocomplete="off"></label>
-          </div>
-          <p class="q-gray">${esc(C.machiningBefore)}${mail}${esc(C.machiningAfter)}</p>
-        </div>
-        <h2 class="q-step"><span class="q-step__n" aria-hidden="true">2</span>${esc(C.step2)}</h2>
-        ${q.groups.map((g) => `<div class="q-card" role="group" aria-labelledby="qg-${g.id}">
-          <div class="q-card__head"><h3 id="qg-${g.id}">${esc(g.title)}</h3><span class="q-pill">${esc(g.pill)}</span></div>
-          ${g.items.map(row).join('')}
-          ${g.note ? `<p class="q-note">${esc(g.note)}</p>` : ''}
-        </div>`).join('')}
+    <form class="qt" data-quote novalidate>
+      <div class="qt-main">
+        <section aria-labelledby="qs-1">${step(1, 'Prep', 'Pick prep for each specimen. Finishing is an add-on.', 'qs-1')}
+          <div class="qt-card">
+            <div class="qt-seg qt-seg--wide" role="group" aria-label="Material type" data-material>${q.custom.materials.map((m, i) => `<button type="button" data-mat="${m.id}" aria-pressed="${!i}">${esc(m.label)}</button>`).join('')}</div>
+            <div class="qt-fields qt-fields--2">${field('q-matl', 'Material *', 'e.g. Ti-6Al-4V, LPBF, HIP', ' required')}${field('q-dims', 'Specimen dimensions *', 'e.g. 0.25 in dia x 4 in', ' required')}</div>
+            <p class="qt-ready" data-ready><span><b>${esc(q.prep.ready.label)}</b><small>No machining needed</small></span><span class="qt-price">${money(q.prep.ready.price)}</span></p>
+            ${pick('machining', q.prep.machining.label, q.prep.machining.price, q.prep.machining.note)}
+            ${pick('finishing', q.prep.finishing.label, q.prep.finishing.price, q.prep.finishing.note)}
+            <p class="qt-note">Prep counts your tensile, compression, bend, Charpy and fatigue specimens.</p>
+            <label class="qt-check"><input type="checkbox" id="q-edm"><span>${esc(q.custom.edm)}<small>${esc(q.custom.edmNote)}</small></span></label>
+          </div></section>
+        <section aria-labelledby="qs-2">${step(2, 'Tests', 'Set the quantity for each test. Prices are per specimen unless noted.', 'qs-2')}
+          <div class="qt-tabs" role="tablist" aria-label="Test categories" hidden>${q.categories.map((c, i) => `<button type="button" role="tab" id="qtab-${c.id}" aria-controls="qc-${c.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-tab="${c.id}">${esc(c.label)}<i data-badge hidden></i></button>`).join('')}</div>
+          ${q.categories.map(cat).join('')}</section>
+        <section aria-labelledby="qs-3">${step(3, 'Eng. + reporting', 'One fee per order, worked out from your prep and tests.', 'qs-3')}
+          <div class="qt-card">
+            <div class="qt-tiers"><div data-tier="flat"><span>Up to ${money(R.threshold)}</span><b>${money(R.flat)}</b></div><div data-tier="percent"><span>Over ${money(R.threshold)}</span><b>${R.percent}%</b></div></div>
+            <p class="qt-note" data-fee-note>${esc(R.note)} ${esc(R.combine)}</p>
+            ${pick('raw', q.rawData.label, q.rawData.price, '')}
+          </div></section>
+        <section aria-labelledby="qs-4">${step(4, 'Turnaround', 'Nothing to add to your total.', 'qs-4')}
+          <div class="qt-card">
+            <dl class="qt-turn">${T.order.map((k) => `<div data-turn="${k}"><dt>${esc(T[k].label)}</dt><dd>${esc(T[k].time)}</dd></div>`).join('')}</dl>
+            <p class="qt-note" data-turn-note>${esc(T.note)}</p>
+            <label class="qt-check"><input type="checkbox" id="q-fast"><span>${esc(T.expedite)}<small>${esc(T.expediteNote)}</small></span></label>
+          </div></section>
+        <section aria-labelledby="qs-5">${step('✓', 'Your details', 'So ASTRO knows who to approve the quote for.', 'qs-5')}
+          <div class="qt-card"><div class="qt-fields qt-fields--3">
+            <label class="qt-field"><span>Name *</span><input id="q-name" autocomplete="name" required></label>
+            <label class="qt-field"><span>Email *</span><input id="q-email" type="email" autocomplete="email" required></label>
+            <label class="qt-field"><span>Company *</span><input id="q-co" autocomplete="organization" required></label></div>
+            <label class="qt-field"><span>Notes</span><textarea id="q-notes" rows="2" maxlength="600" placeholder="Program, PO to combine with, standards, test directions"></textarea></label></div></section>
       </div>
-      <aside class="q-sum" aria-labelledby="q-sum-title">
-        <h2 class="q-sum__title" id="q-sum-title">${esc(C.summaryTitle)}</h2>
-        <div aria-live="polite" aria-atomic="false">
-          <div class="q-sum__row"><span>${esc(C.prepRow)}</span><span>${money(q.prep.price)}</span></div>
-          ${summary(C.testingRow, 'q-tests')}
-          ${summary(q.nre.label, 'q-fee')}
-          ${summary(q.discount.label, 'q-disc', ' id="q-discrow"')}
-          <div class="q-sum__total"><span>${esc(C.totalRow)}</span><b id="q-total">$0</b></div>
-        </div>
-        <p class="q-fine" id="q-discnote">${esc(q.discount.noteActive)}</p>
-        <label class="field field--dark"><span class="field__label">${esc(C.nameLabel)}</span><input class="q-in q-in--dark" id="q-name" required autocomplete="name"></label>
-        <label class="field field--dark"><span class="field__label">${esc(C.emailLabel)}</span><input class="q-in q-in--dark" id="q-email" type="email" required autocomplete="email"></label>
-        <label class="field field--dark"><span class="field__label">${esc(C.companyLabel)}</span><input class="q-in q-in--dark" id="q-co" required autocomplete="organization"></label>
-        <button type="button" class="btn btn--primary btn--block" id="q-share" hidden>${esc(C.submitButton)}</button>
-        <button type="button" class="btn btn--ghost btn--block" id="q-pdf">${esc(C.pdfButton)}</button>
-        <a class="btn btn--ghost btn--block" id="q-mail" href="mailto:${esc(q.contactEmail)}" hidden>${esc(C.mailtoButton)}</a>
-        <p class="q-msg" id="q-msg" role="status">${esc(C.msgHintDownload.replace('{to}', q.contactEmail) + C.msgApproval)}</p>
+      <aside class="qt-sum" aria-labelledby="q-sum-t" id="q-sum">
+        <${H2} class="qt-sum__t" id="q-sum-t" tabindex="-1">Your total</${H2}>
+        <p class="qt-empty" data-empty>Add a test to see your price.</p>
+        <ul class="qt-picks" data-picks></ul>
+        <dl class="qt-math">
+          <div data-m="prep"><dt>Prep</dt><dd>$0</dd></div><div data-m="tests"><dt>Tests</dt><dd>$0</dd></div>
+          <div data-m="hours" hidden><dt>Extra fatigue hours</dt><dd>$0</dd></div>
+          <div data-m="fee"><dt>Reporting fee</dt><dd>$0</dd></div><div data-m="raw" hidden><dt>Raw data</dt><dd>$0</dd></div>
+          <div class="qt-math__total" data-m="total"><dt>Total</dt><dd>$0</dd></div></dl>
+        <p class="qt-flags" data-flags hidden></p>
+        <button type="button" class="btn btn--primary btn--block" id="q-send">Submit quote</button>
+        <button type="button" class="btn btn--ghost btn--block" id="q-pdf">Download PDF</button>
+        <p class="qt-msg" id="q-msg" role="status">${esc(q.approval)}</p>
+        <p class="sr-only" aria-live="polite" data-say></p>
       </aside>
     </form>
-    <noscript><p class="note">The instant quote needs JavaScript. Email ${esc(q.contactEmail)} for a quote.</p></noscript>
+    <div class="qt-bar" data-bar hidden><span>Total <b data-bar-total>$0</b></span><a class="btn btn--primary" href="#q-sum">Review quote</a></div>
+    <dialog class="qt-dialog" data-dialog aria-labelledby="qd-t">
+      <button type="button" class="qt-dialog__x" data-close aria-label="Close">×</button>
+      <p class="h3 qt-dialog__t" id="qd-t" role="heading" aria-level="2">Send your quote to ASTRO</p>
+      <p>Saved to your downloads: <b data-file></b>. Pick your email and the message is addressed to ${mail}.</p>
+      <div class="qt-send" data-send></div>
+      <p class="qt-send__after" data-after role="status"></p>
+    </dialog>
+    <noscript><p class="note">These are the current prices. To build a quote without JavaScript, email your material, quantities and tests to ${mail}.</p></noscript>
   </div>
 </section>
-<script type="application/json" id="quote-config">${JSON.stringify({ ...q, pdf: { ...q.pdf, library: ctx.base + q.pdf.library } }).replace(/</g, '\\u003c')}</script>
-`,
-  };
+<script type="application/json" id="quote-config">${JSON.stringify({ ...q, _comment: undefined, pdf: { ...q.pdf, library: ctx.base + q.pdf.library } }).replace(/</g, '\\u003c')}</script>
+`;
 }
+
+export const instantQuote = (page, q) => ({ bodyClass: 'iq', scripts: ['quote.js'], body: quoteTool(q, 1) });
 
 // ======================= SUPPLIER TERMS =======================
 export function supplierTerms(c) {
